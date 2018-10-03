@@ -1,1 +1,3 @@
-Welcome to the LinGBM wiki!
+Welcome to the wiki of the Linköping GraphQL Benchmark (LinGBM). This wiki contains documents that we create as we develop the benchmark. Currently, we have the following design artifact:
+
+* [Choke points to be captured by the benchmark](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark)
