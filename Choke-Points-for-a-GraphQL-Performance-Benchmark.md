@@ -8,7 +8,7 @@ We observe that some of the vendors of GraphQL server implementations have a per
 Our aim for the benchmark that we propose to develop is to address these limitations in order to enable users to compare the performance of different GraphQL implementations and setups, and also to provide developers of GraphQL server implementations with a well-designed and balanced test suite.
 
 ## Scenario
-**The focus of our benchmark will be a scenario in which data from a legacy database has to be exposed as a read-only GraphQL API with a user-specified GraphQL schema.** 
+**The focus of our benchmark will be a scenario in which data from a _legacy database_ has to be exposed as a _read-only_ GraphQL API with a _user-specified GraphQL schema_.** 
 
 Systems that can be used to implement GraphQL servers but that are not designed to support this scenario out of the box can also be tested with the benchmark, for which they have to be extended with an integration component such as a schema delegation layer. In such a case, from the perspective of the benchmark, the combination of the system and the integration component are treat as a black box.
 
@@ -31,7 +31,7 @@ Remember that we are seeking feedback on these choke points. You may provide fee
 * Are there other key technical challenges that are not captured by any of our choke points?
 
 ## Choke Points Related to Attribute Retrieval
-Queries may request the retrieval of multiple attributes (scalar fields) of the data objects selected by the queries. A naive implementation may perform multiple, separate operations to fetch these attributes from the underlying data source. An approach that is commonly used to improve the performance in this case is called batching; the idea of this approach is to combine the retrieval of all requested attributes into a single query over the underlying data source.
+Queries may request the retrieval of multiple attributes (scalar fields) of the data objects selected by the queries. A naive implementation may perform multiple, separate operations to fetch these attributes from the underlying data source. An approach that is commonly used to improve the performance in this case is called _batching_; the idea of this approach is to combine the retrieval of all requested attributes into a single query over the underlying data source.
 
 ### CP 1.1: Multi-attribute retrieval
 This choke point captures the challenge to efficiently support queries that request multiple attributes of the selected data objects.
