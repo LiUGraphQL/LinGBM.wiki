@@ -1,5 +1,3 @@
-# Choke Points for a GraphQL Performance Benchmark
-
 We (researchers of the [Database and Web Information Systems Group](https://www.ida.liu.se/divisions/adit/dwis/) at [Linköping University](https://liu.se/)) aim to design a performance benchmark for GraphQL server implementations. With this document we are seeking feedback on the very first design artifact that we have created, that is, a description of so-called choke points that the benchmark will be designed to test.
 
 Before we come to this description, we provide a few words about the motivation, the general setup, and the choke-point based benchmark design methodology that we are applying.
