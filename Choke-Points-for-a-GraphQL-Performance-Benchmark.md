@@ -15,7 +15,7 @@ Systems that can be used to implement GraphQL servers but that are not designed 
 ## Methodology
 We plan to apply the [design methodology for benchmark development](http://ldbcouncil.org/blog/choke-point-based-benchmark-design) as introduced by the Linked Data Benchmark Council. The main artifacts created by the process of applying this methodology are
 
-* a data schema,
+* a [data schema](https://github.com/LiUGraphQL/LinGBM/wiki/Data-Schema-of-the-Benchmark),
 * a workload of operations to be performed by the system under test,
 * performance metrics, and
 * benchmark execution rules.
