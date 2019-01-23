@@ -199,7 +199,7 @@ ProductType: {
 ### 7. Review
 #### GraphQL schema:
 ```
-type Review implements Node{
+type Review{
   nr: ID!
   title: String
   text: String
