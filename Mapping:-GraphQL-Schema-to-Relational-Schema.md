@@ -18,7 +18,10 @@ type Vendor {
 ```
 #### relational schema:
 
-**Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
+**Vendor** (nr
+***
+, label, comment, homepage, country, publisher, publishDate)
+
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
 #### Mapping:
