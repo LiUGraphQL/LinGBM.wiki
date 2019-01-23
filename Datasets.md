@@ -2,7 +2,7 @@ This document introduces the dataset that is used for the Linköping GraphQL Ben
 
 ## Graph model
 There are two representations for Graph model: RDF triple data model and Named Graphs data model
-
+![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/schema.png)
 
 The namespaces in the diagram are shown as following:
 
@@ -19,7 +19,7 @@ The namespaces in the diagram are shown as following:
 
 ## Relational model
 The BSBM data generator is also able to output the benchmark dataset as MySQL dump.
-
+![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ERD.png)
 
 ### Relational schema:
 
