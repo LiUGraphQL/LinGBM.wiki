@@ -3,7 +3,7 @@ The GraphQL schema map the relational schema based on the foreign key informatio
 
 ### 1. Vendor
 
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Vendor {
   nr: ID!
@@ -16,12 +16,12 @@ type Vendor {
   offers(limit: Int, offset: Int): [Offer]
 }
 ```
-####relational schema:
+#### relational schema:
 
 **Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 
 ```
 Vendor: {
@@ -33,7 +33,7 @@ Vendor: {
 
 ### 2. Offer
 
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Offer {
   nr: ID!
@@ -46,7 +46,7 @@ type Offer {
   vendor: Vendor @Offer(id: "vendor", relation: "nr")
 }
 ```
-####relational schema:
+#### relational schema:
 For table Offer, the primary key column is nr. Foreign key columns should be vendor and product, where Vendor and Product are the associated tables.
 
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
@@ -54,7 +54,7 @@ For table Offer, the primary key column is nr. Foreign key columns should be ven
 **Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 
 ```
 Offer: {
@@ -68,7 +68,7 @@ Offer: {
 ```
 
 ### 3. Product
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Product {
   nr: ID!
@@ -82,7 +82,7 @@ type Product {
 }
 ```
 
-####relational schema:
+#### relational schema:
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
@@ -91,7 +91,7 @@ type Product {
 **ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
 **Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
 
-####Mapping:
+#### Mapping:
 ```
 Product: {
     producer(product, args, context){
@@ -114,7 +114,7 @@ Product: {
 
 ### 4. ProductType
 ProductType(nr, label, comment, parent, publisher, publishDate)
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type ProductType {
   nr: ID!
@@ -124,13 +124,13 @@ type ProductType {
   products: [Product] @Producttypeproduct(id: "product", relation: "productType")
 }
 ```
-####relational schema:
+#### relational schema:
 **ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
 
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 **ProductTypeProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productType</span>)
 
-####Mapping:
+#### Mapping:
 ```
 ProductType: {
     products(productType, args, context){
@@ -140,7 +140,7 @@ ProductType: {
 ```
 
 ### 5. ProductFeature
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type ProductFeature {
   nr: ID!
@@ -149,11 +149,11 @@ type ProductFeature {
   products(limit: Int): [Product] @Productfeatureproduct(id: "product", relation: "productFeature")
 }
 ```
-####relational schema:
+#### relational schema:
 **ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 ```
 ProductFeature: {
     products(feature, {limit}, context){
@@ -164,7 +164,7 @@ ProductFeature: {
 
 ### 6. Producer
 
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Producer {
   nr: ID!
@@ -175,11 +175,11 @@ type Producer {
   products: [Product] @Product(id: "nr", relation: "producer")
 }
 ```
-####relational schema:
+#### relational schema:
 **Producer** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 ```
 ProductType: {
     products(type, args, context){
@@ -188,7 +188,7 @@ ProductType: {
 }
 ```
 ### 7. Review
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Review implements Node{
   nr: ID!
@@ -204,12 +204,12 @@ type Review implements Node{
   reviewer: Person @Review(id: "person", relation: "nr")
 }
 ```
-####relational schema:
+#### relational schema:
 **Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 **Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 ```
 Review: {
     reviewer(review, args, context) {
@@ -222,7 +222,7 @@ Review: {
 ```
 
 ### 8. Person
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Person {
   nr: ID!
@@ -232,11 +232,11 @@ type Person {
   reviews: [Review] @Review(id: "nr", relation: "person")
 }
 ```
-####relational schema:
+#### relational schema:
 **Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
 **Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 ```
 Person: {
     reviews(person, args, context) {
@@ -248,7 +248,7 @@ person.nr});
 ```
 
 ### 9. Productfeatureproduct
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Productfeatureproduct{
   nr: ID!
@@ -257,12 +257,12 @@ type Productfeatureproduct{
 }
 ```
 
-####relational schema:
+#### relational schema:
 **ProductFeatureProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productFeature</span>)
 **ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 ```
 Productfeatureproduct: {
     product(Productfeatureproduct, args, context) {
@@ -275,7 +275,7 @@ Productfeatureproduct: {
 ```
 
 ### 10. ProductTypeProduct
-####GraphQL schema:
+#### GraphQL schema:
 ```
 type Producttypeproduct{
   nr: ID!
@@ -283,12 +283,12 @@ type Producttypeproduct{
   productType: ProductType @ProductType(id: "nr", relation: "Producttypeproduct")
 }
 ```
-####relational schema:
+#### relational schema:
 **ProductTypeProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productType</span>)
 **ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
-####Mapping:
+#### Mapping:
 ```
 Producttypeproduct: {
     product(Producttypeproduct, args, context) {
@@ -300,8 +300,8 @@ Producttypeproduct: {
 }
 ```
 
-###queries
-####GraphQL schema:
+### queries
+#### GraphQL schema:
 ```
 type Query { 
 Review(nr: ID!): Review @Review(id: "nr", relation: "nr") 
@@ -344,14 +344,14 @@ enum stringPattern {
     ends_with
 }
 ```
-####relational schema:
+#### relational schema:
 **Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
 **Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
 
-####Mapping:
+#### Mapping:
 ```
 Query: {
     Review: (_, {nr}, context){
