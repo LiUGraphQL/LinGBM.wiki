@@ -133,8 +133,6 @@ The dataset is scalable to different sizes based on a given scale factor, the nu
 |country|ISO3166|US 40%, UK 10%, JP 10%, CN 10%, 5% DE, 5% FR, 5% ES, 5% RU, 5% KR, 5% AT ||
 |publishDate|date |2000-09-20 to 2006-12-23|
 
-Per 1000 products, there are on average 500 persons generated.
-
 ### Review
 | Attribute |Data Type |range| note|
 | ------ | ------ | ------ | ------|
