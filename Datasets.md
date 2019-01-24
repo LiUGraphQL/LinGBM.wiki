@@ -80,8 +80,6 @@ The dataset is scalable to different sizes based on a given scale factor, the nu
 |Comment|String |50-150 words|
 |productPropertyTextualX| Literal|3-15 words|
 |productPropertyNumericX| Integer|1-2000|normal distribution|
-|Number of Reviews| |20,000|
-|Number of Rating Sites| |2|
 |productFeature| | |Every Product has about 10 -20 features|
 |publishDate|date |2000-09-20 to 2006-12-23|
 
