@@ -1,5 +1,5 @@
 
-The GraphQL schema map the relational schema based on the foreign key information in tables. An Object type in GraphQL schema corresponds to a table of the database schema. Each field in GraphQL schema can map to the column of the relational schema and relationship between tables.
+This document describes how exactly the GraphQL schema maps to the relational Database schema. An Object type in GraphQL schema corresponds to a table of the database schema. Each field in GraphQL schema can map to the column of the relational schema and relationship between tables, which is basically based on the foreign key information. 
 
 ### 1. Vendor
 
@@ -16,11 +16,10 @@ type Vendor {
   offers(limit: Int, offset: Int): [Offer]
 }
 ```
-#### relational schema:
+#### Relational schema:
 
-**Vendor** (nr, label, comment, homepage, country, publisher, publishDate)
-
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
+**Vendor** (<u>nr</u>, label, comment, homepage, country, publisher, publishDate)<br>
+**Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
 #### Mapping:
 
@@ -47,14 +46,12 @@ type Offer {
   vendor: Vendor @Offer(id: "vendor", relation: "nr")
 }
 ```
-#### relational schema:
+#### Relational schema:
 For table Offer, the primary key column is nr. Foreign key columns should be vendor and product, where Vendor and Product are the associated tables.
 
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
-
-**Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+**Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)<br>
+**Vendor** (<u>nr</u>, label, comment, homepage, country, publisher, publishDate)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 #### Mapping:
 
@@ -84,18 +81,14 @@ type Product {
 }
 ```
 
-#### relational schema:
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+#### Relational schema:
 
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
-
-**Producer** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
-
-**ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)
-
-**ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
-
-**Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
+**Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)<br>
+**Producer** (<u>nr</u>, label, comment, homepage, country, publisher, publishDate)<br>
+**ProductFeature** (<u>nr</u>, label, comment, publisher, publishDate)<br>
+**ProductType** (<u>nr</u>, label, comment, parent, publisher, publishDate)<br>
+**Review** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
 
 #### Mapping:
 ```
@@ -130,12 +123,10 @@ type ProductType {
   products: [Product] @Producttypeproduct(id: "product", relation: "productType")
 }
 ```
-#### relational schema:
-**ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
-
-**ProductTypeProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productType</span>)
+#### Relational schema:
+**ProductType** (<u>nr</u>, label, comment, parent, publisher, publishDate)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
+**ProductTypeProduct** (<u>nr</u>, <span style="border-bottom:1px solid black;">productType</span>)
 
 #### Mapping:
 ```
@@ -156,10 +147,9 @@ type ProductFeature {
   products(limit: Int): [Product] @Productfeatureproduct(id: "product", relation: "productFeature")
 }
 ```
-#### relational schema:
-**ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+#### Relational schema:
+**ProductFeature** (<u>nr</u>, label, comment, publisher, publishDate)<br>
+**Product** (<<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 #### Mapping:
 ```
@@ -183,10 +173,9 @@ type Producer {
   products: [Product] @Product(id: "nr", relation: "producer")
 }
 ```
-#### relational schema:
-**Producer** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+#### Relational schema:
+**Producer** (<u>nr</u>, label, comment, homepage, country, publisher, publishDate)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 #### Mapping:
 ```
@@ -213,12 +202,10 @@ type Review{
   reviewer: Person @Review(id: "person", relation: "nr")
 }
 ```
-#### relational schema:
-**Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
-
-**Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
+#### Relational schema:
+**Review** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
+**Person** (<u>nr</u>, name, mbox_sha1sum, country, publisher, publishDate)
 
 #### Mapping:
 ```
@@ -243,11 +230,10 @@ type Person {
   reviews: [Review] @Review(id: "nr", relation: "person")
 }
 ```
-#### relational schema:
+#### Relational schema:
 
-**Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
-
-**Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
+**Review** (<<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)<br>
+**Person** (<<u>nr</u>, name, mbox_sha1sum, country, publisher, publishDate)
 
 #### Mapping:
 ```
@@ -270,12 +256,10 @@ type Productfeatureproduct{
 }
 ```
 
-#### relational schema:
-**ProductFeatureProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productFeature</span>)
-
-**ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+#### Relational schema:
+**ProductFeatureProduct** (<u>product</u>, <u>productFeature</u>)<br>
+**ProductFeature** (<u>nr</u>, label, comment, publisher, publishDate)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 #### Mapping:
 ```
@@ -298,12 +282,10 @@ type Producttypeproduct{
   productType: ProductType @ProductType(id: "nr", relation: "Producttypeproduct")
 }
 ```
-#### relational schema:
-**ProductTypeProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productType</span>)
-
-**ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+#### Relational schema:
+**ProductTypeProduct** (<u>product</u>, <span style="border-bottom:1px solid black;">productType</span>)<br>
+**ProductType** (<u>nr</u>, label, comment, parent, publisher, publishDate)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 #### Mapping:
 ```
@@ -361,14 +343,11 @@ enum stringPattern {
     ends_with
 }
 ```
-#### relational schema:
-**Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
-
-**Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
-
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
-
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
+#### Relational schema:
+**Review** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)<br>
+**Person** (<u>nr</u>, name, mbox_sha1sum, country, publisher, publishDate)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
+**Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
 
 #### Mapping:
