@@ -3,7 +3,7 @@ This document describes the dataset that is used for the Linköping GraphQL Benc
 ## Relational model
 This part shows the relational model of the dataset. The BSBM data generator could output the dataset as a MySQL dump. This dump uses the following entity relationship and relational schema:
 
-![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ERDiagram.png)
+![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ER-2.png)
 
 The detailed information of cardinalities of the relationships refers to:
 
@@ -31,6 +31,8 @@ The detailed information of cardinalities of the relationships refers to:
 **ProductType** (<u>nr</u>, label, comment, parent)<br>
 **ProductTypeProduct** (<u>product</u>, <u>productType</u>)<br>
 **ProductFeatureProduct** (<u>product</u>, <u>productFeature</u>)<br>
+
+![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/RM.png)
 
   [1]: http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/
   [2]: http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html#triplenamedgraph
