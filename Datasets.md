@@ -21,14 +21,14 @@ The detailed information of cardinalities of the relationships refers to:
 
 ### Relational schema:
 
-**Vendor** (<u>nr</u>, label, comment, homepage, country, publisher, publishDate)<br>
-**Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)<br>
-**Producer** (<u>nr</u>, label, comment, homepage, country, publisher, publishDate)<br>
-**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
-**Person** (<u>nr</u>, name, mbox_sha1sum, country, publisher, publishDate)<br>
-**Review** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)<br>
-**ProductFeature** (<u>nr</u>, label, comment, publisher, publishDate)<br>
-**ProductType** (<u>nr</u>, label, comment, parent, publisher, publishDate)<br>
+**Vendor** (<u>nr</u>, label, comment, homepage, country)<br>
+**Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage)<br>
+**Producer** (<u>nr</u>, label, comment, homepage, country)<br>
+**Product** (<u>nr</u>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6)<br>
+**Person** (<u>nr</u>, name, mbox_sha1sum, country)<br>
+**Review** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher)<br>
+**ProductFeature** (<u>nr</u>, label, comment)<br>
+**ProductType** (<u>nr</u>, label, comment, parent)<br>
 **ProductTypeProduct** (<u>product</u>, <u>productType</u>)<br>
 **ProductFeatureProduct** (<u>product</u>, <u>productFeature</u>)<br>
 
