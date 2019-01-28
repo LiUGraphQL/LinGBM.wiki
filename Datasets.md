@@ -3,7 +3,7 @@ This document describes the dataset that is used for the Linköping GraphQL Benc
 ## Relational model
 This part shows the relational model of the dataset. The BSBM data generator could output the dataset as a MySQL dump. This dump uses the following entity relationship and relational schema:
 
-![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ER-2.png)
+![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ERD.png)
 
 The detailed information of cardinalities of the relationships refers to:
 
