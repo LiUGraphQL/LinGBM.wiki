@@ -2,13 +2,13 @@
 
 ```
 type Query {
-  Review(nr: ID!): Review @Review(id: "nr", relation: "nr")
-  Person(nr: ID!): Person @Person(id: "nr", relation: "nr")
-  Product(nr: ID!): Product @Product(id: "nr", relation: "nr")
-  Offer(nr: ID!): Offer @Offer(id: "nr", relation: "nr")
+  Review(nr: ID!): Review
+  Person(nr: ID!): Person
+  Product(nr: ID!): Product
+  Offer(nr: ID!): Offer
   offers(first: Int!, after: ID, order: [OffersSortingField]): [Offer]
-  Vendor(nr:ID!): Vendor @Vendor(id: "nr", relation:"nr")
-  reviews(where: ReviewWhereInput, order: ReviewOrderByInput, first: Int, after: String): [Review] @Review(id: "nr", relation: "product")
+  Vendor(nr:ID!): Vendor
+  reviews(where: ReviewWhereInput, order: ReviewOrderByInput, first: Int, after: String): [Review]
   reviewsConnection(where: ReviewWhereInput): ReviewConnection!
 }
 ```
@@ -34,19 +34,19 @@ type Offer {
   validTo: String
   deliveryDays: Int
   offerWebpage: String
-  product: Product @Offer(id: "product", relation: "nr")
-  vendor: Vendor @Offer(id: "vendor", relation: "nr")
+  product: Product
+  vendor: Vendor
 }
 
 type Product {
   nr: ID!
   label: String
   comment: String
-  offers: [Offer] @Offer(id: "nr", relation: "product")
-  producer: Producer @Product(id: "producer", relation: "nr")
-  type: ProductType @Producttypeproduct(id: "productType", relation: "product")
-  productFeature(limit: Int): [ProductFeature] @Productfeatureproduct(id: "productFeature", relation: "product")
-  reviews(where: ReviewWhereInput, order: ReviewsSortingCriterion, first: Int, after: String): [Review] @Review(id: "nr", relation: "product")
+  offers: [Offer]
+  producer: Producer
+  type: ProductType
+  productFeature(limit: Int): [ProductFeature]
+  reviews(where: ReviewWhereInput, order: ReviewsSortingCriterion, first: Int, after: String): [Review]
 }
 
 type ProductType {
@@ -54,14 +54,14 @@ type ProductType {
   label: String
   comment: String
   parent: ProductType
-  products: [Product] @Producttypeproduct(id: "product", relation: "productType")
+  products: [Product]
 }
 
 type ProductFeature {
   nr: ID!
   label: String
   comment: String
-  products(limit: Int): [Product] @Productfeatureproduct(id: "product", relation: "productFeature")
+  products(limit: Int): [Product]
 }
 
 type Producer {
@@ -70,7 +70,7 @@ type Producer {
   comment: String
   homepage: String
   country: Country
-  products: [Product] @Product(id: "nr", relation: "producer")
+  products: [Product]
 }
 
 type Review{
@@ -83,8 +83,8 @@ type Review{
   rating3: Int
   rating4: Int
   publishDate: Date
-  reviewFor: Product @Review(id: "product", relation: "nr")
-  reviewer: Person @Review(id: "person", relation: "nr")
+  reviewFor: Product
+  reviewer: Person
 }
 
 type Person {
@@ -92,19 +92,19 @@ type Person {
   name: String
   mbox_sha1sum: String
   country: Country
-  reviews: [Review] @Review(id: "nr", relation: "person")
+  reviews: [Review]
 }
 
 type Productfeatureproduct{
   nr: ID!
-  product: Product @Product(id: "nr", relation: "Productfeatureproduct")
-  productFeature: ProductFeature @ProductFeature(id: "nr", relation: "Productfeatureproduct")
+  product: Product
+  productFeature: ProductFeature
 }
 
 type Producttypeproduct{
   nr: ID!
-  product: Product @Product(id: "nr", relation: "Productfeatureproduct")
-  productType: ProductType @ProductType(id: "nr", relation: "Producttypeproduct")
+  product: Product
+  productType: ProductType
 }
 
 enum OffersSortingField {
@@ -132,7 +132,7 @@ enum ReviewString {
     title
 }
 
-enum stringPattern {
+enum StringPattern {
     contains
     starts_with
     ends_with
