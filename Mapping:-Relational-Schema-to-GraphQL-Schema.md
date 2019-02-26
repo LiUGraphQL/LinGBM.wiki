@@ -24,7 +24,7 @@ type Vendor {
   country: Country
   publisher: Int
   publishDate: Date
-  offers(limit: Int, offset: Int): [Offer]
+  offers: [Offer]
 }
 
 scalar Date
@@ -46,7 +46,7 @@ Field ***country*** of Object type *Vendor* maps to the attribute *country* of t
 Field ***publisher*** of Object type *Vendor* maps to the attribute *publisher* of table *Vendor*, where the type of field *publisher* is **Int**, a scalar type;<br>
 Field ***publishDate*** of Object type *Vendor* maps to the attribute *publishDate* of table *Vendor*, where the type of field *publishDate* is a specified custom scalar type **Date**.
 
-Field ***offers*** of Object type *Vendor* maps to the table *Offer* in the relational model, where field *offers* is a **list** type (wrapping an object type *Offer*). The arguments **limit** and **offset** of field *offers* refer to the number of offer and start point from the *#offer*, for example, *offers(4, 2)* ask for the next four offers, starting from the 2ed offer.
+Field ***offers*** of Object type *Vendor* maps to the table *Offer* in the relational model, where field *offers* is a **list** type (wrapping an object type *Offer*).
 
 ### 2. Offer
 
@@ -161,7 +161,7 @@ type ProductFeature {
   nr: ID!
   label: String
   comment: String
-  products(limit: Int): [Product]
+  products: [Product]
 }
 ```
 #### relational schema:
