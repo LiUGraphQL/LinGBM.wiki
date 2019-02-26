@@ -1,15 +1,45 @@
 ### The schema allows the following queries:
 
 ```
-type Query {
-  Review(nr: ID!): Review
-  Person(nr: ID!): Person
-  Product(nr: ID!): Product
-  Offer(nr: ID!): Offer
-  offers(first: Int!, after: ID, order: [OffersSortingField]): [Offer]
-  Vendor(nr:ID!): Vendor
-  reviews(where: ReviewWhereInput, order: ReviewOrderByInput, first: Int, after: String): [Review]
-  reviewsConnection(where: ReviewWhereInput): ReviewConnection!
+type Query { 
+    Review(nr: ID!): Review
+    Person(nr: ID!): Person
+    Product(nr: ID!): Product
+    Offer(nr: ID!): Offer 
+    offers(limit: Int, offset: Int, orderField: [OffersSortingField], slope:[sloping]): [Offer]
+    Vendor(nr:ID!): Vendor
+    reviews(reviewField: [ReviewField], targetString: String, pattern: [FilterPattern]): [Review] 
+}
+
+enum OffersSortingField {
+  nr
+  product
+  producer
+  vendor
+  price
+  validFrom
+  validTo
+  deliveryDays
+  deliveryDays
+  offerWebpage
+  publisher
+  publishDate
+}
+
+enum sloping {
+  ASC
+  DESC
+}
+
+enum ReviewField {
+    text
+    title
+}
+
+enum FilterPattern {
+    contains
+    starts_with
+    ends_with
 }
 ```
 
@@ -24,7 +54,7 @@ type Vendor {
   country: Country
   publisher: Int
   publishDate: Date
-  offers(limit: Int, offset: Int): [Offer]
+  offers: [Offer]
 }
 
 type Offer {
@@ -45,8 +75,8 @@ type Product {
   offers: [Offer]
   producer: Producer
   type: ProductType
-  productFeature(limit: Int): [ProductFeature]
-  reviews(where: ReviewWhereInput, order: ReviewsSortingCriterion, first: Int, after: String): [Review]
+  productFeature: [ProductFeature]
+  reviews: [Review]
 }
 
 type ProductType {
@@ -61,7 +91,7 @@ type ProductFeature {
   nr: ID!
   label: String
   comment: String
-  products(limit: Int): [Product]
+  products: [Product]
 }
 
 type Producer {
@@ -93,48 +123,5 @@ type Person {
   mbox_sha1sum: String
   country: Country
   reviews: [Review]
-}
-
-type Productfeatureproduct{
-  nr: ID!
-  product: Product
-  productFeature: ProductFeature
-}
-
-type Producttypeproduct{
-  nr: ID!
-  product: Product
-  productType: ProductType
-}
-
-enum OffersSortingField {
-  nr
-  product
-  producer
-  vendor
-  price
-  validFrom
-  validTo
-  deliveryDays
-  deliveryDays
-  offerWebpage
-  publisher
-  publishDate
-}
-
-enum sloping {
-  ASC
-  DESC
-}
-
-enum ReviewString {
-    text
-    title
-}
-
-enum StringPattern {
-    contains
-    starts_with
-    ends_with
 }
 ```
