@@ -36,9 +36,10 @@ scalar Date
 
 #### Mapping:
 
-Object type *Vendor* in GraphQL schema corresponds to the table *Vendor* in the relational model. 
+The object type *Vendor* in the GraphQL schema corresponds to the table *Vendor* in the relational model. That is, for every row in the *Vendor* table, there exists an object of type *Vendor*. For this object, the values of its fields are determined as follows:
 
-Field ***nr*** of Object type *Vendor* maps to the attribute *nr* of the table *Vendor*, where field *nr* is a non-nullable value of **ID** type; <br>
+* The value of the field ***nr*** is the value of the attribute *nr* that the corresponding row has in the table *Vendor*;
+
 Field ***label*** of Object type *Vendor* maps to the attribute *label* of table *Vendor*, where the type of field *label* is **String**, a scalar type;<br>
 Field ***comment*** of Object type *Vendor* maps to the attribute *comment* of table *Vendor*, where the type of field *comment* is **String**, a scalar type;<br>
 Field **homepage** of Object type *Vendor* maps to the attribute *homepage* of table *Vendor*, where the type of field *homepage* is **String**, a scalar type;<br>
@@ -46,7 +47,7 @@ Field ***country*** of Object type *Vendor* maps to the attribute *country* of t
 Field ***publisher*** of Object type *Vendor* maps to the attribute *publisher* of table *Vendor*, where the type of field *publisher* is **Int**, a scalar type;<br>
 Field ***publishDate*** of Object type *Vendor* maps to the attribute *publishDate* of table *Vendor*, where the type of field *publishDate* is a specified custom scalar type **Date**.
 
-Field ***offers*** of Object type *Vendor* maps to the table *Offer* in the relational model, where field *offers* is a **list** type (wrapping an object type *Offer*).
+* The value of the ***offers*** field is an array containing each *Offer* object (created as described for the ***Offer*** type) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
 
 ### 2. Offer
 
