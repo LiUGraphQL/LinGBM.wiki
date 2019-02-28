@@ -1,4 +1,4 @@
-### The schema allows the following queries:
+### The schema allows the following queries
 
 ```
 type Query { 
@@ -6,11 +6,16 @@ type Query {
     Person(nr: ID!): Person
     Product(nr: ID!): Product
     Offer(nr: ID!): Offer 
-    offers(limit: Int, offset: Int, orderField: [OffersSortingField], slope:[sloping]): [Offer]
+    offers(limit: Int, offset: Int, orderField: [OffersSortingField], direction:[direction]): [Offer]
     Vendor(nr:ID!): Vendor
     reviews(reviewField: [ReviewField], targetString: String, pattern: [FilterPattern]): [Review] 
 }
+```
 
+### Enumeration types
+
+#### OffersSortingField
+```
 enum OffersSortingField {
   nr
   product
@@ -25,17 +30,25 @@ enum OffersSortingField {
   publisher
   publishDate
 }
+```
 
-enum sloping {
+#### direction
+```
+enum direction {
   ASC
   DESC
 }
+```
 
+#### ReviewField
+```
 enum ReviewField {
     text
     title
 }
-
+```
+#### FilterPattern
+```
 enum FilterPattern {
     contains
     starts_with
@@ -45,6 +58,7 @@ enum FilterPattern {
 
 ### Object type
 
+#### Vendor
 ```
 type Vendor {
   nr: ID!
@@ -56,7 +70,9 @@ type Vendor {
   publishDate: Date
   offers: [Offer]
 }
-
+```
+#### Offer
+```
 type Offer {
   nr: ID!
   price: Float
@@ -67,7 +83,9 @@ type Offer {
   product: Product
   vendor: Vendor
 }
-
+```
+#### Product
+```
 type Product {
   nr: ID!
   label: String
@@ -78,7 +96,9 @@ type Product {
   productFeature: [ProductFeature]
   reviews: [Review]
 }
-
+```
+#### ProductType
+```
 type ProductType {
   nr: ID!
   label: String
@@ -86,14 +106,18 @@ type ProductType {
   parent: ProductType
   products: [Product]
 }
-
+```
+#### ProductFeature
+```
 type ProductFeature {
   nr: ID!
   label: String
   comment: String
   products: [Product]
 }
-
+```
+#### Producer
+```
 type Producer {
   nr: ID!
   label: String
@@ -102,7 +126,9 @@ type Producer {
   country: Country
   products: [Product]
 }
-
+```
+#### Review
+```
 type Review{
   nr: ID!
   title: String
@@ -116,7 +142,9 @@ type Review{
   reviewFor: Product
   reviewer: Person
 }
-
+```
+#### Person
+```
 type Person {
   nr: ID!
   name: String
