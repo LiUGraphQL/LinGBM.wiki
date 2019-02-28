@@ -47,7 +47,7 @@ Field ***country*** of Object type *Vendor* maps to the attribute *country* of t
 Field ***publisher*** of Object type *Vendor* maps to the attribute *publisher* of table *Vendor*, where the type of field *publisher* is **Int**, a scalar type;<br>
 Field ***publishDate*** of Object type *Vendor* maps to the attribute *publishDate* of table *Vendor*, where the type of field *publishDate* is a specified custom scalar type **Date**.
 
-* The value of the ***offers*** field is an array containing each *Offer* object (created as described for the ***Offer*** type) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
+* The value of the ***offers*** field is an array containing each *Offer* object ([created as described for the ***Offer*** type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping:-Relational-Schema-to-GraphQL-Schema#2-offer)) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
 
 ### 2. Offer
 
