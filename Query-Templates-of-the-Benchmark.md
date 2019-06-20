@@ -9,14 +9,14 @@ While every offer is about a single product, from products to reviews we have a 
 By requesting several attributes of the leaf nodes of the result (i.e., the reviews) this query template covers chokepoint CP 1.1. Additionally, to a lesser degree, the template also covers CP 2.2 (because of the traversal from an offer to its product) and CP 2.1 (because of the traversal from the product to its reviews).
 
 **Choke points**: 
-CP 1.1: Multi-attribute retrieval
+CP 1.1: Multi-attribute retrieval<br>
 CP 2.1 Traversal of different 1:N relationship types   (there is no traversal of multiple different 1:N)
-(CP 2.2: Efficient traversal of 1:1 relationship types)
-**Placeholder**: $offerID
-**Placeholder type**: ID
-**Placeholder meaning**: the nr attribute of some offers
-**Possible values of the placeholder**: All the possible offer IDs can be used for this query template.
-**Instances**: For a scale factor of N, we can generate 20*N instances of this query template, because per 1000 products, there are 20000 offers generated.
+(CP 2.2: Efficient traversal of 1:1 relationship types)<br>
+**Placeholder**: $offerID<br>
+**Placeholder type**: ID<br>
+**Placeholder meaning**: the nr attribute of some offers<br>
+**Possible values of the placeholder**: All the possible offer IDs can be used for this query template.<br>
+**Instances**: For a scale factor of N, we can generate 20\*N instances of this query template, because per 1000 products, there are 20000 offers generated.<br>
 **Template:**
 ```
 query offer_product_review($offerID:ID)
@@ -35,14 +35,15 @@ Queries of this template retrieve all the reviews about all the products of a gi
 
 Hence, these queries traverse along a sequence of two 1: N relationships. The first one (from the given producer to its products) has an average out-degree of 50, and the second one (from the products to the reviews) has an average out-degree of 10. Consequently, the result tree of such a query has about 500 leaf nodes that are all different from one another.
 
-Due to the traversal along a sequence of 1: N relationships, this template covers chokepoint CP 2.1.
+Due to the traversal along a sequence of 1: N relationships, this template covers chokepoint CP 2.1.<br>
 Choke points: CP 2.1 (Traversal of different 1: N relationship types)
-Placeholder: $producerID
-Placeholder type: ID
-Placeholder meaning: the nr attribute of some producer
-The possible value of the placeholder: All the possible producer IDs can be used for this query template.
-Instances: For a scale factor of N, we can generate N/50 instances of this query template, because per 1000 products, there are 22 producers generated.
+Placeholder: $producerID<br>
+Placeholder type: ID<br>
+Placeholder meaning: the nr attribute of some producer<br>
+The possible value of the placeholder: All the possible producer IDs can be used for this query template.<br>
+Instances: For a scale factor of N, we can generate N/50 instances of this query template, because per 1000 products, there are 22 producers generated.<br>
 Template:
+```
 query producer_product_review($producerID:ID)
 {
   Producer(nr:$producerID) {
@@ -51,22 +52,24 @@ query producer_product_review($producerID:ID)
     }
   }
 }
+```
 #### Q3. review_product_producttype_parenttype
 Description: Queries of this template retrieve several attributes of both the product type and its parent type for a product discussed by a given review.
 
 These queries traverse along a sequence of three N:1 relationships, because every review is about one product, and every product has one product type which, in turn, has one parent type. Hence, given a review, there is only one corresponding parent type in the dataset. Consequently, the result tree of such a query has only a single leaf node.
 
-Due to the traversal along a sequence of N:1 relationships, queries of this template cover chokepoint CP 2.2. By requesting several attributes of some internal nodes of the result tree (namely, the product type nodes) these queries cover chokepoints CP 2.3 and CP 1.1. Additionally, CP 1.1 is covered again by requesting multiple attributes of the leaf node (the parent type).
-Choke points: 
-CP 1.1 Multi-attribute retrieval
-CP 2.2 Traversal of different 1:1 relationship types
-CP 2.3: Relationship traversal with and without retrieval of intermediate object data
-Placeholder: $reviewID
-Placeholder type: ID
-Placeholder meaning: the nr attribute of some review
+Due to the traversal along a sequence of N:1 relationships, queries of this template cover chokepoint CP 2.2. By requesting several attributes of some internal nodes of the result tree (namely, the product type nodes) these queries cover chokepoints CP 2.3 and CP 1.1. Additionally, CP 1.1 is covered again by requesting multiple attributes of the leaf node (the parent type).<br>
+Choke points: <br>
+CP 1.1 Multi-attribute retrieval<br>
+CP 2.2 Traversal of different 1:1 relationship types<br>
+CP 2.3: Relationship traversal with and without retrieval of intermediate object data<br>
+Placeholder: $reviewID<br>
+Placeholder type: ID<br>
+Placeholder meaning: the nr attribute of some review<br>
 The possible value of the placeholder: All the possible review IDs can be used for this query template.
-Instances: For a scale factor of N, we can generate 10*N instances of this query template, because per 1000 products, there are 10,000 reviews generated.
+Instances: For a scale factor of N, we can generate 10*N instances of this query template, because per 1000 products, there are 10,000 reviews generated.<br>
 Template:
+```
 query review_product_producttype_parenttype($reviewID:ID)
 {
   review(nr:$reviewID) {
@@ -80,6 +83,7 @@ query review_product_producttype_parenttype($reviewID:ID)
     }
   }
 }
+```
 
 #### Q4. offer_product_review_person_country
 Description: 
@@ -99,6 +103,7 @@ Placeholder meaning: the nr attribute of some product
 Possible values of the placeholder: All the possible offer IDs can be used for this query template.
 Instances: For a scale factor of N, we can generate 20*N instances of this query template, because per 1000 products, there are 20,000 offers generated.
 Template:
+```
 query offer_product_review_person_country($offerID:ID)
 {
   offer(nr:$offerID) {
@@ -119,8 +124,9 @@ query offer_product_review_person_country($offerID:ID)
     }
   }
 }
+```
 
-Q5. product_review_product4
+#### Q5. product_review_product4
 Description: 
 Queries of this template go from a given product to its reviews and back, repeatedly for four times, and request the review titles along the way and the product label in the end. 
  
@@ -139,6 +145,7 @@ Placeholder meaning: the nr attribute of some product
 The possible value of the placeholder: All the possible product IDs can be used for this query template.
 Instances: For a scale factor of N, we can generate N instances of this query template, because the BSBM data generator is scaled by the number of products.
 Template:
+```
 query product_review_product($productID:ID)
 {
   Product(nr:$productID) {
@@ -164,7 +171,8 @@ query product_review_product($productID:ID)
     }
   }
 }
-Q6. vendor_offer_product_producer_country
+```
+#### Q6. vendor_offer_product_producer_country
 Description:
 Queries of this template retrieve the country of the producers that produce the products offered by a given vendor.
  
@@ -182,6 +190,7 @@ Placeholder meaning: the nr attribute of some vendor
 The possible value of the placeholder: All the possible vendor_id could be used for this query template.
 Instances: For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.
 Template:
+```
 query vendor_offer_product_producer_country($vendorID:ID)
 {
   Vendor(nr:$vendorID) {
@@ -194,7 +203,8 @@ query vendor_offer_product_producer_country($vendorID:ID)
     }
   }
 }
-Q7. paging_with_offset_as_counter (orders of a vendor)
+```
+#### Q7. paging_with_offset_as_counter (orders of a vendor)
 Description:
 Queries of this template retrieve data about 10 offers of a given vendor where these offers must be the first 10 at a given offset within the list of all offers of the given vendor.
  
@@ -213,6 +223,7 @@ Placeholder meaning: $vendorID is the nr attribute of some vendor, and $offset s
 The possible value of the placeholder: The vendor to be used for $id can be any vendor (chosen randomly);  the value of $offset is selected by random from the interval [1,200].
 Instances: For a scale factor of N, we can generate about 20*N (i.e., (N/100)*2000) instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for $offset is about 2000 because, on average, every vendor has 2000 offers. 
 Template:
+```
 query paging_with_offset_as_counter($vendorID:ID, $offset:Int)
 {
   Vendor(nr:$vendorID) {
@@ -222,7 +233,8 @@ query paging_with_offset_as_counter($vendorID:ID, $offset:Int)
     }
   }
 }
-Q8. sorting_with_paging (all orders)
+```
+#### Q8. sorting_with_paging (all orders)
 Description:
 Queries of this template retrieve data about a given number of offers that are the first in the list of all offers sorted by a given ordering criterion. 
  
@@ -240,6 +252,7 @@ Placeholder meaning: $cnt is the number of offers to be retrieved, $attrOffer1 s
 The possible value of the placeholder: The value of $cnt is selected by random from the interval [200, 300];  the value of $attrOffer1 is selected by random from all 10 values of OffersSortingField, and the same holds for $attrOffer2.
 Instances: We can generate 10,000 (i.e.100*10*9) instances of this query template, because the number of value for $attr1 and for $attr2 is 10, respectively, and there are 100 possible values for $cnt.
 Template:
+```
 query sorting_with_paging($cnt:Int, $attrOffer1:OffersSortingField, $attrOffer2:OffersSortingField)
 {
   offers(limit:$cnt, order:[$attrOffer1, $attrOffer2]) {
@@ -248,7 +261,8 @@ query sorting_with_paging($cnt:Int, $attrOffer1:OffersSortingField, $attrOffer2:
     price
   }
 }
-Q9. paging_and_sorting (reviews)
+```
+#### Q9. paging_and_sorting (reviews)
 Description: 
 Queries of this template retrieve data about the reviews for the products in the first 50 offers by a given vendor. For each such product, the reviews have to be sorted on a given field. Hence, in contrast to the previous query template, which is about sorting a whole set of things (offers in this specific case), this query template requires sorting in separate subsets (namely, sets of reviews).
 
@@ -267,11 +281,12 @@ CP 2.5: Acyclic relationship traversal that visits data objects repeatedly  (!!!
 CP 3.1: Paging without offset
 CP 3.3: Ordering
 Placeholders: $vendorID, $attrReview 
-Placeholder type: ID, ReviewField 
+Placeholder type: ID, ReviewFieldInput 
 Placeholder meaning: $vendorID is the nr attribute of some vendor, and, $attrReview specifies the field of reviews to be used for sorting 
-The possible value of the placeholder: The vendor to be used for $id can be any vendor (chosen randomly), for the dataset with scale factor N, there are about N/100 vendors in total;  the value $attr is selected by random from all 9 values of ReviewField.
-Instances: For a scale factor of N, we can generate (N/100)*9 instances of this query template, because per 1000 products, there are 12 vendors generated. And the number of possible values for $attr is 9.
+The possible value of the placeholder: The vendor to be used for $id can be any vendor (chosen randomly), for the dataset with scale factor N, there are about N/100 vendors in total;  the value $attrReview is selected by random from all 9 values of ReviewField.
+Instances: For a scale factor of N, we can generate (N/100)*9 instances of this query template, because per 1000 products, there are 12 vendors generated. And the number of possible values for $attrReview is 9.
 Template:
+```
 query paging_and_sorting($vendorID:ID, $attrReview:ReviewFieldInput)
 {
   Vendor(nr:$vendorID) {
@@ -287,7 +302,9 @@ query paging_and_sorting($vendorID:ID, $attrReview:ReviewFieldInput)
     }
   }
 }
-Q10. stringMatching
+```
+
+#### Q10. stringMatching
 Description:
 Queries of this template retrieve all reviews with text that contains the given string.
  
@@ -298,23 +315,26 @@ Primarily, this query template covers chokepoint CP 4.1. Additionally, by reques
 Choke points:
 CP 1.1 Multi-attribute retrieval
 CP 4.1 String matching
-Placeholder: <$keyword >
+Placeholder: <$textOfReviewKeyword>
 Placeholder type: < String >
 Placeholder meaning: < the target string which is contained in the text of reviews>
-Possible value of the placeholder: < The value of $keyword can be any word from dictionary 2 in BSBM (around 90,000 words totally)
+Possible value of the placeholder: < The value of $textOfReviewKeyword can be any word from dictionary 2 in BSBM (around 90,000 words totally)
 Instances: We can generate around 90,000 instances of this query template, because the text of review is a string with 50-200 terms, which is generated from 90,000 words.
 Template:
-query stringMatching($keyword:String)
+```
+query stringMatching($textOfReviewKeyword:String)
 {
   reviewSearch(field:text,
                criterion:contains,
-               pattern:$keyword)
+               pattern:$textOfReviewKeyword)
   {
     title 
     label
   }
 }
-Q11. subquerySearch
+```
+
+#### Q11. subquerySearch
 Description:
 Queries of this template search for all offers of a given vendor by using a search condition (instead of starting the traversal from the given vendor as done in Q6). Then, for each offer, the price and the offerWebpage is requested, as well as data about the offered product.
 
@@ -332,6 +352,7 @@ Placeholder meaning: <$vendorID is the nr attribute of some vendors>
 Possible value of the placeholder: < The vendor to be used for $vendorID can be any vendor (chosen randomly)>
 Instances: For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.
 Template:
+```
 query subquerySearch($vendorID:ID)
 {
 offers(where: { vendor: {nr:$vendorID} } )
@@ -341,7 +362,9 @@ offers(where: { vendor: {nr:$vendorID} } )
             product {label comments}
     }
 }
-Q12. subqueryFilter1
+```
+
+#### Q12. subqueryFilter1
 Description:
 Queries of this template retrieve data about offers for products of a given producer. These offers are filtered based on a given vendor ID. The filter condition in this query template is the same as the search condition in the previous template.
  
@@ -359,6 +382,7 @@ Placeholder meaning: <$producerID is the nr attribute of some producer, and $ven
 The possible value of the placeholder: < The producer to be used for $producerID can be any producer(chosen randomly); and the vendor to be use for $vendorID can be any vendor (chosen randomly)>
 Instances: For a scale factor of N, we can generate (N/50)*(N/100) instances of this query template, because per 1000 products, there are 22 producers and 12 vendors generated.
 Template:
+```
 query subqueryFilter1($producerID:ID, $vendorID:ID)
 {
   Producer(nr:$producerID) {
@@ -371,7 +395,9 @@ product {label comments}
      }
   }
 }
-Q13. subqueryFilter2
+```
+
+#### Q13. subqueryFilter2
 Description:
 Queries of this template retrieve data about offers for products of a given producer. These offers are filtered based on a date associated with the vendors of the offers. By using a date range test, the filter condition in this query template is more complex than the one in the previous template.
  
@@ -390,6 +416,7 @@ Placeholder meaning:  $producerID is the nr attributes of some producers, and $d
 The possible value of the placeholder: The producer to be used for $producerID can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from from 2000-09-20 to 2006-12-23
 Instances: For a scale factor of N, we can generate (N/50)*2285 instances of this query template, because per 1000 products, there are 22 producers generated. In addition, the number of possible values for $date is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23). 
 Template:
+```
 query subqueryFilter2($producerID:ID, $date: Date)
 {
   Producer(nr:$producerID) {
@@ -402,7 +429,9 @@ product {label comments}
      }
   }
 }
-Q14. multipleFilters
+```
+
+#### Q14. multipleFilters
 Description:
 Queries of this template retrieve products that produced by a given producer and then retrieve offers that offer these products. Then the queries filter these offers by conjunctions of multiple conditions in a subquery. Lastly, queries retrieve price and offerWebpage of these offers and further retrieve product of these offers.
  
@@ -419,10 +448,11 @@ CP 4.3 Subquery-based filtering
 CP 4.5 Multiple filter conditions
 Placeholder: $producerID; $date; $commentOfVendorkeyword
 Placeholder type: ID; Date; String
-Placeholder meaning: $producerID is  the nr attribute of some producer; $date specifies a date; $keyword is the target string which is contained in the comment of vendor
-The possible value of the placeholder: The producer to be used for $producerID can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from 2000-09-20 to 2006-12-23; the value of $keyword is any words from dictionary 2 (around 90,000 words).
+Placeholder meaning: $producerID is  the nr attribute of some producer; $date specifies a date; $commentOfVendorKeyword is the target string which is contained in the comment of vendor
+The possible value of the placeholder: The producer to be used for $producerID can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from 2000-09-20 to 2006-12-23; the value of $commentOfVendorKeyword is any words from dictionary 2 (around 90,000 words).
 Instances: For a scale factor of N, we can generate (N/50)*(2285)*90,000 instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for $date is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23), and the comment of vendor is a string with 20-50 terms, which is generated from 90,000 words.
 Template:
+```
 query multipleFilters($producerID:ID,$date:Date, $commentOfVendorkeyword:String){
   Producer(nr:$producerID) {
 product {
@@ -440,7 +470,9 @@ product {label comments}
      }
   }
 }
-Q15. count
+```
+
+#### Q15. count
 Description:
 Queries of this template return the number of offers of a given vendor.
  
@@ -455,6 +487,7 @@ Placeholder meaning: $vendorID is  the nr attribute of some vendors
 Possible value of the placeholder: The vendor to be used for $vendorID can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.
 Instances: For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.
 Template:
+```
 query aggregation_query ($vendorID:ID){
 Vendor(nr:$vendorID){
   offersConnection{
@@ -464,9 +497,9 @@ Vendor(nr:$vendorID){
 }
 } 
 }
+```
 
-
-Q16. aggregation
+#### Q16. aggregation
 Description:
 Queries of this template retrieve some aggregation values of price for all offers of a given vendor.
  
@@ -482,6 +515,7 @@ Placeholder meaning: $vendorID is  the nr attribute of some vendors
 Possible value of the placeholder: The vendor to be used for $vendorID can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.
 Instances: For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.
 Template:
+```
 query aggregation_query ($vendorID:ID){
 Vendor(nr:$vendorID){
   offersConnection{
@@ -496,3 +530,4 @@ Vendor(nr:$vendorID){
 }
 }
 }
+```
