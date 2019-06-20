@@ -1,3 +1,6 @@
+This is an uncompleted version...
+TODO:
+
 ### Description of query templates
 
 #### Q1. offer_product_review
