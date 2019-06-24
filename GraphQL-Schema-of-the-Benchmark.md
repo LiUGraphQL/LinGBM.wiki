@@ -3,13 +3,13 @@
 ```
 type Query 
 {
-Review(nr: ID!): Review
-Product(nr: ID!): Product
-Offer(nr: ID!): Offer
-Producer(nr: ID!): Producer
-Vendor(nr:ID!): Vendor
-offers(where: [offerWhereInput], limit: Int, order: [orderFieldInput]): [Offer]
-reviewSearch(field: [ReviewFieldInput], criterion: [matchCriterion], pattern: String): [Review]
+  review(nr: ID!): Review
+  product(nr: ID!): Product
+  offer(nr: ID!): Offer
+  producer(nr: ID!): Producer
+  vendor(nr:ID!): Vendor
+  offers(where: [offerWhereInput], limit: Int, order: [orderFieldInput]): [Offer]
+  reviewSearch(field: ReviewFieldInput!, criterion: matchCriterion!, pattern: String!): [Review]
 }
 ```
 
@@ -135,7 +135,7 @@ type CollectionOfEdgesToOffers
 type AggregateOffers 
 {
   count: Int!
-  Price: PriceAggregationOfOffers!
+  price: PriceAggregationOfOffers!
 }
 ```
 #### PriceAggregationOfOffers
@@ -152,7 +152,7 @@ Type PriceAggregationOfOffers
 ```
 type Country 
 {
-  code: Code
+  code: Code!
 }
 ```
 
@@ -160,29 +160,29 @@ type Country
 
 ### input types
 
-#### orderFieldInput
+#### OrderFieldInput
 ```
-Input orderFieldInput
+Input OrderFieldInput
 {
   orderField1: OffersSortingField
   orderField2: OffersSortingField
 }
 ```
-#### offerWhereInput
+#### OfferWhereInput
 ```
-input offerWhereInput
+input OfferWhereInput
 {
-  AND: [offerWhereInput]
-  OR: [offerWhereInput]
+  AND: [offerWhereInput!]
+  OR: [offerWhereInput!]
   NOT: offerWhereInput
   vendor: vendorFieldInput
 }
 
 ```
 
-#### vendorFieldInput
+#### VendorFieldInput
 ```
-input vendorFieldInput
+input VendorFieldInput
 {
   nr: ID
   comment: [StringMatching]
@@ -231,14 +231,6 @@ publisher
 publishDate
 }
 
-```
-
-#### direction
-```
-enum direction {
-  ASC
-  DESC
-}
 ```
 
 #### ReviewField
