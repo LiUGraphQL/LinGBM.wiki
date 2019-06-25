@@ -8,9 +8,10 @@ type Query
   offer(nr: ID!): Offer
   producer(nr: ID!): Producer
   vendor(nr:ID!): Vendor
-  offers(where: [offerWhereInput], limit: Int, order: [orderFieldInput]): [Offer]
-  reviewSearch(field: ReviewFieldInput!, criterion: matchCriterion!, pattern: String!): [Review]
+  offers(where: OfferWhereInput, limit: Int, order: [OrderFieldInput]): [Offer]
+  reviewSearch(field: ReviewFieldInput!, criterion: StringCriterion!, pattern: String!): [Review]
 }
+
 ```
 
 ### Object type
@@ -42,7 +43,7 @@ type Offer
   validTo: Date
   deliveryDays: Int
   offerWebpage: String
-  Publisher: Int
+  publisher: Int
   publishDate: Date
   product: Product
   vendor: Vendor
@@ -60,7 +61,7 @@ type Product
   features: [ProductFeature]
   publishDate: Date
   reviews(order:[ReviewSortingCriterion]): [Review]
-  offers(where: [offerWhereInput]): [Offer]
+  offers(where: offerWhereInput): [Offer]
 }
 ```
 #### ProductType
@@ -140,7 +141,7 @@ type AggregateOffers
 ```
 #### PriceAggregationOfOffers
 ```
-Type PriceAggregationOfOffers
+type PriceAggregationOfOffers
 {
   sum: Float!
   avg: Float!
@@ -162,7 +163,7 @@ type Country
 
 #### OrderFieldInput
 ```
-Input OrderFieldInput
+input OrderFieldInput
 {
   orderField1: OffersSortingField
   orderField2: OffersSortingField
@@ -170,14 +171,31 @@ Input OrderFieldInput
 ```
 #### OfferWhereInput
 ```
-input OfferWhereInput
-{
-  AND: [offerWhereInput!]
-  OR: [offerWhereInput!]
-  NOT: offerWhereInput
-  vendor: vendorFieldInput
+union OfferWhereInput = AndExp|OrExp|NotExp|FieldExp
+```
+#### AndExp
+```
+input AndExp{
+  AND: [OfferWhereInput]
 }
-
+```
+#### OrExp
+```
+input OrExp{
+  OR: [OfferWhereInput]
+}
+```
+#### NotExp
+```
+input NotExp{
+  NOT: OfferWhereInput
+}
+```
+#### FieldExp
+```
+input FieldExp{
+  vendor: VendorFieldInput
+}
 ```
 
 #### VendorFieldInput
@@ -185,13 +203,13 @@ input OfferWhereInput
 input VendorFieldInput
 {
   nr: ID
-  comment: [StringMatching]
-  publishDate: [DateMatching] 
+  comment: StringMatching
+  publishDate: DateMatching
 }
 ```
 #### DateMatching
 ```
-Input DateMatching
+input DateMatching
 {
   criterion: DateCriterion
   date: Date
@@ -200,7 +218,7 @@ Input DateMatching
 ```
 #### StringMatching
 ```
-Input StringMatching
+input StringMatching
 {
   criterion: StringCriterion
   pattern: String
@@ -209,10 +227,10 @@ Input StringMatching
 ```
 #### ReviewSortingCriterion
 ```
-Input ReviewSortingCriterion
+input ReviewSortingCriterion
 {
-  Field: ReviewFieldInput
-  Direction: SortDirection
+  field: ReviewFieldInput
+  direction: SortDirection
 }
 ```
 
@@ -221,66 +239,33 @@ Input ReviewSortingCriterion
 #### OffersSortingField
 ```
 enum OffersSortingField 
-{ nr
-price
-validFrom
-validTo
-deliveryDays
-offerWebpage
-publisher
-publishDate
+{ 
+  nr
+  price
+  validFrom
+  validTo
+  deliveryDays
+  offerWebpage
+  publisher
+  publishDate
 }
 
-```
-
-#### ReviewField
-```
-enum ReviewField {
-    text
-    title
-}
-```
-#### FilterPattern
-```
-enum FilterPattern {
-    contains
-    starts_with
-    ends_with
-}
 ```
 
 #### ReviewFieldInput
 ```
-enum ReviewFieldInput 
-{
-  nr
+enum ReviewFieldInput {
   title
   text
-  reviewDate
-  rating1
-  rating2
-  rating3
-  rating4
-  publishDate
-}
-```
-
-#### SortDirection
-```
-enum SortDirection 
-{
-  ASC
-  DESC
 }
 ```
 #### StringCriterion
 ```
-enum StringCriterion 
-{
-    CONTAINS
-    START_with
-    END_with
-    EQUALS  
+enum StringCriterion {
+  CONTAINS
+  START_with
+  END_with
+  EQUALS 
 }
 ```
 #### DateCriterion
@@ -292,6 +277,16 @@ enum DateCriterion
     EQUALS
 }
 ```
+
+#### SortDirection
+```
+enum SortDirection 
+{
+  ASC
+  DESC
+}
+```
+
 #### Code
 ```
 enum Code
