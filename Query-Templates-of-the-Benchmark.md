@@ -3,7 +3,7 @@ TODO:
 
 ### Description of query templates
 
-#### Q1. [offer_product_review][https://raw.github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/template1/queryTemplate1.txt]
+#### Q1. [offer_product_review](https://raw.github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/template1/queryTemplate1.txt)
 
 **Description:** <br>
 Queries of this template retrieve several attributes of every review about a product in a given offer.
