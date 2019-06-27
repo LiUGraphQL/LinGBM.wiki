@@ -5,3 +5,4 @@
 		* [**GraphQL schema**](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/apischema.graphql)
 		* [**mapping**](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping:-GraphQL-Schema-to-Relational-Schema)
 	* ### [Query template](https://github.com/LiUGraphQL/LinGBM/wiki/Query-Templates-of-the-Benchmark)
+	* ### [Performance metrics](https://github.com/LiUGraphQL/LinGBM/wiki/performance-metrics)
