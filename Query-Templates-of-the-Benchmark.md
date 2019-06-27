@@ -13,11 +13,11 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 [CP 1.1: Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br>
 [CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)   (there is no traversal of multiple different 1:N)
 ([CP 2.2: Efficient traversal of 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types))<br>
-**Placeholder**: $offerID<br>
+**Placeholder**: *$offerID*<br>
 **Placeholder type**: ID<br>
-**Placeholder meaning**: the nr attribute of some offers<br>
+**Placeholder meaning**: the *nr* attribute of some offers<br>
 **Possible values of the placeholder**: All the possible offer IDs can be used for this query template.<br>
-**Instances**: For a scale factor of N, we can generate 20\*N instances of this query template, because per 1000 products, there are 20000 offers generated.<br>
+**Instances**: For a scale factor of *N*, we can generate *20\*N* instances of this query template, because per 1000 products, there are 20000 offers generated.<br>
 
 #### Q2. [producer_product_review](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template2/queryTemplate2.txt)
 
@@ -29,11 +29,11 @@ Hence, these queries traverse along a sequence of two 1: N relationships. The fi
 Due to the traversal along a sequence of 1: N relationships, this template covers chokepoint CP 2.1.<br>
 **Choke points:**<br>
 [CP 2.1 (Traversal of different 1: N relationship types)](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br>
-**Placeholder:** $producerID<br>
+**Placeholder:** *$producerID*<br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** the nr attribute of some producer<br>
+**Placeholder meaning:** the *nr* attribute of some producer<br>
 **The possible value of the placeholder:** All the possible producer IDs can be used for this query template.<br>
-**Instances:** For a scale factor of N, we can generate N/50 instances of this query template, because per 1000 products, there are 22 producers generated.<br>
+**Instances:** For a scale factor of *N*, we can generate *N/50* instances of this query template, because per 1000 products, there are 22 producers generated.<br>
 
 #### Q3. [review_product_producttype_parenttype](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template3/queryTemplate3.txt)
 
@@ -47,11 +47,11 @@ Due to the traversal along a sequence of N:1 relationships, queries of this temp
 [CP 1.1 Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br>
 [CP 2.2 Traversal of different 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br>
 [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br>
-**Placeholder:** $reviewID<br>
+**Placeholder:** *$reviewID*<br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** the nr attribute of some review<br>
+**Placeholder meaning:** the *nr* attribute of some review<br>
 **The possible value of the placeholder:** All the possible review IDs can be used for this query template.<br>
-**Instances:** For a scale factor of N, we can generate 10*N instances of this query template, because per 1000 products, there are 10,000 reviews generated.<br>
+**Instances:** For a scale factor of *N*, we can generate *10\*N* instances of this query template, because per 1000 products, there are 10,000 reviews generated.<br>
 
 #### Q4. [offer_product_review_person_country](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template4/queryTemplate4.txt)
 
@@ -66,11 +66,11 @@ By requesting several attributes of the intermediate object (i.e., the product o
 [CP 2.2: Traversal of different 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br>
 [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br>
 ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the country code in the end)<br>
-**Placeholder:** $offerID<br>
+**Placeholder:** *$offerID*<br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** the nr attribute of some product<br>
+**Placeholder meaning:** the *nr* attribute of some product<br>
 **Possible values of the placeholder:** All the possible offer IDs can be used for this query template.<br>
-**Instances:** For a scale factor of N, we can generate 20*N instances of this query template, because per 1000 products, there are 20,000 offers generated.<br>
+**Instances:** For a scale factor of *N*, we can generate *20\*N* instances of this query template, because per 1000 products, there are 20,000 offers generated.<br>
 
 
 #### Q5. [product_review_product4](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template5/queryTemplate5.txt)
@@ -87,11 +87,11 @@ While queries of this template may not seem to be queries that may be used in pr
 ( [CP 2.2: Traversal of different 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br>
 [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br>
 [CP 2.4: Traversal of relationships that form cycles](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-24-traversal-of-relationships-that-form-cycles)<br>
-**Placeholder:** $productID<br>
+**Placeholder:** *$productID*<br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** the nr attribute of some product<br>
+**Placeholder meaning:** the *nr* attribute of some product<br>
 **The possible value of the placeholder:** All the possible product IDs can be used for this query template.<br>
-**Instances:** For a scale factor of N, we can generate N instances of this query template, because the BSBM data generator is scaled by the number of products.<br>
+**Instances:** For a scale factor of *N*, we can generate *N* instances of this query template, because the BSBM data generator is scaled by the number of products.<br>
 
 #### Q6. [vendor_offer_product_producer_country](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template6/queryTemplate6.txt)
 
@@ -106,11 +106,11 @@ Due to the latter property, this template presents a typical example of queries 
 ( [CP 2.1: Traversal of different 1: N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1: N, not multiple different ones)<br>
 [CP 2.2: Traversal of different 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br>
 [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br>
-**Placeholder:** $vendorID<br>
+**Placeholder:** *$vendorID*<br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** the nr attribute of some vendor<br>
+**Placeholder meaning:** the *nr* attribute of some vendor<br>
 **The possible value of the placeholder:** All the possible vendor_id could be used for this query template.<br>
-**Instances:** For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
+**Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
 
 
 #### Q7. [paging_with_offset_as_counter (orders of a vendor)](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template7/queryTemplate7.txt)
@@ -127,11 +127,11 @@ The chokepoint covered primarily by this template is CP 3.2. Additionally, the t
 [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br>
 ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the product label in the end; chances are little that we end up at the same product multiple times)<br>
 CP 3.2: Paging with offset<br>
-**Placeholders:** $vendorID, $offset <br>
+**Placeholders:** *$vendorID, $offset* <br>
 **Placeholder type:** ID, Int <br>
-**Placeholder meaning:** $vendorID is the nr attribute of some vendor, and $offset specifies the offset <br>
-**The possible value of the placeholder:** The vendor to be used for $id can be any vendor (chosen randomly);  the value of $offset is selected by random from the interval [1,200].<br>
-**Instances:** For a scale factor of N, we can generate about 20*N (i.e., (N/100)*2000) instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for $offset is about 2000 because, on average, every vendor has 2000 offers. <br>
+**Placeholder meaning:** *$vendorID* is the nr attribute of some vendor, and *$offset* specifies the offset <br>
+**The possible value of the placeholder:** The vendor to be used for *$id* can be any vendor (chosen randomly);  the value of *$offset* is selected by random from the interval [1,200].<br>
+**Instances:** For a scale factor of *N*, we can generate about *20\*N (i.e., (N/100)\*2000)* instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for $offset is about 2000 because, on average, every vendor has 2000 offers. <br>
 
 #### Q8. [sorting_with_paging (all orders)](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template8/queryTemplate8.txt)
 
@@ -146,11 +146,11 @@ The main purpose of this query template is to cover chokepoints CP 3.1 and CP 3.
 [CP 1.1: Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br>
 [CP 3.1: Paging without offset](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-31-paging-without-offset)<br>
 [CP 3.3: Ordering](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-33-ordering)<br>
-**Placeholders:** $cnt, $attrOffer1, $attrOffer2 <br>
+**Placeholders:** *$cnt, $attrOffer1, $attrOffer2* <br>
 **Placeholder type:** Int, OffersSortingField, OffersSortingField <br>
-**Placeholder meaning:** $cnt is the number of offers to be retrieved, $attrOffer1 specifies the main sort order, and $attrOffer2 specifies the secondary sort order <br>
-**The possible value of the placeholder:** The value of $cnt is selected by random from the interval [200, 300];  the value of $attrOffer1 is selected by random from all 10 values of OffersSortingField, and the same holds for $attrOffer2.<br>
-**Instances:** We can generate 10,000 (i.e.100*10*9) instances of this query template, because the number of value for $attr1 and for $attr2 is 10, respectively, and there are 100 possible values for $cnt.<br>
+**Placeholder meaning:** *$cnt* is the number of offers to be retrieved, *$attrOffer1* specifies the main sort order, and *$attrOffer2* specifies the secondary sort order <br>
+**The possible value of the placeholder:** The value of *$cnt* is selected by random from the interval [200, 300];  the value of *$attrOffer1* is selected by random from all 10 values of OffersSortingField, and the same holds for *$attrOffer2*.<br>
+**Instances:** We can generate *10,000 (i.e.100\*10\*9)* instances of this query template, because the number of value for *$attr1* and for *$attr2* is 10, respectively, and there are 100 possible values for $cnt.<br>
 
 #### Q9. [paging_and_sorting (reviews)](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template9/queryTemplate9.txt)
 
@@ -171,11 +171,11 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br>
 [CP 3.1: Paging without offset](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-31-paging-without-offset)<br>
 [CP 3.3: Ordering](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-33-ordering)<br>
-**Placeholders:** $vendorID, $attrReview <br>
+**Placeholders:** *$vendorID, $attrReview* <br>
 **Placeholder type:** ID, ReviewFieldInput <br>
-**Placeholder meaning:** $vendorID is the nr attribute of some vendor, and, $attrReview specifies the field of reviews to be used for sorting 
-The possible value of the placeholder: The vendor to be used for $id can be any vendor (chosen randomly), for the dataset with scale factor N, there are about N/100 vendors in total;  the value $attrReview is selected by random from all 9 values of ReviewField.
-**Instances:** For a scale factor of N, we can generate (N/100)*9 instances of this query template, because per 1000 products, there are 12 vendors generated. And the number of possible values for $attrReview is 9.
+**Placeholder meaning:** *$vendorID* is the nr attribute of some vendor, and, *$attrReview* specifies the field of reviews to be used for sorting 
+The possible value of the placeholder: The vendor to be used for *$id* can be any vendor (chosen randomly), for the dataset with scale factor N, there are about N/100 vendors in total;  the value *$attrReview* is selected by random from all 9 values of ReviewField.
+**Instances:** For a scale factor of *N*, we can generate *(N/100)\*9* instances of this query template, because per 1000 products, there are 12 vendors generated. And the number of possible values for *$attrReview* is 9.
 
 
 #### Q10. [stringMatching](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template10/queryTemplate10.txt)
@@ -190,11 +190,11 @@ Primarily, this query template covers chokepoint CP 4.1. Additionally, by reques
 **Choke points:**<br>
 [CP 1.1 Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br>
 [CP 4.1 String matching](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-41-string-matching)<br>
-**Placeholder:** <$textOfReviewKeyword><br>
-**Placeholder type:** < String ><br>
-**Placeholder meaning:** < the target string which is contained in the text of reviews><br>
-**Possible value of the placeholder:** < The value of $textOfReviewKeyword can be any word from dictionary 2 in BSBM (around 90,000 words totally)<br>
-**Instances:** We can generate around 90,000 instances of this query template, because the text of review is a string with 50-200 terms, which is generated from 90,000 words.<br>
+**Placeholder:** *$textOfReviewKeyword*<br>
+**Placeholder type:** String <br>
+**Placeholder meaning:** the target string which is contained in the text of reviews<br>
+**Possible value of the placeholder:** The value of *$textOfReviewKeyword* can be any word from dictionary 2 in BSBM (around 90,000 words totally)<br>
+**Instances:** We can generate around *90,000* instances of this query template, because the text of review is a string with 50-200 terms, which is generated from 90,000 words.<br>
 
 #### Q11. [subquerySearch](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template11/queryTemplate11.txt)
 
@@ -209,11 +209,11 @@ Due to the latter property, this template is another example of queries that do 
 [CP 1.1 Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br>
 [CP 2.5 Acyclic relationship traversal that visits data objects repeatedly](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br>
 [CP 4.4 Subquery-based search](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-44-subquery-based-search)<br>
-**Placeholder:** <$vendorID ><br>
-**Placeholder type:** < ID ><br>
-**Placeholder meaning:** <$vendorID is the nr attribute of some vendors><br>
-**Possible value of the placeholder:** < The vendor to be used for $vendorID can be any vendor (chosen randomly)><br>
-**Instances:** For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
+**Placeholder:** *$vendorID*<br>
+**Placeholder type:** ID <br>
+**Placeholder meaning:** *$vendorID* is the nr attribute of some vendors<br>
+**Possible value of the placeholder:** The vendor to be used for *$vendorID* can be any vendor (chosen randomly)<br>
+**Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
 
 #### Q12. [subqueryFilter1](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template12/queryTemplate12.txt)
 
@@ -228,11 +228,11 @@ Primarily, this query template covers chokepoint CP 4.3 (because it uses a subqu
 [CP 1.1 Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br>
 [CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br>
 [CP 4.3 Subquery-based filtering](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-43-subquery-based-filtering)<br>
-**Placeholder:** <$producer, $vendor ><br>
-**Placeholder type:** < ID, ID ><br>
-**Placeholder meaning:** <$producerID is the nr attribute of some producer, and $vendorID is the nr attribute of some vendor><br>
-**The possible value of the placeholder:** < The producer to be used for $producerID can be any producer(chosen randomly); and the vendor to be use for $vendorID can be any vendor (chosen randomly)><br>
-**Instances:** For a scale factor of N, we can generate (N/50)*(N/100) instances of this query template, because per 1000 products, there are 22 producers and 12 vendors generated.
+**Placeholder:** *$producer, $vendor*<br>
+**Placeholder type:** ID, ID <br>
+**Placeholder meaning:** *$producerID* is the nr attribute of some producer, and *$vendorID* is the nr attribute of some vendor<br>
+**The possible value of the placeholder:** The producer to be used for *$producerID* can be any producer(chosen randomly); and the vendor to be use for *$vendorID* can be any vendor (chosen randomly)<br>
+**Instances:** For a scale factor of *N*, we can generate *(N/50)\*(N/100)* instances of this query template, because per 1000 products, there are 22 producers and 12 vendors generated.
 
 #### Q13. [subqueryFilter2](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template13/queryTemplate13.txt)
 
@@ -248,11 +248,11 @@ Primarily, this query template covers chokepoints CP 4.3 (because it uses a subq
 [CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br>
 [CP 4.2 Date matching](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-42-date-matching)<br>
 [CP 4.3 Subquery-based filtering](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-43-subquery-based-filtering)<br>
-**Placeholder:** $producerID, $date<br>
+**Placeholder:** *$producerID, $date*<br>
 **Placeholder type:** ID, Date<br>
-**Placeholder meaning:**  $producerID is the nr attributes of some producers, and $date specifies a date<br>
-**The possible value of the placeholder:** The producer to be used for $producerID can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from from 2000-09-20 to 2006-12-23<br>
-**Instances:** For a scale factor of N, we can generate (N/50)*2285 instances of this query template, because per 1000 products, there are 22 producers generated. In addition, the number of possible values for $date is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23).<br>
+**Placeholder meaning:**  *$producerID* is the nr attributes of some producers, and *$date* specifies a date<br>
+**The possible value of the placeholder:** The producer to be used for *$producerID* can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of *$date* is selected by randomly from from 2000-09-20 to 2006-12-23<br>
+**Instances:** For a scale factor of *N*, we can generate *(N/50)\*2285* instances of this query template, because per 1000 products, there are 22 producers generated. In addition, the number of possible values for *$date* is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23).<br>
 
 #### Q14. [multipleFilters](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template14/queryTemplate14.txt)
 
@@ -270,11 +270,11 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 [CP 4.2 Date matching](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-42-date-matching)<br>
 [CP 4.3 Subquery-based filtering](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-43-subquery-based-filtering)<br>
 [CP 4.5 Multiple filter conditions](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-45-multiple-filter-conditions)<br>
-**Placeholder:** $producerID; $date; $commentOfVendorkeyword<br>
+**Placeholder:** *$producerID; $date; $commentOfVendorkeyword*<br>
 **Placeholder type:** ID; Date; String<br>
-**Placeholder meaning:** $producerID is  the nr attribute of some producer; $date specifies a date; $commentOfVendorKeyword is the target string which is contained in the comment of vendor<br>
-**The possible value of the placeholder:** The producer to be used for $producerID can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from 2000-09-20 to 2006-12-23; the value of $commentOfVendorKeyword is any words from dictionary 2 (around 90,000 words).<br>
-**Instances:** For a scale factor of N, we can generate (N/50)*(2285)*90,000 instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for $date is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23), and the comment of vendor is a string with 20-50 terms, which is generated from 90,000 words.<br>
+**Placeholder meaning:** *$producerID* is  the nr attribute of some producer; *$date* specifies a date; *$commentOfVendorKeyword* is the target string which is contained in the comment of vendor<br>
+**The possible value of the placeholder:** The producer to be used for *$producerID* can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from 2000-09-20 to 2006-12-23; the value of *$commentOfVendorKeyword* is any words from dictionary 2 (around 90,000 words).<br>
+**Instances:** For a scale factor of *N*, we can generate *(N/50)\*(2285)\*90,000* instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for *$date* is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23), and the comment of vendor is a string with 20-50 terms, which is generated from 90,000 words.<br>
 
 #### Q15. [count](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template15/queryTemplate15.txt)
 
@@ -286,11 +286,11 @@ This query template covers CP 5.2 (because of retrieve count of review scores).
 
 **Choke points:**<br>
 [CP 5.2 Counting](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-52-counting)<br>
-**Placeholder:** $vendorID <br>
+**Placeholder:** *$vendorID* <br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** $vendorID is  the nr attribute of some vendors<br>
-**Possible value of the placeholder:** The vendor to be used for $vendorID can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.<br>
-**Instances:** For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
+**Placeholder meaning:** *$vendorID* is  the nr attribute of some vendors<br>
+**Possible value of the placeholder:** The vendor to be used for *$vendorID* can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.<br>
+**Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
 
 #### Q16. [aggregation](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template16/queryTemplate16.txt)
 
@@ -303,8 +303,8 @@ This query template covers CP 5.1 (because of retrieve count, sum, avg, max and 
  
 **Choke points:**<br>
 [CP 5.1 Calculation-based aggregation](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-51-calculation-based-aggregation)<br>
-**Placeholder:** $vendorID<br>
+**Placeholder:** *$vendorID*<br>
 **Placeholder type:** ID<br>
-**Placeholder meaning:** $vendorID is  the nr attribute of some vendors<br>
-**Possible value of the placeholder:** The vendor to be used for $vendorID can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.<br>
-**Instances:** For a scale factor of N, we can generate N/100 instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
+**Placeholder meaning:** *$vendorID* is  the nr attribute of some vendors<br>
+**Possible value of the placeholder:** The vendor to be used for *$vendorID* can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.<br>
+**Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
