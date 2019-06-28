@@ -1,6 +1,8 @@
-### Description of query templates
+## Description of query templates
 
-#### Q1. [offer_product_review](https://github.com/LiUGraphQL/LinGBM/tree/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template1/queryTemplate1.txt)
+### QT1.
+
+**Template file:** [./artifacts/queryTemplates/main/QT1.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT1.txt)
 
 **Description:** <br>
 Queries of this template retrieve several attributes of every review about a product in a given offer.
