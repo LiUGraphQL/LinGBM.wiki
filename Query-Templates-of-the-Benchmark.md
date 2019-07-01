@@ -2,7 +2,7 @@
 
 ### QT1.
 
-**Template file:** [./artifacts/queryTemplates/main/QT1.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT1.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT1.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT1.txt)
 
 **Description:** <br>
 Queries of this template retrieve several attributes of every review about a product in a given offer.
@@ -21,7 +21,9 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 **Possible values of the placeholder**: All the possible offer IDs can be used for this query template.<br>
 **Instances**: For a scale factor of *N*, we can generate *20\*N* instances of this query template, because per 1000 products, there are 20000 offers generated.<br>
 
-#### Q2. [producer_product_review](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template2/queryTemplate2.txt)
+### QT2. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT2.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT2.txt)
 
 **Description:**<br>
 Queries of this template retrieve all the reviews about all the products of a given producer.
@@ -37,7 +39,9 @@ Due to the traversal along a sequence of 1: N relationships, this template cover
 **The possible value of the placeholder:** All the possible producer IDs can be used for this query template.<br>
 **Instances:** For a scale factor of *N*, we can generate *N/50* instances of this query template, because per 1000 products, there are 22 producers generated.<br>
 
-#### Q3. [review_product_producttype_parenttype](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template3/queryTemplate3.txt)
+### QT3. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT3.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT3.txt)
 
 **Description:** <br>
 Queries of this template retrieve several attributes of both the product type and its parent type for a product discussed by a given review.
@@ -55,7 +59,9 @@ Due to the traversal along a sequence of N:1 relationships, queries of this temp
 **The possible value of the placeholder:** All the possible review IDs can be used for this query template.<br>
 **Instances:** For a scale factor of *N*, we can generate *10\*N* instances of this query template, because per 1000 products, there are 10,000 reviews generated.<br>
 
-#### Q4. [offer_product_review_person_country](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template4/queryTemplate4.txt)
+### QT4. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT4.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT4.txt)
 
 **Description:** 
 Queries of this template retrieve details of the reviews about the products in a given offer, including the country code of the reviewer’s country.
@@ -75,7 +81,9 @@ By requesting several attributes of the intermediate object (i.e., the product o
 **Instances:** For a scale factor of *N*, we can generate *20\*N* instances of this query template, because per 1000 products, there are 20,000 offers generated.<br>
 
 
-#### Q5. [product_review_product4](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template5/queryTemplate5.txt)
+### QT5. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT5.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT5.txt)
 
 **Description:**<br>
 Queries of this template go from a given product to its reviews and back, repeatedly for four times, and request the review titles along the way and the product label in the end. 
@@ -95,7 +103,9 @@ While queries of this template may not seem to be queries that may be used in pr
 **The possible value of the placeholder:** All the possible product IDs can be used for this query template.<br>
 **Instances:** For a scale factor of *N*, we can generate *N* instances of this query template, because the BSBM data generator is scaled by the number of products.<br>
 
-#### Q6. [vendor_offer_product_producer_country](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template6/queryTemplate6.txt)
+### QT6. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT6.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT6.txt)
 
 **Description:**<br>
 Queries of this template retrieve the country of the producers that produce the products offered by a given vendor.
@@ -115,7 +125,9 @@ Due to the latter property, this template presents a typical example of queries 
 **Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
 
 
-#### Q7. [paging_with_offset_as_counter (orders of a vendor)](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template7/queryTemplate7.txt)
+### QT7. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT7.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT7.txt)
 
 **Description:**<br>
 Queries of this template retrieve data about 10 offers of a given vendor where these offers must be the first 10 at a given offset within the list of all offers of the given vendor.
@@ -135,7 +147,9 @@ CP 3.2: Paging with offset<br>
 **The possible value of the placeholder:** The vendor to be used for *$id* can be any vendor (chosen randomly);  the value of *$offset* is selected by random from the interval [1,200].<br>
 **Instances:** For a scale factor of *N*, we can generate about *20\*N (i.e., (N/100)\*2000)* instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for $offset is about 2000 because, on average, every vendor has 2000 offers. <br>
 
-#### Q8. [sorting_with_paging (all orders)](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template8/queryTemplate8.txt)
+### QT8. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT8.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT8.txt)
 
 **Description:**<br>
 Queries of this template retrieve data about a given number of offers that are the first in the list of all offers sorted by a given ordering criterion. 
@@ -154,7 +168,9 @@ The main purpose of this query template is to cover chokepoints CP 3.1 and CP 3.
 **The possible value of the placeholder:** The value of *$cnt* is selected by random from the interval [200, 300];  the value of *$attrOffer1* is selected by random from all 10 values of OffersSortingField, and the same holds for *$attrOffer2*.<br>
 **Instances:** We can generate *10,000 (i.e.100\*10\*9)* instances of this query template, because the number of value for *$attr1* and for *$attr2* is 10, respectively, and there are 100 possible values for $cnt.<br>
 
-#### Q9. [paging_and_sorting (reviews)](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template9/queryTemplate9.txt)
+### QT9. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT9.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT9.txt)
 
 **Description:**<br>
 Queries of this template retrieve data about the reviews for the products in the first 50 offers by a given vendor. For each such product, the reviews have to be sorted on a given field. Hence, in contrast to the previous query template, which is about sorting a whole set of things (offers in this specific case), this query template requires sorting in separate subsets (namely, sets of reviews).
@@ -180,7 +196,9 @@ The possible value of the placeholder: The vendor to be used for *$id* can be an
 **Instances:** For a scale factor of *N*, we can generate *(N/100)\*9* instances of this query template, because per 1000 products, there are 12 vendors generated. And the number of possible values for *$attrReview* is 9.
 
 
-#### Q10. [stringMatching](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template10/queryTemplate10.txt)
+### QT10. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT10.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT10.txt)
 
 **Description:**<br>
 Queries of this template retrieve all reviews with text that contains the given string.
@@ -198,7 +216,9 @@ Primarily, this query template covers chokepoint CP 4.1. Additionally, by reques
 **Possible value of the placeholder:** The value of *$textOfReviewKeyword* can be any word from dictionary 2 in BSBM (around 90,000 words totally)<br>
 **Instances:** We can generate around *90,000* instances of this query template, because the text of review is a string with 50-200 terms, which is generated from 90,000 words.<br>
 
-#### Q11. [subquerySearch](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template11/queryTemplate11.txt)
+### QT11. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT11.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT11.txt)
 
 **Description:**<br>
 Queries of this template search for all offers of a given vendor by using a search condition (instead of starting the traversal from the given vendor as done in Q6). Then, for each offer, the price and the offerWebpage is requested, as well as data about the offered product.
@@ -217,7 +237,9 @@ Due to the latter property, this template is another example of queries that do 
 **Possible value of the placeholder:** The vendor to be used for *$vendorID* can be any vendor (chosen randomly)<br>
 **Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
 
-#### Q12. [subqueryFilter1](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template12/queryTemplate12.txt)
+### QT12. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT12.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT12.txt)
 
 **Description:**<br>
 Queries of this template retrieve data about offers for products of a given producer. These offers are filtered based on a given vendor ID. The filter condition in this query template is the same as the search condition in the previous template.
@@ -236,7 +258,9 @@ Primarily, this query template covers chokepoint CP 4.3 (because it uses a subqu
 **The possible value of the placeholder:** The producer to be used for *$producerID* can be any producer(chosen randomly); and the vendor to be use for *$vendorID* can be any vendor (chosen randomly)<br>
 **Instances:** For a scale factor of *N*, we can generate *(N/50)\*(N/100)* instances of this query template, because per 1000 products, there are 22 producers and 12 vendors generated.
 
-#### Q13. [subqueryFilter2](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template13/queryTemplate13.txt)
+### QT13. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT13.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT13.txt)
 
 **Description:**<br>
 Queries of this template retrieve data about offers for products of a given producer. These offers are filtered based on a date associated with the vendors of the offers. By using a date range test, the filter condition in this query template is more complex than the one in the previous template.
@@ -256,7 +280,9 @@ Primarily, this query template covers chokepoints CP 4.3 (because it uses a subq
 **The possible value of the placeholder:** The producer to be used for *$producerID* can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of *$date* is selected by randomly from from 2000-09-20 to 2006-12-23<br>
 **Instances:** For a scale factor of *N*, we can generate *(N/50)\*2285* instances of this query template, because per 1000 products, there are 22 producers generated. In addition, the number of possible values for *$date* is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23).<br>
 
-#### Q14. [multipleFilters](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template14/queryTemplate14.txt)
+### QT14. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT14.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT14.txt)
 
 **Description:**<br>
 Queries of this template retrieve products that produced by a given producer and then retrieve offers that offer these products. Then the queries filter these offers by conjunctions of multiple conditions in a subquery. Lastly, queries retrieve price and offerWebpage of these offers and further retrieve product of these offers.
@@ -278,7 +304,9 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 **The possible value of the placeholder:** The producer to be used for *$producerID* can be any producer (for the dataset with scale factor N, there are about N/50 producers in total); the value of $date is selected by randomly from 2000-09-20 to 2006-12-23; the value of *$commentOfVendorKeyword* is any words from dictionary 2 (around 90,000 words).<br>
 **Instances:** For a scale factor of *N*, we can generate *(N/50)\*(2285)\*90,000* instances of this query template, because per 1000 products, there are 12 vendors generated. In addition, the number of possible values for *$date* is 2285 (because the publishDate value of each vendor is a date in the range from 2000-09-20 to 2006-12-23), and the comment of vendor is a string with 20-50 terms, which is generated from 90,000 words.<br>
 
-#### Q15. [count](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template15/queryTemplate15.txt)
+### QT15. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT15.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT15.txt)
 
 **Description:**<br>
 Queries of this template return the number of offers of a given vendor.
@@ -294,7 +322,9 @@ This query template covers CP 5.2 (because of retrieve count of review scores).
 **Possible value of the placeholder:** The vendor to be used for *$vendorID* can be any vendor; for the dataset with scale factor N, there are about N/100 vendors in total.<br>
 **Instances:** For a scale factor of *N*, we can generate *N/100* instances of this query template, because per 1000 products, there are 12 vendors generated.<br>
 
-#### Q16. [aggregation](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/queryTemplates/main/template16/queryTemplate16.txt)
+### QT16. 
+
+**Template file:** [./artifacts/queryTemplates/main/QT16.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT16.txt)
 
 **Description:**<br>
 Queries of this template retrieve some aggregation values of price for all offers of a given vendor.
