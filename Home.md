@@ -1,6 +1,8 @@
-Welcome to the wiki of the Linköping GraphQL Benchmark (LinGBM). This wiki contains documents that we create as we develop the benchmark. Currently, we have the following design artifact:
+Welcome to the wiki of the Linköping GraphQL Benchmark (LinGBM). This wiki contains documents that define the benchmark and some of its design artifacts. The most important entry points are the following:
 
-* [Choke points to be captured by the benchmark](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark)
-* [Data schema used by the benchmark](https://github.com/LiUGraphQL/LinGBM/wiki/Data-Schema-of-the-Benchmark)
-* [Query templates for the benchmark](https://github.com/LiUGraphQL/LinGBM/wiki/Query-Templates-of-the-Benchmark)
-* [Performance metrics](https://github.com/LiUGraphQL/LinGBM/wiki/performance-metrics)
+* [Introduction to the LinGBM project](Introduction-to-the-LinGBM-Project) (read this one first!)
+* [Choke points captured by the benchmark](Choke-Points-for-a-GraphQL-Performance-Benchmark)
+* [Data schema of the benchmark](Data-Schema-of-the-Benchmark)
+* [Query workloads of the benchmark](Query-Workloads-of-the-Benchmark)
+* [Performance metrics](Performance-Metrics)
+* [Benchmark execution rules](Benchmark-Execution-Rules)
