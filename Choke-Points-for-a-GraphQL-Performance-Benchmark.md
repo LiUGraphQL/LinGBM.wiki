@@ -6,9 +6,23 @@ In the remainder of this document we describe the choke points that we have iden
 1. [**Choke Points Related to Attribute Retrieval**](#choke-points-related-to-attribute-retrieval)
 	* [CP 1.1: Multi-attribute retrieval](#cp-11-multi-attribute-retrieval)
 2. [**Choke Points Related to Relationship Traversal**](#choke-points-related-to-relationship-traversal)
+	* [CP 2.1: Traversal of different 1:N relationship types](#cp-21-traversal-of-different-1n-relationship-types)
+	* [CP 2.2: Efficient traversal of 1:1 relationship types](#cp-22-efficient-traversal-of-11-relationship-types)
+	* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)
+	* [CP 2.4: Traversal of relationships that form cycles](#cp-24-traversal-of-relationships-that-form-cycles)
+	* [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)
 3. [**Choke Points Related to Ordering and Paging**](#choke-points-related-to-ordering-and-paging)
+	* [CP 3.1: Paging without offset](#cp-31-paging-without-offset)
+	* [CP 3.2: Paging with offset](#cp-32-paging-with-offset)
+	* [CP 3.3: Ordering](#cp-33-ordering)
 4. [**Choke Points Related to Searching and Filtering**](#choke-points-related-to-searching-and-filtering)
+	* [CP 4.1: String matching](#cp-41-string-matching)
+	* [CP 4.2: Date matching](#cp-42-date-matching)
+	* [CP 4.3: Subquery-based filtering](#cp-43-subquery-based-filtering)
+	* [CP 4.4: Subquery-based search](#cp-44-subquery-based-search)
+	* [CP 4.5: Multiple filter conditions](#cp-45-multiple-filter-conditions)
 5. [**Choke Points Related to Aggregation**](#choke-points-related-to-aggregation)
+	* [CP 5.1: Calculation-based aggregation](#cp-51-calculation-based-aggregation)
 ***
 
 ## Choke Points Related to Attribute Retrieval
