@@ -3,11 +3,12 @@ A crucial aspect of the [design methodology for benchmark development](Introduct
 In the remainder of this document we describe the choke points that we have identified for GraphQL server implementations. We have grouped these choke points into different classes.
 ***
 #### Table of Contents
-1. [Choke Points Related to Attribute Retrieval](#choke-points-related-to-attribute-retrieval)
-2. [Choke Points Related to Relationship Traversal](#choke-points-related-to-relationship-traversal)
-3. [Choke Points Related to Ordering and Paging](#choke-points-related-to-ordering-and-paging)
-4. [Choke Points Related to Searching and Filtering](#choke-points-related-to-searching-and-filtering)
-5. [Choke Points Related to Aggregation](#choke-points-related-to-aggregation)
+1. [**Choke Points Related to Attribute Retrieval**](#choke-points-related-to-attribute-retrieval)
+	* [CP 1.1: Multi-attribute retrieval](#cp-11-multi-attribute-retrieval)
+2. [**Choke Points Related to Relationship Traversal**](#choke-points-related-to-relationship-traversal)
+3. [**Choke Points Related to Ordering and Paging**](#choke-points-related-to-ordering-and-paging)
+4. [**Choke Points Related to Searching and Filtering**](#choke-points-related-to-searching-and-filtering)
+5. [**Choke Points Related to Aggregation**](#choke-points-related-to-aggregation)
 ***
 
 ## Choke Points Related to Attribute Retrieval
