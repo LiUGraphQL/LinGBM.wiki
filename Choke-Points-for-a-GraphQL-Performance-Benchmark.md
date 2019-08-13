@@ -1,34 +1,14 @@
-We (researchers of the [Database and Web Information Systems Group](https://www.ida.liu.se/divisions/adit/dwis/) at [Linköping University](https://liu.se/)) aim to design a performance benchmark for GraphQL server implementations. With this document we are seeking feedback on the very first design artifact that we have created, that is, a description of so-called choke points that the benchmark will be designed to test.
-
-Before we come to this description, we provide a few words about the motivation, the general setup, and the choke-point based benchmark design methodology that we are applying.
-
-## Motivation
-We observe that some of the vendors of GraphQL server implementations have a performance-related test suite. However, these test suites are very limited, which makes them unsuitable as a general performance benchmark. Important limitations include: a single fixed dataset that cannot be scaled to different sizes, a fixed set of queries (often only a few) that have been designed to test features of the respective implementation, only a single type of metric that can be measured (typically, some form of throughput), single-machine setup (i.e., the benchmark driver that issues concurrent GraphQL requests runs on the same machine as the system under test). In addition to these limitations, the dataset and the queries of these test suites have to be customized for every system that is tested, which makes experimental comparisons of systems unreliable.
-
-Our aim for the benchmark that we propose to develop is to address these limitations in order to enable users to compare the performance of different GraphQL implementations and setups, and also to provide developers of GraphQL server implementations with a well-designed and balanced test suite.
-
-## Scenario
-**The focus of our benchmark will be a scenario in which data from a _legacy database_ has to be exposed as a _read-only_ GraphQL API with a _user-specified GraphQL schema_.** 
-
-Systems that can be used to implement GraphQL servers but that are not designed to support this scenario out of the box can also be tested with the benchmark, for which they have to be extended with an integration component such as a schema delegation layer. In such a case, from the perspective of the benchmark, the combination of the system and the integration component are treat as a black box.
-
-## Methodology
-We plan to apply the [design methodology for benchmark development](http://ldbcouncil.org/blog/choke-point-based-benchmark-design) as introduced by the Linked Data Benchmark Council. The main artifacts created by the process of applying this methodology are
-
-* a [data schema](https://github.com/LiUGraphQL/LinGBM/wiki/Data-Schema-of-the-Benchmark),
-* a workload of operations to be performed by the system under test,
-* performance metrics, and
-* benchmark execution rules.
-
-A crucial aspect of the methodology is to identify key technical challenges, so-called “choke points”,  for the types of systems for which the benchmark is being designed. These choke points then inform the creation of the aforementioned artifacts.
+A crucial aspect of the [design methodology for benchmark development](Introduction-to-the-LinGBM-Project#methodology) that we have applied is to identify key technical challenges, so-called “choke points”,  for the types of systems for which the benchmark is being designed. These choke points have informed the creation of the benchmark artifacts.
 
 In the remainder of this document we describe the choke points that we have identified for GraphQL server implementations. We have grouped these choke points into different classes.
-
-Remember that we are seeking feedback on these choke points. You may provide feedback i) in one of the [pull requests](https://github.com/LiUGraphQL/LinGBM/pulls) that we have opened for each of the choke points, ii) by opening a [new issue](https://github.com/LiUGraphQL/LinGBM/issues/new) in Github, or iii) via [email](https://liu.se/en/employee/olaha93). While any feedback is welcome, we are particularly interested in the following questions:
-
-* Are the descriptions of the choke points sufficiently clear?
-* Is each of the given choke points reasonable?
-* Are there other key technical challenges that are not captured by any of our choke points?
+***
+#### Table of Contents
+1. [Choke Points Related to Attribute Retrieval](#choke-points-related-to-attribute-retrieval)
+2. [Choke Points Related to Relationship Traversal](#choke-points-related-to-relationship-traversal)
+3. [Choke Points Related to Ordering and Paging](#choke-points-related-to-ordering-and-paging)
+4. [Choke Points Related to Searching and Filtering](#choke-points-related-to-searching-and-filtering)
+5. [Choke Points Related to Aggregation](#choke-points-related-to-aggregation)
+***
 
 ## Choke Points Related to Attribute Retrieval
 Queries may request the retrieval of multiple attributes (scalar fields) of the data objects selected by the queries. A naive implementation may perform multiple, separate operations to fetch these attributes from the underlying data source. An approach that is commonly used to improve the performance in this case is called _batching_; the idea of this approach is to combine the retrieval of all requested attributes into a single query over the underlying data source.
