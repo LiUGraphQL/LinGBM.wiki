@@ -35,14 +35,14 @@ The following table provides an overview of the average cardinalities of the rel
 
 | Relationship | cardinalities |note|
 | ------ | ------|------|
-|Producer-Product|1: N| One producer per Product; 50 products on average per producer|
-|Product-Review|1: N|10 reviews per product on average; 1 product per Review, selection follows a normal distribution|
-|Product-Offer|1: N| 20 Offers on average per product; one Product per offer, selection follows a normal distribution|
-|Person- Review|1: N|one author per Review; 20 reviews per person on average|
-|Ratingsite-Review|1: N|Every Review belongs to one rating site; A rating site generated 10000 reviews on average|
-|Vendors-Offers|1: N|one offer belongs to a vendor; 2000 offers on average per vendor|
-|Product-ProductType|N:1|1 ProductType per product (leaves only)|
-|Product-ProductFeature|M: N|10-20 ProductFeatures per product|
+|Producer-Product|1:N| One producer per product; on average 50 products per producer|
+|Product-Review|1:N| One product per review; on average 10 reviews per product (selection follows a normal distribution)|
+|Product-Offer|1:N| One product per offer; on average 20 offers per product (selection follows a normal distribution)|
+|Person-Review|1:N| One author per review; on average 20 reviews per person|
+|Ratingsite-Review|1:N| One rating site per review; on average 10,000 reviews per rating site|
+|Vendors-Offers|1:N| One vendor per offer; on average 2,000 offers per vendor|
+|Product-ProductType|N:1| one product type per product (leaves of the product type hierarchy only)|
+|Product-ProductFeature|M:N| 10-20 features per product|
 
 
   [1]: http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/
