@@ -1,6 +1,24 @@
-We first introduce the general rules of how we map relational schema to GraphQL schema, then describe the mapping details of the example dataset.
+This document provides an informal definition of how the elements of the [LinGBM GraphQL schema](LinGBM-GraphQL-Schema) map to the [database schema of the benchmark dataset](Datasets#relational-schema).
 
-## Rules:
+When designing the LinGBM GraphQL schema, we first have created an initial sketch of this schema that closely resembles the database schema. Thereafter, we have extended this initial version with additional fields and types that we needed to define [the query workloads of the benchmark](Query-Workloads-of-the-Benchmark).
+
+In the following we first outline the general approach adopted to create the initial sketch of the LinGBM GraphQL schema. Thereafter, we define the mapping in detail by focusing on the object types of the schema, one after another.
+
+***
+#### Table of Contents
+1. [**General Idea**](#general-idea)
+2. [**The Mapping in Detail**](#the-mapping-in-detail)
+	* [Vendor](#mapping-of-vendor-objects)
+	* [Offer](#mapping-of-offer-objects)
+	* [Product](#mapping-of-product-objects)
+	* [ProductType](#mapping-of-producttype-objects)
+	* [ProductFeature](#mapping-of-productfeature-objects)
+	* [Producer](#mapping-of-producer-objects)
+	* [Review](#mapping-of-review-objects)
+	* [Person](#mapping-of-person-objects)
+***
+
+## General Idea
 #### 1. Map Tables of Relational Models using Object Type
 The object types of GraphQL schema map to the tables of Relational Models. That is, for every table in the relational model, there must exist an object type in the GrphQL schema whose the name is the same as the name of the table.
 
@@ -11,8 +29,8 @@ The attributes of the table could be mapped as fields of corresponding Object Ty
 #### 3. Map relationship of Relational Models using Feild
 The relationship of the table can also be mapped as fields of the corresponding table. If the cardinality ratio is 1 to N, then the type of field is a list type (wrapping an object type). If the cardinality is X (could be 1 or N) to 1, then the type of field is an object type. If the relationship is a participation constraint, then the type of the field must be a non-nullable type.
 
-## Mapping details
-### 1. Vendor
+## The Mapping in Detail
+### Mapping of _Vendor_ Objects
 
 #### GraphQL schema:
 ```
@@ -48,7 +66,8 @@ The object type *Vendor* in the GraphQL schema corresponds to the table *Vendor*
 
 * The value of the ***offers*** field is an array containing each *Offer* object ([created as described for the ***Offer*** type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping:-Relational-Schema-to-GraphQL-Schema#2-offer)) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
 
-### 2. Offer
+
+### Mapping of _Offer_ Objects
 
 #### GraphQL schema:
 ```
@@ -85,7 +104,7 @@ The object type *Offer* in the GraphQL schema corresponds to the table *Offer* i
 * The value of the field ***product*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the same as the 'product' attribute value of this *Offer*.<br>
 * The value of the field ***vendor*** is the value of the *Vendor* object ([created as described for the Vendor type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#1-vendor)) whose corresponding row in the *Vendor* table has the *nr* attribute, whose value is the same as the 'vendor' attribute value of this *Offer*. 
 
-### 3. Product
+### Mapping of _Product_ Objects
 #### GraphQL schema:
 ```
 type Product {
@@ -126,7 +145,8 @@ where the corresponding row in the *ProductTypeProduct* table has the *nr* attri
 * The value of the field ***productFeature*** is an array containing each ProductFeature object ([created as described for the ProductFeature type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#5-productfeature)) whose corresponding row in the *ProductFeature* table has the *nr* attribute, whose value is the value of the attribute 'productFeature' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this product as its 'product' attribute value.<br>
 * The value of the ***reviews*** field is an array containing each *Review* object ([created as des cribed for the Review type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#7-review)) whose corresponding row in the *Review* table has the *nr* attribute of this *product* as its 'product' attribute value.
 
-### 4. ProductType
+
+### Mapping of _ProductType_ Objects
 ProductType(nr, label, comment, parent, publisher, publishDate)
 #### GraphQL schema:
 ```
@@ -154,7 +174,8 @@ The object type *ProductType* in the GraphQL schema corresponds to the table *Pr
 * The value of the field ***parent*** is the value of the *ProductType* object ([created as described for the parent type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#4-producttype)) whose corresponding row in the *ProductType* table has *nr* attribute, whose value is the same as the 'parent' attribute value of this *ProductType*.<br>
 * The value of the field ***products*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the value of the attribute 'product' that the corresponding row has in the table *ProductTypeProduct*, where the corresponding row in the *ProductTypeProduct* table has the *nr* attribute of this *ProductType* as its 'ProductType' attribute value.<br>
 
-### 5. ProductFeature
+
+### Mapping of _ProductFeature_ Objects
 #### GraphQL schema:
 ```
 type ProductFeature {
@@ -178,8 +199,8 @@ The object type *ProductFeature* in the GraphQL schema corresponds to the table 
 
 * The value of the field ***products*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the value of the attribute 'product' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this *ProductFeature* as its 'productFeature' attribute value.<br>
 
-### 6. Producer
 
+### Mapping of _Producer_ Objects
 #### GraphQL schema:
 ```
 type Producer {
@@ -207,7 +228,8 @@ The object type *Producer* in the GraphQL schema corresponds to the table *Produ
 
 * The value of the ***products*** field is an array containing each Product object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute of this producer as its 'producer' attribute value.<br>
 
-### 7. Review
+
+### Mapping of _Review_ Objects
 #### GraphQL schema:
 ```
 type Review{
@@ -245,7 +267,8 @@ The object type *Review* in the GraphQL schema corresponds to the table *Review*
 * The value of the field ***reviewFor*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has *nr* attribute, whose value is the same as the 'product' attribute value of this review.<br>
 * The value of the field ***reviewer*** is the value of the *Person* object ([created as described for the Person type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#8-person)) whose corresponding row in the *Person* table has *nr* attribute, whose value is the same as the 'person' attribute value of this review.<br>
 
-### 8. Person
+
+### Mapping of _Person_ Objects
 #### GraphQL schema:
 ```
 type Person {
