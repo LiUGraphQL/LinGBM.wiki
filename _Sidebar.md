@@ -2,7 +2,7 @@
 * ### [Choke Points](Choke-Points-for-a-GraphQL-Performance-Benchmark)
 * ### [Data Schema](Data-Schema-of-the-Benchmark)
 	* [Datasets](Datasets)
-	* [GraphQL Schema](GraphQL-Schema)
+	* [GraphQL Schema](LinGBM-GraphQL-Schema)
 	* [Schema Mapping](Mapping-of-GraphQL-Schema-to-Relational-Schema)
 * ### [Query Workloads](Query-Workloads-of-the-Benchmark)
 	* [Query Templates](Query-Templates-of-the-Benchmark)
