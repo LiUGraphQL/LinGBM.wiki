@@ -29,11 +29,12 @@ The attributes of the table could be mapped as fields of corresponding Object Ty
 #### 3. Map relationship of Relational Models using Feild
 The relationship of the table can also be mapped as fields of the corresponding table. If the cardinality ratio is 1 to N, then the type of field is a list type (wrapping an object type). If the cardinality is X (could be 1 or N) to 1, then the type of field is an object type. If the relationship is a participation constraint, then the type of the field must be a non-nullable type.
 
-## The Mapping in Detail
-### Mapping of _Vendor_ Objects
 
-#### GraphQL schema:
-```
+## The Mapping in Detail
+
+### Mapping of _Vendor_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
 type Vendor {
   nr: ID!
   label: String
@@ -47,8 +48,7 @@ type Vendor {
 
 scalar Date
 ```
-#### relational schema:
-
+#### Relevant parts of the relational schema:
 **Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)<br>
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
@@ -68,9 +68,8 @@ The object type *Vendor* in the GraphQL schema corresponds to the table *Vendor*
 
 
 ### Mapping of _Offer_ Objects
-
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type Offer {
   nr: ID!
   price: Float
@@ -82,7 +81,7 @@ type Offer {
   vendor: Vendor
 }
 ```
-#### relational schema:
+#### Relevant parts of the relational schema:
 
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
@@ -105,8 +104,8 @@ The object type *Offer* in the GraphQL schema corresponds to the table *Offer* i
 * The value of the field ***vendor*** is the value of the *Vendor* object ([created as described for the Vendor type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#1-vendor)) whose corresponding row in the *Vendor* table has the *nr* attribute, whose value is the same as the 'vendor' attribute value of this *Offer*. 
 
 ### Mapping of _Product_ Objects
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type Product {
   nr: ID!
   label: String
@@ -118,8 +117,7 @@ type Product {
   reviews: [Review]
 }
 ```
-
-#### relational schema:
+#### Relevant parts of the relational schema:
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)<br>
@@ -147,9 +145,8 @@ where the corresponding row in the *ProductTypeProduct* table has the *nr* attri
 
 
 ### Mapping of _ProductType_ Objects
-ProductType(nr, label, comment, parent, publisher, publishDate)
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type ProductType {
   nr: ID!
   label: String
@@ -158,7 +155,7 @@ type ProductType {
   products: [Product]
 }
 ```
-#### relational schema:
+#### Relevant parts of the relational schema:
 **ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)
 
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
@@ -176,8 +173,8 @@ The object type *ProductType* in the GraphQL schema corresponds to the table *Pr
 
 
 ### Mapping of _ProductFeature_ Objects
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type ProductFeature {
   nr: ID!
   label: String
@@ -185,7 +182,7 @@ type ProductFeature {
   products: [Product]
 }
 ```
-#### relational schema:
+#### Relevant parts of the relational schema:
 **ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)<br>
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
 **ProductFeatureProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productFeature</span>)
@@ -201,8 +198,8 @@ The object type *ProductFeature* in the GraphQL schema corresponds to the table 
 
 
 ### Mapping of _Producer_ Objects
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type Producer {
   nr: ID!
   label: String
@@ -212,7 +209,7 @@ type Producer {
   products: [Product]
 }
 ```
-#### relational schema:
+#### Relevant parts of the relational schema:
 **Producer** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)<br>
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
 
@@ -230,8 +227,8 @@ The object type *Producer* in the GraphQL schema corresponds to the table *Produ
 
 
 ### Mapping of _Review_ Objects
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type Review{
   nr: ID!
   title: String
@@ -246,7 +243,7 @@ type Review{
   reviewer: Person
 }
 ```
-#### relational schema:
+#### Relevant parts of the relational schema:
 **Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)<br>
 **Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)<br>
 **Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
@@ -269,8 +266,8 @@ The object type *Review* in the GraphQL schema corresponds to the table *Review*
 
 
 ### Mapping of _Person_ Objects
-#### GraphQL schema:
-```
+#### Relevant part of the GraphQL schema:
+```graphql
 type Person {
   nr: ID!
   name: String
@@ -279,7 +276,7 @@ type Person {
   reviews: [Review]
 }
 ```
-#### relational schema:
+#### Relevant parts of the relational schema:
 **Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)<br>
 **Person** (<span style="border-bottom:1px solid black;">nr</span>, name, mbox_sha1sum, country, publisher, publishDate)
 
