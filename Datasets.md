@@ -4,7 +4,12 @@ LinGBM is based on a scalable synthetic dataset that can be generated in an unli
 
 The generated data can be created in the form of an SQL database or an RDF graph. While the RDF versions can be written in several RDF serialization formats, the SQL-database versions are written as an SQL dump file that can be imported by a MySQL server.
 
-In the remainder of this document we provide i) an [Entity-Relationship diagram](#entity-relationship-diagram) that models the scenario captured by the benchmark datasets, ii) the corresponding [relational schema](#relational-schema) of the SQL-database version of the benchmark datasets, and iii) an [overview of the average cardinalities](#cardinalities-of-relationships) of the relationships in the generated data. For more details regarding the datasets and the dataset generator we refer to the [BSBM Dataset Specification](http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html).
+In the remainder of this document we provide:
+* an [Entity-Relationship diagram](#entity-relationship-diagram) that models the scenario captured by the benchmark datasets,
+* the corresponding [relational schema](#relational-schema) of the SQL-database version of the benchmark datasets, and
+* an [overview of the average cardinalities](#cardinalities-of-relationships) of the relationships in the generated data.
+
+For more details regarding the datasets and the dataset generator we refer to the [BSBM Dataset Specification](http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html).
 
 ## Entity-Relationship Diagram
 The generated benchmark datasets capture a fictitious e-commerce scenario with products that have a type, a producer, and a number of different features. Moreover, for each product, there are offers by different vendors and reviews by different persons. Overall, the captured scenario consists of nine types of entities and eight types of relationships between such entities. The following Entity-Relationship diagram illustrates these entity types and relationship types.
