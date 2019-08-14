@@ -3,7 +3,7 @@
 * ### [Data Schema](Data-Schema-of-the-Benchmark)
 	* [Datasets](Datasets)
 	* [GraphQL Schema](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/apischema.graphql)
-	* [Schema Mapping](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping:-GraphQL-Schema-to-Relational-Schema)
+	* [Schema Mapping](Mapping-of-GraphQL-Schema-to-Relational-Schema)
 * ### [Query Workloads](Query-Workloads-of-the-Benchmark)
 	* [Query Templates](Query-Templates-of-the-Benchmark)
 * ### [Metrics](Performance-Metrics)
