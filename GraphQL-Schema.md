@@ -1,0 +1,3 @@
+In addition to the [benchmark datasets](Datasets), the Linköping GraphQL Benchmark (LinGBM) uses a GraphQL schema for a GraphQL API that may provide access to any version of the benchmark dataset. You find a [file that defines this schema in the LinGBM github repo](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/apischema.graphql).
+
+... TODO ... first scenario ...
