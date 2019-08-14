@@ -64,7 +64,7 @@ The object type *Vendor* in the GraphQL schema corresponds to the table *Vendor*
 * The value of the field ***publisher*** is the value of the attribute *publisher* that corresponding row has in the table *Vendor*;<br>
 * The value of the field ***publishDate*** is the value of the attribute *publishDate* that corresponding row has in the table *Vendor*;
 
-* The value of the ***offers*** field is an array containing each *Offer* object ([created as described for the ***Offer*** type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping:-Relational-Schema-to-GraphQL-Schema#2-offer)) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
+* The value of the ***offers*** field is an array containing each *Offer* object ([created as described for the ***Offer*** type](#mapping-of-offer-objects)) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
 
 
 ### Mapping of _Offer_ Objects
@@ -100,8 +100,8 @@ The object type *Offer* in the GraphQL schema corresponds to the table *Offer* i
 * The value of the field ***offerWebpage*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;
 
 
-* The value of the field ***product*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the same as the 'product' attribute value of this *Offer*.<br>
-* The value of the field ***vendor*** is the value of the *Vendor* object ([created as described for the Vendor type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#1-vendor)) whose corresponding row in the *Vendor* table has the *nr* attribute, whose value is the same as the 'vendor' attribute value of this *Offer*. 
+* The value of the field ***product*** is the value of the *Product* object ([created as described for the Product type](#mapping-of-product-objects)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the same as the 'product' attribute value of this *Offer*.<br>
+* The value of the field ***vendor*** is the value of the *Vendor* object ([created as described for the Vendor type](#mapping-of-vendor-objects)) whose corresponding row in the *Vendor* table has the *nr* attribute, whose value is the same as the 'vendor' attribute value of this *Offer*. 
 
 ### Mapping of _Product_ Objects
 #### Relevant part of the GraphQL schema:
@@ -136,12 +136,12 @@ The object type *Product* in the GraphQL schema corresponds to the table *Produc
 * The value of the field ***label*** is the value of the attribute *label* that the corresponding row has in the table *Product*;<br>
 * The value of the field ***comment*** is the value of the attribute *comment* that the corresponding row has in the table *Product*;<br>
 
-* The value of the ***offers*** field is an array containing each Offer object ([created as described for the Offer type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#2-offer)) whose corresponding row in the *Offer* table has the *nr* attribute of this product as its 'product' attribute value.<br>
-* The value of the field ***producer*** is the value of the *Producer* object ([created as described for the Producer type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#6-producer)) whose corresponding row in the *Producer* table has *nr* attribute, whose value is the same as the 'producer' attribute value of this product.<br>
-* The value of the field ***type*** is the value of the *ProductType* object ([created as described for the ProductType type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#4-producttype)) whose corresponding row in the *ProductType* table has the *nr* attribute, whose value is the value of the attribute 'productType' that the corresponding row has in the table *ProductTypeProduct*, 
+* The value of the ***offers*** field is an array containing each Offer object ([created as described for the Offer type](#mapping-of-offer-objects)) whose corresponding row in the *Offer* table has the *nr* attribute of this product as its 'product' attribute value.<br>
+* The value of the field ***producer*** is the value of the *Producer* object ([created as described for the Producer type](#mapping-of-producer-objects)) whose corresponding row in the *Producer* table has *nr* attribute, whose value is the same as the 'producer' attribute value of this product.<br>
+* The value of the field ***type*** is the value of the *ProductType* object ([created as described for the ProductType type](#mapping-of-producttype-objects)) whose corresponding row in the *ProductType* table has the *nr* attribute, whose value is the value of the attribute 'productType' that the corresponding row has in the table *ProductTypeProduct*, 
 where the corresponding row in the *ProductTypeProduct* table has the *nr* attribute of this *Product* as its 'product' attribute value.<br>
-* The value of the field ***productFeature*** is an array containing each ProductFeature object ([created as described for the ProductFeature type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#5-productfeature)) whose corresponding row in the *ProductFeature* table has the *nr* attribute, whose value is the value of the attribute 'productFeature' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this product as its 'product' attribute value.<br>
-* The value of the ***reviews*** field is an array containing each *Review* object ([created as des cribed for the Review type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#7-review)) whose corresponding row in the *Review* table has the *nr* attribute of this *product* as its 'product' attribute value.
+* The value of the field ***productFeature*** is an array containing each ProductFeature object ([created as described for the ProductFeature type](#mapping-of-productfeature-objects)) whose corresponding row in the *ProductFeature* table has the *nr* attribute, whose value is the value of the attribute 'productFeature' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this product as its 'product' attribute value.<br>
+* The value of the ***reviews*** field is an array containing each *Review* object ([created as described for the Review type](#mapping-of-review-objects)) whose corresponding row in the *Review* table has the *nr* attribute of this *product* as its 'product' attribute value.
 
 
 ### Mapping of _ProductType_ Objects
@@ -168,8 +168,8 @@ The object type *ProductType* in the GraphQL schema corresponds to the table *Pr
 * The value of the field ***label*** is the value of the attribute *label* that the corresponding row has in the table *ProductType*;<br>
 * The value of the field ***comment*** is the value of the attribute *comment* that the corresponding row has in the table *ProductType*;<br>
 
-* The value of the field ***parent*** is the value of the *ProductType* object ([created as described for the parent type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#4-producttype)) whose corresponding row in the *ProductType* table has *nr* attribute, whose value is the same as the 'parent' attribute value of this *ProductType*.<br>
-* The value of the field ***products*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the value of the attribute 'product' that the corresponding row has in the table *ProductTypeProduct*, where the corresponding row in the *ProductTypeProduct* table has the *nr* attribute of this *ProductType* as its 'ProductType' attribute value.<br>
+* The value of the field ***parent*** is the value of the *ProductType* object ([created as described for the parent type](#mapping-of-producttype-objects)) whose corresponding row in the *ProductType* table has *nr* attribute, whose value is the same as the 'parent' attribute value of this *ProductType*.<br>
+* The value of the field ***products*** is the value of the *Product* object ([created as described for the Product type](#mapping-of-product-objects)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the value of the attribute 'product' that the corresponding row has in the table *ProductTypeProduct*, where the corresponding row in the *ProductTypeProduct* table has the *nr* attribute of this *ProductType* as its 'ProductType' attribute value.<br>
 
 
 ### Mapping of _ProductFeature_ Objects
@@ -194,7 +194,7 @@ The object type *ProductFeature* in the GraphQL schema corresponds to the table 
 * The value of the field ***label*** is the value of the attribute *label* that the corresponding row has in the table *ProductFeature*;<br>
 * The value of the field ***comment*** is the value of the attribute *comment* that the corresponding row has in the table *ProductFeature*;<br>
 
-* The value of the field ***products*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the value of the attribute 'product' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this *ProductFeature* as its 'productFeature' attribute value.<br>
+* The value of the field ***products*** is the value of the *Product* object ([created as described for the Product type](#mapping-of-product-objects)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the value of the attribute 'product' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this *ProductFeature* as its 'productFeature' attribute value.<br>
 
 
 ### Mapping of _Producer_ Objects
@@ -223,7 +223,7 @@ The object type *Producer* in the GraphQL schema corresponds to the table *Produ
 * The value of the field ***homepage*** is the value of the attribute *homepage* that the corresponding row has in the table *Producer*;<br>
 * The value of the field ***country*** is the value of the attribute *country* that the corresponding row has in the table *Producer*;<br>
 
-* The value of the ***products*** field is an array containing each Product object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has the *nr* attribute of this producer as its 'producer' attribute value.<br>
+* The value of the ***products*** field is an array containing each Product object ([created as described for the Product type](#mapping-of-product-objects)) whose corresponding row in the *Product* table has the *nr* attribute of this producer as its 'producer' attribute value.<br>
 
 
 ### Mapping of _Review_ Objects
@@ -261,8 +261,8 @@ The object type *Review* in the GraphQL schema corresponds to the table *Review*
 * The value of the field ***rating4*** is the value of the attribute *rating4* that the corresponding row has in the table *Review*;<br>
 * The value of the field ***publishDate*** is the value of the attribute *publishDate* that the corresponding row has in the table *Review*;<br>
 
-* The value of the field ***reviewFor*** is the value of the *Product* object ([created as described for the Product type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#3-product)) whose corresponding row in the *Product* table has *nr* attribute, whose value is the same as the 'product' attribute value of this review.<br>
-* The value of the field ***reviewer*** is the value of the *Person* object ([created as described for the Person type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#8-person)) whose corresponding row in the *Person* table has *nr* attribute, whose value is the same as the 'person' attribute value of this review.<br>
+* The value of the field ***reviewFor*** is the value of the *Product* object ([created as described for the Product type](#mapping-of-product-objects)) whose corresponding row in the *Product* table has *nr* attribute, whose value is the same as the 'product' attribute value of this review.<br>
+* The value of the field ***reviewer*** is the value of the *Person* object ([created as described for the Person type](#mapping-of-person-objects)) whose corresponding row in the *Person* table has *nr* attribute, whose value is the same as the 'person' attribute value of this review.<br>
 
 
 ### Mapping of _Person_ Objects
@@ -288,4 +288,4 @@ The object type *Person* in the GraphQL schema corresponds to the table *Person*
 * The value of the field ***mbox_sha1sum*** is the value of the attribute *mbox_sha1sum* that the corresponding row has in the table *Person*;<br>
 * The value of the field ***country*** is the value of the attribute *country* that the corresponding row has in the table *Person*;<br>
 
-* The value of the ***reviews*** field is an array containing each Review object ([created as described for the Review type](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping%3A-Relational-Schema-to-GraphQL-Schema/_edit#7-review)) whose corresponding row in the *Review* table has the *nr* attribute of this person as its 'person' attribute value.<br>
+* The value of the ***reviews*** field is an array containing each Review object ([created as described for the Review type](#mapping-of-review-objects)) whose corresponding row in the *Review* table has the *nr* attribute of this person as its 'person' attribute value.<br>
