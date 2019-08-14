@@ -19,15 +19,11 @@ In the following we first outline the general approach adopted to create the ini
 ***
 
 ## General Idea
-#### 1. Map Tables of Relational Models using Object Type
-The object types of GraphQL schema map to the tables of Relational Models. That is, for every table in the relational model, there must exist an object type in the GrphQL schema whose the name is the same as the name of the table.
-
-#### 2. Map attributes of Relational tables using Field
-
-The attributes of the table could be mapped as fields of corresponding Object Type of GraphQL schema. If the attribute value is a scalar type or an enumeration type, then the type of field must be of that type; If the attribute is a non-nullable value, then the type of field is a non-nullable type.
-
-#### 3. Map relationship of Relational Models using Feild
-The relationship of the table can also be mapped as fields of the corresponding table. If the cardinality ratio is 1 to N, then the type of field is a list type (wrapping an object type). If the cardinality is X (could be 1 or N) to 1, then the type of field is an object type. If the relationship is a participation constraint, then the type of the field must be a non-nullable type.
+The general approach adopted to create the initial sketch of the LinGBM GraphQL schema is based on the following four rules.
+1. For every table in the database schema (except for the tables ProductTypeProduct and ProductFeatureProduct), create an object type in the GraphQL schema; the name of this object type is the same as the name of the table.
+2. For every attribute in these tables, create a field in the corresponding object type; the name of this field is the same as the name of the attribute and the type of the field resembles the domain (datatype) of the attribute.
+3. For an attribute that is a foreign key into some other table, the type of the corresponding field has to be the object type for the table referenced by the foreign key. Additionally, that object type (for the table referenced by the foreign key) is extended with another field to follow the foreign key in the reverse direction (i.e., back to the object type for the table that contains the foreign key); the type of this field is a list type that wraps the object type for the table containing the foreign key.
+4. The many-to-many relationship tables ProductTypeProduct and ProductFeatureProduct are captured in a similar manner by adding cross-reference fields in the corresponding object types.
 
 
 ## The Mapping in Detail
