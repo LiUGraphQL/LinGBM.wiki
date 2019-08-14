@@ -2,7 +2,7 @@
 * ### [Choke Points](Choke-Points-for-a-GraphQL-Performance-Benchmark)
 * ### [Data Schema](Data-Schema-of-the-Benchmark)
 	* [Datasets](Datasets)
-	* [GraphQL Schema](https://github.com/LiUGraphQL/LinGBM/blob/2f705d4af5d5f5c3532fe0912a47f47a7b1e804f/artifacts/apischema.graphql)
+	* [GraphQL Schema](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/apischema.graphql)
 	* [Schema Mapping](https://github.com/LiUGraphQL/LinGBM/wiki/Mapping:-GraphQL-Schema-to-Relational-Schema)
 * ### [Query Workloads](Query-Workloads-of-the-Benchmark)
 	* [Query Templates](Query-Templates-of-the-Benchmark)
