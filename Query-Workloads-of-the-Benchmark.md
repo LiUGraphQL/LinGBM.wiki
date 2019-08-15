@@ -6,11 +6,10 @@ In addition to the [textual definition of the query templates](Query-Templates-o
 
 ### Query Workloads for Scenario 1
 As mentioned above, the GraphQL-based representation of the query templates uses the [LinGBM GraphQL schema](LinGBM-GraphQL-Schema). This schema has been defined specifically for the first of the [two scenarios captured by LinGBM](Introduction-to-the-LinGBM-Project#scenarios). Hence, instantiating this GraphQL-based representation of the query templates gives us query workloads for tests in the context of this first scenario. We consider two classes of such workloads:
-1. **Workloads for experiments that focus on a fine-grain analysis of response times achieved by GraphQL servers** consist of one (or very few) instances per query template;
-2. **Workloads for experiments to analyze throughput of GraphQL-based client-server systems** consist of many instances per query template.
-
-TODO ...
-
+1. **Workloads for experiments that focus on a fine-grain analysis of response times achieved by GraphQL servers:** such workloads consist of one (or very few) instances per query template.
+	* A concrete version of such a workload that can be used in combination with any benchmark dataset of scale factor 100 or greater can be found at: _TODO_
+2. **Workloads for experiments to analyze throughput of GraphQL-based client-server systems:** such workloads consist of many instances per query template.
+	* A concrete version of such a workload that can be used in combination with any benchmark dataset of scale factor 1000 or greater can be found at: _TODO_
 
 ### Query Workloads for Scenario 2
 TODO ...
