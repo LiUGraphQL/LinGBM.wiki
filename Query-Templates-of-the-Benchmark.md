@@ -49,6 +49,7 @@ Queries of this template retrieve all the reviews about all the products of a gi
 Hence, these queries traverse along a sequence of two 1: N relationships. The first one (from the given producer to its products) has an average out-degree of 50, and the second one (from the products to the reviews) has an average out-degree of 10. Consequently, the result tree of such a query has about 500 leaf nodes that are all different from one another.
 
 Due to the traversal along a sequence of 1: N relationships, this template covers chokepoint CP 2.1.<br/>
+
 **Choke points covered by this template:**
 * [CP 2.1 (Traversal of different 1: N relationship types)](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br/>
 
@@ -68,6 +69,7 @@ Queries of this template retrieve several attributes of both the product type an
 These queries traverse along a sequence of three N:1 relationships, because every review is about one product, and every product has one product type which, in turn, has one parent type. Hence, given a review, there is only one corresponding parent type in the dataset. Consequently, the result tree of such a query has only a single leaf node.
 
 Due to the traversal along a sequence of N:1 relationships, queries of this template cover chokepoint CP 2.2. By requesting several attributes of some internal nodes of the result tree (namely, the product type nodes) these queries cover chokepoints CP 2.3 and CP 1.1. Additionally, CP 1.1 is covered again by requesting multiple attributes of the leaf node (the parent type).<br/>
+
 **Choke points covered by this template:**
 * [CP 1.1 Multi-attribute retrieval](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br/>
 * [CP 2.2 Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br/>
