@@ -49,7 +49,7 @@
 
 ## QT1
 
-**Template file:** [./artifacts/queryTemplates/main/QT1.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT1.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT1.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT1.txt)
 
 **Description:** <br/>
 Queries of this template retrieve several attributes of every review about a product in a given offer.
@@ -71,7 +71,7 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 
 ## QT2. 
 
-**Template file:** [./artifacts/queryTemplates/main/QT2.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT2.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT2.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT2.txt)
 
 **Description:**<br/>
 Queries of this template retrieve all the reviews about all the products of a given producer.
@@ -91,7 +91,7 @@ Due to the traversal along a sequence of 1: N relationships, this template cover
 
 ## QT3
 
-**Template file:** [./artifacts/queryTemplates/main/QT3.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT3.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT3.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT3.txt)
 
 **Description:** <br/>
 Queries of this template retrieve several attributes of both the product type and its parent type for a product discussed by a given review.
@@ -113,7 +113,7 @@ Due to the traversal along a sequence of N:1 relationships, queries of this temp
 
 ## QT4
 
-**Template file:** [./artifacts/queryTemplates/main/QT4.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT4.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT4.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT4.txt)
 
 **Description:** 
 Queries of this template retrieve details of the reviews about the products in a given offer, including the country code of the reviewer’s country.
@@ -136,7 +136,7 @@ By requesting several attributes of the intermediate object (i.e., the product o
 
 ## QT5
 
-**Template file:** [./artifacts/queryTemplates/main/QT5.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT5.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT5.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT5.txt)
 
 **Description:**<br/>
 Queries of this template go from a given product to its reviews and back, repeatedly for four times, and request the review titles along the way and the product label in the end. 
@@ -159,7 +159,7 @@ While queries of this template may not seem to be queries that may be used in pr
 
 ## QT6
 
-**Template file:** [./artifacts/queryTemplates/main/QT6.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT6.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT6.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT6.txt)
 
 **Description:**<br/>
 Queries of this template retrieve the country of the producers that produce the products offered by a given vendor.
@@ -182,7 +182,7 @@ Due to the latter property, this template presents a typical example of queries 
 
 ## QT7
 
-**Template file:** [./artifacts/queryTemplates/main/QT7.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT7.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT7.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT7.txt)
 
 **Description:**<br/>
 Queries of this template retrieve data about 10 offers of a given vendor where these offers must be the first 10 at a given offset within the list of all offers of the given vendor.
@@ -205,7 +205,7 @@ The chokepoint covered primarily by this template is CP 3.2. Additionally, the t
 
 ## QT8
 
-**Template file:** [./artifacts/queryTemplates/main/QT8.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT8.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT8.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT8.txt)
 
 **Description:**<br/>
 Queries of this template retrieve data about a given number of offers that are the first in the list of all offers sorted by a given ordering criterion. 
@@ -227,7 +227,7 @@ The main purpose of this query template is to cover chokepoints CP 3.1 and CP 3.
 
 ## QT9
 
-**Template file:** [./artifacts/queryTemplates/main/QT9.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT9.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT9.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT9.txt)
 
 **Description:**<br/>
 Queries of this template retrieve data about the reviews for the products in the first 50 offers by a given vendor. For each such product, the reviews have to be sorted on a given field. Hence, in contrast to the previous query template, which is about sorting a whole set of things (offers in this specific case), this query template requires sorting in separate subsets (namely, sets of reviews).
@@ -256,7 +256,7 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 
 ## QT10
 
-**Template file:** [./artifacts/queryTemplates/main/QT10.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT10.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT10.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT10.txt)
 
 **Description:**<br/>
 Queries of this template retrieve all reviews with text that contains the given string.
@@ -277,7 +277,7 @@ Primarily, this query template covers chokepoint CP 4.1. Additionally, by reques
 
 ## QT11
 
-**Template file:** [./artifacts/queryTemplates/main/QT11.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT11.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT11.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT11.txt)
 
 **Description:**<br/>
 Queries of this template search for all offers of a given vendor by using a search condition (instead of starting the traversal from the given vendor as done in Q6). Then, for each offer, the price and the offerWebpage is requested, as well as data about the offered product.
@@ -299,7 +299,7 @@ Due to the latter property, this template is another example of queries that do 
 
 ## QT12
 
-**Template file:** [./artifacts/queryTemplates/main/QT12.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT12.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT12.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT12.txt)
 
 **Description:**<br/>
 Queries of this template retrieve data about offers for products of a given producer. These offers are filtered based on a given vendor ID. The filter condition in this query template is the same as the search condition in the previous template.
@@ -321,7 +321,7 @@ Primarily, this query template covers chokepoint CP 4.3 (because it uses a subqu
 
 ## QT13
 
-**Template file:** [./artifacts/queryTemplates/main/QT13.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT13.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT13.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT13.txt)
 
 **Description:**<br/>
 Queries of this template retrieve data about offers for products of a given producer. These offers are filtered based on a date associated with the vendors of the offers. By using a date range test, the filter condition in this query template is more complex than the one in the previous template.
@@ -344,7 +344,7 @@ Primarily, this query template covers chokepoints CP 4.3 (because it uses a subq
 
 ## QT14
 
-**Template file:** [./artifacts/queryTemplates/main/QT14.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT14.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT14.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT14.txt)
 
 **Description:**<br/>
 Queries of this template retrieve products that produced by a given producer and then retrieve offers that offer these products. Then the queries filter these offers by conjunctions of multiple conditions in a subquery. Lastly, queries retrieve price and offerWebpage of these offers and further retrieve product of these offers.
@@ -369,7 +369,7 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 
 ## QT15
 
-**Template file:** [./artifacts/queryTemplates/main/QT15.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT15.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT15.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT15.txt)
 
 **Description:**<br/>
 Queries of this template return the number of offers of a given vendor.
@@ -388,7 +388,7 @@ This query template covers CP 5.2 (because of retrieve count of review scores).
 
 ## QT16
 
-**Template file:** [./artifacts/queryTemplates/main/QT16.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT16.txt)
+**Template file:** [./artifacts/queryTemplates/main/QT16.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT16.txt)
 
 **Description:**<br/>
 Queries of this template retrieve some aggregation values of price for all offers of a given vendor.
