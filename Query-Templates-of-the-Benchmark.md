@@ -17,6 +17,34 @@
 * [QT16](#qt16)
 ***
 
+## Overview of Choke Point Coverage by the Query Templates
+|           |[1.1][1]|[2.1][2]|[2.2][3]|[2.3][4]|[2.4][5]|[2.5][6]|[3.1][7]|[3.2][8]|[3.3][9]|[4.1][10]|[4.2][11]|[4.3][12]|[4.4][13]|[4.5][14]|[5.1][15]|[5.2][16]|
+|------     |:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|
+|[QT1](#qt1)| X      | x      | x      |        |        |        |        |        |        |         |         |         |         |         |         |         |
+
+
+[1]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-1-1
+
+[2]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-1
+[3]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-2
+[4]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-3
+[5]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-4
+[6]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-5
+
+[7]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-3-1
+[8]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-3-2
+[9]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-3-3
+
+[10]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-1
+[11]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-2
+[12]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-3
+[13]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-4
+[14]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-5
+
+[15]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-5-1
+[16]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-5-2
+
+
 ## QT1
 
 **Template file:** [./artifacts/queryTemplates/main/QT1.txt](https://github.com/LiUGraphQL/LinGBM/blob/cb9f428ee7bb6e22d7698d69947751b4b489d9e5/artifacts/queryTemplates/main/QT1.txt)
