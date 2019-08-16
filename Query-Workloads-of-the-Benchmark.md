@@ -7,9 +7,9 @@ In addition to the [textual definition of the query templates](Query-Templates-o
 ### Query Workloads for Scenario 1
 As mentioned above, the GraphQL-based representation of the query templates uses the [LinGBM GraphQL schema](LinGBM-GraphQL-Schema). This schema has been defined specifically for the first of the [two scenarios captured by LinGBM](Introduction-to-the-LinGBM-Project#scenarios). Hence, instantiating this GraphQL-based representation of the query templates gives us query workloads for tests in the context of this first scenario. We consider two classes of such workloads:
 1. **Workloads for experiments that focus on a fine-grain analysis of _response times_ achieved by GraphQL servers:** such workloads consist of one (or very few) instances per query template.
-	* A concrete version of such a workload that can be used in combination with any benchmark dataset of scale factor _100_ or greater can be found at: **TODO**
+	* A concrete version of such a workload that can be used in combination with any benchmark dataset of scale factor _100_ or greater can be found at: **TODO**  This workload consists of one instance of each of the 16 query templates.
 2. **Workloads for experiments to analyze _throughput_ of GraphQL-based client-server systems:** such workloads consist of many instances per query template.
-	* A concrete version of such a workload that can be used in combination with any benchmark dataset of scale factor _1000_ or greater can be found at: **TODO**
+	* A concrete version of such a workload that can be used in combination with any benchmark dataset of scale factor _1000_ or greater can be found at: **TODO**  This workload consists of 100 instances of each of the 16 query templates except for the following instances, for which there does not exist at least 100 instances at scale factor 1000: templates QT2 (22 instances), QT6 (12 instances), QT11 (12 instances), QT15 (12 instances), and QT16 (12 instances).
 
 ### Query Workloads for Scenario 2
 TODO ...
