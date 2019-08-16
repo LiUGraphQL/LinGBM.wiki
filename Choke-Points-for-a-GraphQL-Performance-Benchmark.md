@@ -29,6 +29,7 @@ In the remainder of this document we describe the choke points that we have iden
 ## Choke Points Related to Attribute Retrieval
 Queries may request the retrieval of multiple attributes (scalar fields) of the data objects selected by the queries. A naive implementation may perform multiple, separate operations to fetch these attributes from the underlying data source. An approach that is commonly used to improve the performance in this case is called _batching_; the idea of this approach is to combine the retrieval of all requested attributes into a single query over the underlying data source.
 
+<a name="cp-11"></a>
 ### CP 1.1: Multi-attribute retrieval
 This choke point captures the challenge to efficiently support queries that request multiple attributes of the selected data objects.
 
