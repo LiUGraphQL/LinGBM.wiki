@@ -1,5 +1,8 @@
-We are seeking feedback on the [choke points captured by the benchmark](Choke-Points-for-a-GraphQL-Performance-Benchmark). You may provide feedback i) in one of the [pull requests](https://github.com/LiUGraphQL/LinGBM/pulls) that we have opened for each of the choke points, ii) by opening a [new issue](https://github.com/LiUGraphQL/LinGBM/issues/new) in Github, or iii) via [email](https://liu.se/en/employee/olaha93). While any feedback is welcome, we are particularly interested in the following questions:
+We--researchers of the [Database and Web Information Systems Group](https://www.ida.liu.se/divisions/adit/dwis/) at [Linköping University](https://liu.se/)--are developing a performance benchmark for GraphQL server implementations. We now have completed the following three parts of the benchmark definition and we are seeking feedback on these parts. 
+* [Data schema of the benchmark](Data-Schema-of-the-Benchmark)
+* [Query workloads of the benchmark](Query-Workloads-of-the-Benchmark)
+* [Performance metrics](Performance-Metrics)
 
-* Are the descriptions of the choke points sufficiently clear?
-* Is each of the given choke points reasonable?
-* Are there other key technical challenges that are not captured by any of our choke points?
+As a basis for reading the descriptions of these parts, we suggest to first read the brief [introduction to our benchmark project](Introduction-to-the-LinGBM-Project).
+
+You may provide feedback i) by opening a [new issue](https://github.com/LiUGraphQL/LinGBM/issues/new) in the Github project of our benchmark or ii) via [email](https://liu.se/en/employee/olaha93).
