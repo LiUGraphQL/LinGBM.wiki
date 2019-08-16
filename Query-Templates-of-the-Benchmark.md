@@ -1,4 +1,5 @@
 #### Table of Contents
+* [Overview of Choke Point Coverage by the Query Templates](#overview-of-choke-point-coverage-by-the-query-templates)
 * [QT1](#qt1)
 * [QT2](#qt2)
 * [QT3](#qt3)
@@ -44,6 +45,7 @@
 [15]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-5-1
 [16]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-5-2
 
+***
 
 ## QT1
 
