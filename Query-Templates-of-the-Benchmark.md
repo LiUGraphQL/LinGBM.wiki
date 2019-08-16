@@ -30,7 +30,7 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 
 **Choke points**:<br/> 
 [CP 1.1: Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br/>
-[CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)   (there is no traversal of multiple different 1:N)
+[CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)   (there is no traversal of multiple different 1:N)<br/>
 ([CP 2.2: Efficient traversal of 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types))<br/>
 **Placeholder**: *$offerID*<br/>
 **Placeholder type**: ID<br/>
@@ -157,7 +157,7 @@ The chokepoint covered primarily by this template is CP 3.2. Additionally, the t
 [CP 1.1: Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br/>
 [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
 ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the product label in the end; chances are little that we end up at the same product multiple times)<br/>
-CP 3.2: Paging with offset<br/>
+[CP 3.2: Paging with offset](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-32-paging-with-offset)<br/>
 **Placeholders:** *$vendorID, $offset* <br/>
 **Placeholder type:** ID, Int <br/>
 **Placeholder meaning:** *$vendorID* is the nr attribute of some vendor, and *$offset* specifies the offset <br/>
