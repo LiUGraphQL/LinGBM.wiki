@@ -30,8 +30,8 @@ By requesting several attributes of the leaf nodes of the result (i.e., the revi
 
 **Choke points**:<br/> 
 [CP 1.1: Multi-attribute retrieval](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br/>
-[CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)   (there is no traversal of multiple different 1:N)<br/>
-([CP 2.2: Efficient traversal of 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types))<br/>
+( [CP 2.1 Traversal of different 1:N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1:N, not multiple different ones)<br/>
+( [CP 2.2: Efficient traversal of 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
 **Placeholder**: *$offerID*<br/>
 **Placeholder type**: ID<br/>
 **Placeholder meaning**: the *nr* attribute of some offers<br/>
@@ -110,7 +110,7 @@ Hence, these queries alternate between traversing along a 1: N relationship and 
 While queries of this template may not seem to be queries that may be used in practice, they are a typical example of queries the traverse relationships in cycles, coming back to the same nodes multiple times. Hence, this query template covers chokepoint CP 2.4. Additionally, this query template covers chokepoint CP 2.3 because the queries request attributes of the internal nodes of the result tree (i.e., the review titles).
  
 **Choke points:**<br/>
-( [CP2.1: Traversal of different 1: N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1: N, not multiple different ones)<br/>
+( [CP 2.1: Traversal of different 1: N relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1: N, not multiple different ones)<br/>
 ( [CP 2.2: Traversal of different 1:1 relationship types](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
 [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
 [CP 2.4: Traversal of relationships that form cycles](https://github.com/LiUGraphQL/LinGBM/wiki/Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-24-traversal-of-relationships-that-form-cycles)<br/>
