@@ -1,5 +1,7 @@
 * **[Introduction](Introduction-to-the-LinGBM-Project)**
-***
+
+&nbsp;
+
 * **[Data Schema](Data-Schema-of-the-Benchmark)**
 	* [Datasets](Datasets)
 	* [GraphQL Schema](LinGBM-GraphQL-Schema)
