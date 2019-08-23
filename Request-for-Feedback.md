@@ -1,4 +1,4 @@
-We--researchers of the [Database and Web Information Systems Group](https://www.ida.liu.se/divisions/adit/dwis/) at [Linköping University](https://liu.se/)--are developing a performance benchmark for GraphQL server implementations. We now have completed the following three parts of the benchmark definition and we are seeking feedback on these parts. 
+We--researchers of the [Database and Web Information Systems Group](https://www.ida.liu.se/divisions/adit/dwis/) at [Linköping University](https://liu.se/)--are developing a performance benchmark for GraphQL server implementations. We now have completed the following three parts of the benchmark specification and we are seeking feedback on these parts. 
 * [Data schema of the benchmark](Data-Schema-of-the-Benchmark)
 * [Query workloads of the benchmark](Query-Workloads-of-the-Benchmark)
 * [Performance metrics](Performance-Metrics)
