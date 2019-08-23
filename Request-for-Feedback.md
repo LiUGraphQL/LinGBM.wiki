@@ -5,4 +5,4 @@ We--researchers of the [Database and Web Information Systems Group](https://www.
 
 As a basis for reading the descriptions of these parts, we suggest to first read the brief [introduction to our benchmark project](Introduction-to-the-LinGBM-Project).
 
-You may provide feedback i) by opening a [new issue](https://github.com/LiUGraphQL/LinGBM/issues/new) in the Github project of our benchmark or ii) via [email](https://liu.se/en/employee/olaha93).
+You may provide feedback by i) opening a [new issue](https://github.com/LiUGraphQL/LinGBM/issues/new) in the Github project of our benchmark or ii) [email](https://liu.se/en/employee/olaha93).
