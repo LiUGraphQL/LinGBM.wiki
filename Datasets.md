@@ -69,6 +69,8 @@ The following table provides an overview of the average cardinalities of the rel
 |R27|publicationAuthor|Author:Publication|1~7:0~20||
 |R28|teacherOf|Faculty:GraduateCourse|1:1~2||
 |R29|teacherOf|Faculty:Course|1:1~2||
+
+
   [1]: http://swat.cse.lehigh.edu/projects/lubm/index.htm
   [2]: http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html#triplenamedgraph
   [3]: http://wifo5-03.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/BenchmarkRules/index.html#datagenerator
