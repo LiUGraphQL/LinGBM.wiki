@@ -39,7 +39,7 @@ The following diagram provides a visual illustration of the relational schema, i
 The following table provides an overview of the average cardinalities of the relationships in the generated data.
 
 | relationCode | relationName | Relationship | cardinalities |note|
-|------|------| ------ | ------|------|
+|------|------|------|------|------|
 |R1|Bachelor's DegreeFrom|University:Faculty|1:(0~4)*N||
 |R2|MasterDegreeFrom|University:Faculty|1:(0~4)*N||
 |R3|DoctorDegreeFrom|University:Faculty|1:(0~5)*N||
@@ -55,18 +55,18 @@ The following table provides an overview of the average cardinalities of the rel
 |R13|memberOf|Department:GraduateStudent|1:90~168||
 |R14|memberOf|Department:Student|1:330~756||
 |R15|headOf|Department:FullProfessor|0~1:1||
-|R16|takeCourse|GraduateStudent:GraduateCourse|0~14:1~3||
-|R17|takeCourse|UndergraduateStudent:Courese|7~38:2~4||
-|R18|assist|GraduateStudent:Course|0~1:0~1||
+|R16|takeCourse|GraduateStudent:GraduateCourse|0\~14:1~3||
+|R17|takeCourse|UndergraduateStudent:Courese|7\~38:2~4||
+|R18|assist|GraduateStudent:Course|0\~1:0~1||
 |R19|advisor|GraduateStudent:Professor|0~11:1||
-|R20|advisor|UndergraduateStudent:Professor|0~10:0~1||
-|R21|publicationAuthor|GraduateStudent:Publication|0~6:0~5||
-|R22|publicationAuthor|FullProfessor:Publication|0~1:15~20||
-|R23|publicationAuthor|AssociateProfessor:Publication|0~1:10~18||
-|R24|publicationAuthor|AssistantProfessor:Publication|0~1:5~10||
-|R25|publicationAuthor|Lecturer:Publication|0~1:0~5||
+|R20|advisor|UndergraduateStudent:Professor|0\~10:0~1||
+|R21|publicationAuthor|GraduateStudent:Publication|0\~6:0~5||
+|R22|publicationAuthor|FullProfessor:Publication|0\~1:15~20||
+|R23|publicationAuthor|AssociateProfessor:Publication|0\~1:10~18||
+|R24|publicationAuthor|AssistantProfessor:Publication|0\~1:5~10||
+|R25|publicationAuthor|Lecturer:Publication|0\~1:0~5||
 |R26|publicationAuthor|Faculty:Publication|1:0~20||
-|R27|publicationAuthor|Author:Publication|1~7:0~20||
+|R27|publicationAuthor|Author:Publication|1\~7:0~20||
 |R28|teacherOf|Faculty:GraduateCourse|1:1~2||
 |R29|teacherOf|Faculty:Course|1:1~2||
 
