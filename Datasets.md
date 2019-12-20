@@ -11,15 +11,15 @@ In the remainder of this document we provide:
 
 For more details regarding the datasets and the dataset generator we refer to the [LUBM DATA PROFILE](http://swat.cse.lehigh.edu/projects/lubm/profile.htm).
 
-## Entity-Relationship Diagram [TODO]
-The generated benchmark datasets capture a fictitious University scenario with department that have different types of Professor, students, and a number of courses. Moreover, for each product, there are offers by different vendors and reviews by different persons. Overall, the captured scenario consists of nine types of entities and eight types of relationships between such entities. The following Entity-Relationship diagram illustrates these entity types and relationship types.
+## Entity-Relationship Diagram [To be reviewed]
+The generated benchmark datasets capture a fictitious University scenario with the department that has different types of faculties and students, who teach/take courses and have some publications. Moreover, for each university, there are many graduates (including an undergraduate degree, master's degree, and doctoral degree). The faculty who get his/her degree from one university could work for the department in the same or another university. The graduate student that is studying in one University could got his/her undergraduate degree from the same or another university. Overall, the captured scenario consists off 12 entities and 18 types of relationships between such entities. The following Entity-Relationship diagram illustrates these entity types and relationship types.
 
 ![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ER_lubm.png)
 
 
 ## Relational Schema [TODO]
 
-The relational schema of the SQL-database version of the benchmark datasets consists of the following 10 relations/tables (where the underlined attributes belong to the primary key of the corresponding relation).
+The relational schema of the SQL-database version of the benchmark datasets consists of the following 15 relations/tables (where the underlined attributes belong to the primary key of the corresponding relation).
 
 **Vendor** (<u>nr</u>, label, comment, homepage, country)<br/>
 **Offer** (<u>nr</u>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage)<br/>
@@ -38,7 +38,7 @@ The following diagram provides a visual illustration of the relational schema, i
 ## Cardinalities of Relationships
 The following table provides an overview of the average cardinalities of the relationships in the generated data.
 
-| relationCode | relationName | Relationship | cardinalities |note|
+| | relationName | Relationship | cardinalities |note|
 |------|------|------|------|------|
 |R1|Bachelor's DegreeFrom|University:Faculty|1:(0~4)*N||
 |R2|MasterDegreeFrom|University:Faculty|1:(0~4)*N||
