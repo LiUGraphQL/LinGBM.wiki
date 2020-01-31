@@ -17,9 +17,9 @@ The generated benchmark datasets capture a fictitious University scenario with t
 ![](https://raw.githubusercontent.com/wiki/LiUGraphQL/LinGBM/ER_lubm.png)
 
 
-## Relational Schema [TODO]
+## Relational Schema
 
-The relational schema of the SQL-database version of the benchmark datasets consists of the following 15 relations/tables (where the underlined attributes belong to the primary key of the corresponding relation).
+The relational schema of the SQL-database version of the benchmark datasets consists of the following 14 relations/tables (where the underlined attributes belong to the primary key of the corresponding relation).
 
 **University** (<u>nr</u>)<br/>
 **Department** (<u>nr</u>, subOrganizationOf)<br/>
