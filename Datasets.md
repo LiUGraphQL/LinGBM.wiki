@@ -42,7 +42,7 @@ The following diagram provides a visual illustration of the relational schema, i
 ## Cardinalities of Relationships
 The following table provides an overview of the average cardinalities of the relationships in the generated data.
 
-|relationCode| relationName | Relationship | cardinalities |
+|Code| RelationName | Relationship | Cardinalities |
 |------|------|------|------|
 |R1|Bachelor's DegreeFrom|University:Faculty|1:(0~4)*N|
 |R2|MasterDegreeFrom|University:Faculty|1:(0~4)*N|
