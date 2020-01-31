@@ -8,76 +8,82 @@ In the following we first outline the general approach adopted to create the ini
 #### Table of Contents
 1. [**General Idea**](#general-idea)
 2. [**The Mapping in Detail**](#the-mapping-in-detail)
-	* [Vendor](#mapping-of-vendor-objects)
-	* [Offer](#mapping-of-offer-objects)
-	* [Product](#mapping-of-product-objects)
-	* [ProductType](#mapping-of-producttype-objects)
-	* [ProductFeature](#mapping-of-productfeature-objects)
-	* [Producer](#mapping-of-producer-objects)
-	* [Review](#mapping-of-review-objects)
-	* [Person](#mapping-of-person-objects)
+  * [University](#mapping-of-vendor-objects)
+  * [Department](#mapping-of-offer-objects)
+  * [ResearchGroup](#mapping-of-product-objects)
+  * [Faculty](#mapping-of-producttype-objects)
+  * [Professor](#mapping-of-productfeature-objects)
+  * [Lecturer](#mapping-of-producer-objects)
+  * [Review](#mapping-of-review-objects)
+  * [GraduateStudent](#mapping-of-person-objects)
+  * [UndergraduateCourse](#mapping-of-person-objects)
+  * [Publication](#mapping-of-person-objects)
+  * [GraduateCourse](#mapping-of-person-objects)
+  * [UndergraduateStudent](#mapping-of-person-objects)
 ***
 
 ## General Idea
 The general approach adopted to create the initial sketch of the LinGBM GraphQL schema is based on the following four rules.
-1. For every table in the database schema (except for the tables ProductTypeProduct and ProductFeatureProduct), create an object type in the GraphQL schema; the name of this object type is the same as the name of the table.
+1. For every table in the database schema (except for the tables CoAuthorOfPublication,  GraduateStudentTakeCourse and UndergraduateStudentTakeCourse), create an object type in the GraphQL schema; the name of this object type is the same as the name of the table.
 2. For every attribute in these tables, create a field in the corresponding object type; the name of this field is the same as the name of the attribute and the type of the field resembles the domain (datatype) of the attribute.
 3. For an attribute that is a foreign key into some other table, the type of the corresponding field has to be the object type for the table referenced by the foreign key. Additionally, that object type (for the table referenced by the foreign key) is extended with another field to follow the foreign key in the reverse direction (i.e., back to the object type for the table that contains the foreign key); the type of this field is a list type that wraps the object type for the table containing the foreign key.
-4. The many-to-many relationship tables ProductTypeProduct and ProductFeatureProduct are captured in a similar manner by adding cross-reference fields in the corresponding object types.
+4. The many-to-many relationship tables CoAuthorOfPublication GraduateStudentTakeCourse and UndergraduateStudentTakeCourse are captured in a similar manner by adding cross-reference fields in the corresponding object types.
 
 
 ## The Mapping in Detail
 
-### Mapping of _Vendor_ Objects
+### Mapping of _University_ Objects
 #### Relevant part of the GraphQL schema:
 ```graphql
-type Vendor {
-  nr: ID!
-  label: String
-  comment: String
-  homepage: String
-  country: Country
-  publisher: Int
-  publishDate: Date
-  offers: [Offer]
-}
+type University  
+{ 
+  id: ID! 
+  undergraduateDegreeObtainedByFaculty: [Faculty] 
+  mastergraduateDegreeObtainers: [Faculty]
+  doctoralDegreeObtainers: [Faculty]
+  undergraduateDegreeObtainedBystudent: [GraduateStudent]
+  departments: [Department] 
+} 
 
-scalar Date
 ```
 #### Relevant parts of the relational schema:
-**Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)<br>
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
+**University** (<u>nr</u>)<br/>
+**Faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br/>
+**GraduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br/>
+**Department** (<u>nr</u>, subOrganizationOf)<br/>
 
 #### Mapping:
 
-The object type *Vendor* in the GraphQL schema corresponds to the table *Vendor* in the relational model. That is, for every row in the *Vendor* table, there exists an object of type *Vendor*. For this object, the values of its fields are determined as follows:
+The object type *University* in the GraphQL schema corresponds to the table *University* in the relational model. That is, for every row in the *University* table, there exists an object of type *University*. For this object, the values of its fields are determined as follows:
 
-* The value of the field ***nr*** is the value of the attribute *nr* that the corresponding row has in the table *Vendor*;<br>
-* The value of the field ***label*** is the value of the attribute *label* that corresponding row has in the table *Vendor*;<br>
-* The value of the field ***comment*** is the value of the attribute *comment* that corresponding row has in the table *Vendor*;<br>
-* The value of the field ***homepage*** is the value of the attribute *homepage* that corresponding row has in the table *Vendor*;<br>
-* The value of the field ***country*** is the value of the attribute *country* that corresponding row has in the table *Vendor*;<br>
-* The value of the field ***publisher*** is the value of the attribute *publisher* that corresponding row has in the table *Vendor*;<br>
-* The value of the field ***publishDate*** is the value of the attribute *publishDate* that corresponding row has in the table *Vendor*;
+* The value of the field ***nr*** is the value of the attribute *nr* that the corresponding row has in the table *Vendor*;<br/>
 
-* The value of the ***offers*** field is an array containing each *Offer* object ([created as described for the ***Offer*** type](#mapping-of-offer-objects)) whose corresponding row in the ***Offers*** table has the *nr* attribute of this vendor as its 'vendor' attribute value.
+* The value of the ***undergraduateDegreeObtainedByFaculty*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***Faculty*** table has the *nr* attribute of this University as its 'undergraduateDegreeFrom' attribute value.<br/>
+* The value of the ***mastergraduateDegreeObtainers*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***Faculty*** table has the *nr* attribute of this University as its 'masterDegreeFrom' attribute value.<br/>
+* The value of the ***doctoralDegreeObtainers*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***Faculty*** table has the *nr* attribute of this University as its 'doctoralDegreeFrom' attribute value.<br/>
+* The value of the ***undergraduateDegreeObtainedBystudent*** field is an array containing each *GraduateStudent* object ([created as described for the ***GraduateStudent*** type](#mapping-of-graduateStudent-objects)) whose corresponding row in the ***GraduateStudent*** table has the *nr* attribute of this University as its 'undergraduateDegreeFrom' attribute value.<br/>
+* The value of the ***departments*** field is an array containing each *Department* object ([created as described for the ***Department*** type](#mapping-of-department-objects)) whose corresponding row in the ***Department*** table has the *nr* attribute of this University as its 'subOrganizationOf' attribute value.<br/>
 
 
-### Mapping of _Offer_ Objects
+### Mapping of _Faculty_ Objects
 #### Relevant part of the GraphQL schema:
 ```graphql
-type Offer {
-  nr: ID!
-  price: Float
-  validFrom: String
-  validTo: String
-  deliveryDays: Int
-  offerWebpage: String
-  product: Product
-  vendor: Vendor
-}
+interface Faculty  
+{ 
+  id: ID! 
+  telephone: String 
+  emailAddress: String 
+  undergraduteDegreeFrom: University 
+  masterDegreeFrom: University 
+  doctoralDegreeFrom: University 
+  worksFor: Department 
+  teacherOfGraduateCourses: [GraduateCourse] 
+  teacherOfUndergraduateCourses: [UndergraduateCourse] 
+  publications: [Publication] 
+} 
 ```
 #### Relevant parts of the relational schema:
+<TODO>
 
 **Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
 
