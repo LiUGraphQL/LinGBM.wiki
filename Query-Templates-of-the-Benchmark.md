@@ -150,9 +150,9 @@ Each lecturer gets doctoral degree from a single university, from university to 
 **Template file:** [./artifacts/queryTemplates/main/QT5.txt](https://github.com/LiUGraphQL/LinGBM/blob/master/artifacts/queryTemplates/main/QT5.txt)
 
 **Description:**<br/>
-Queries of this template go from a given department to its faculty, graduate university, graduate student and back to department, and request the people’s email address along the way. 
+Queries of this template go from a given department to its university, then retrieve all graduate students who get the bachelor's degree from the university, then come back to department. Each query repeats this cycle two times and requests the students’ email addresses along the way. 
  
-This query template is a typical example of queries the traverse relationships in cycles, coming back to the same nodes multiple times. Hence, this query templates covers chokepoint CP 2.4. Additionally, by requesting several attributes of the intermediate object (i.e., the graduate students), this query template covers chokepoint CP 2.3. Furthermore, the template also covers CP 2.1 (because of the traversal from department to faculties, from a university to graduate students) and CP2.2 (because of the traversal from faculty to university, from graduate student to the department).  
+This query template is a typical example of queries the traverse relationships in cycles, coming back to the same nodes multiple times. Hence, this query templates covers chokepoint CP 2.4. Additionally, by requesting attributes of the intermediate object (i.e., the graduate students), this query template covers chokepoint CP 2.3. Furthermore, the template also covers CP 2.1 (because of the traversal from a university to graduate students) and CP2.2 (because of the traversal from department to university, from graduate student to the department).  
  
 **Choke points covered by this template:**
 * ( [CP 2.1: Traversal of different 1: N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1: N, not multiple different ones)<br/>
@@ -166,7 +166,7 @@ This query template is a typical example of queries the traverse relationships i
 **Possible values for the placeholder:** All the possible department IDs can be used for this query template. <br/>
 **Number of possible instances:** For a scale factor of N, we can generate *(15\~25)\* N* instances of this query template, because per university, there are 15\~20 departments generated.<br/>
 **Number of leaf nodes:**<br/>
-These queries traverse along two 1: N relationship and two N: 1 relationship. From department to faculties we have a 1: N relationship where the out-degree is 30\~42, and every faculty gets doctoral degree from a single university, each university grant bachelor’s degree to (0\~7)\*N graduate students. Furthermore, each graduate student belongs to a department. Hence, each query of this template may repeatedly visit the same department. Thus, the query result trees consist of (0\~86436) \*N^2 leaf nodes that may contains the same department, and the trees contain many duplicate internal nodes (not only within each level of depth but also across levels). 
+These queries traverse along two N: 1 relationship and one 1: N relationship. Every department is suborganization of a single university, each university grant bachelor’s degree to (0\~7)\*N graduate students. Furthermore, each graduate student belongs to a department. Hence, each query of this template may repeatedly visit the same department. Thus, the query result trees consist of (0\~49) \*N^2 leaf nodes that may contains the same department, and the trees contain many duplicate internal nodes (not only within each level of depth but also across levels). 
 
 ## QT6
 
