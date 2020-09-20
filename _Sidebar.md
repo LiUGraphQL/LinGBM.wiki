@@ -9,4 +9,4 @@
 	* **[Metrics](Performance-Metrics)**
 	* **[Execution Rules](Benchmark-Execution-Rules)**
 * **Design Artifacts:**
-	* **[Choke Points](Choke-Points-for-a-GraphQL-Performance-Benchmark)**
+	* **[Choke Points](Choke-Points)**
