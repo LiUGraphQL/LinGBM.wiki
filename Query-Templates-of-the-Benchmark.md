@@ -38,26 +38,26 @@
 |[QT15](#qt15)|       |       |       |        |        |        |        |        |        |         |         |         |         |         |         |X         |
 |[QT16](#qt16)|       |       |       |        |        |        |        |        |        |         |         |         |         |         |X         |         |
 
-[1]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-1-1
+[1]: Choke-Points#cp-1-1
 
-[2]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-1
-[3]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-2
-[4]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-3
-[5]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-4
-[6]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-2-5
+[2]: Choke-Points#cp-2-1
+[3]: Choke-Points#cp-2-2
+[4]: Choke-Points#cp-2-3
+[5]: Choke-Points#cp-2-4
+[6]: Choke-Points#cp-2-5
 
-[7]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-3-1
-[8]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-3-2
-[9]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-3-3
+[7]: Choke-Points#cp-3-1
+[8]: Choke-Points#cp-3-2
+[9]: Choke-Points#cp-3-3
 
-[10]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-1
-[11]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-2
-[12]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-3
-[13]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-4
-[14]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-4-5
+[10]: Choke-Points#cp-4-1
+[11]: Choke-Points#cp-4-2
+[12]: Choke-Points#cp-4-3
+[13]: Choke-Points#cp-4-4
+[14]: Choke-Points#cp-4-5
 
-[15]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-5-1
-[16]: Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-5-2
+[15]: Choke-Points#cp-5-1
+[16]: Choke-Points#cp-5-2
 
 ***
 
@@ -71,9 +71,9 @@ Queries of this template retrieve several attributes of the graduate student tha
 By requesting several attributes of the leaf nodes of the result (i.e., the graduateStudent) this query template covers chokepoint CP 1.1. Additionally, to a lesser degree, the template also covers CP 2.2 (because of the traversal from university to its graduate students) and CP 2.1 (because of the traversal from a faculty to the university that he/she gets doctoral degree from) 
 
 **Choke points covered by this template:** 
-* [CP 1.1: Multi-attribute retrieval](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br/>
-* ( [CP 2.1 Traversal of different 1:N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1:N, not multiple different ones)<br/>
-* ( [CP 2.2: Efficient traversal of 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
+* [CP 1.1: Multi-attribute retrieval](Choke-Points#cp-11-multi-attribute-retrieval)<br/>
+* ( [CP 2.1 Traversal of different 1:N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1:N, not multiple different ones)<br/>
+* ( [CP 2.2: Efficient traversal of 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
 
 **Placeholder:** *$facultyID*<br/>
 **Placeholder type:**: ID<br/>
@@ -93,7 +93,7 @@ Queries of this template retrieve all the publications about all faculties that 
 Due to the traversal along a sequence of 1: N relationships, this template covers chokepoint CP 2.1.<br/>
 
 **Choke points covered by this template:**
-* [CP 2.1 (Traversal of different 1: N relationship types)](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br/>
+* [CP 2.1 (Traversal of different 1: N relationship types)](Choke-Points#cp-21-traversal-of-different-1n-relationship-types)<br/>
 
 **Placeholder:** *$universityID*<br/>
 **Placeholder type:** ID<br/>
@@ -112,8 +112,8 @@ Given a research group that belongs to a department, queries of this template re
 Due to the traversal along a sequence of N: 1: 1: 1, queries of this template cover chokepoint CP 2.2. By requesting several attributes of some internal nodes of the result tree (namely, the head type nodes) these queries cover chokepoints CP 2.3.<br/>
 
 **Choke points covered by this template:**
-* [CP 2.2 Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br/>
-* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
+* [CP 2.2 Traversal of different 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types)<br/>
+* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](Choke-Points#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
 
 **Placeholder:** *$researchGroupID*<br/>
 **Placeholder type:** ID<br/>
@@ -133,9 +133,9 @@ Queries of this template retrieve the details of the graduate student that get b
 By requesting several attributes of the intermediate object (i.e., the graduate students), this query template covers chokepoint CP 2.3. Additionally, the template also covers CP 2.2 (because of the traversal from faculty to university and from graduate student to supervisor then to apartment) and CP 2.5 (because different graduate students may be supervised by the same professor and different professors may work for the same department). 
 
 **Choke points covered by this template:**
-* [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br/>
-* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
-* ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the country code in the end)<br/>
+* [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types)<br/>
+* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](Choke-Points#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
+* ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](Choke-Points#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the country code in the end)<br/>
 
 **Placeholder:** *$lecturerID*<br/>
 **Placeholder type:** ID<br/>
@@ -155,10 +155,10 @@ Queries of this template go from a given department to its university, then retr
 This query template is a typical example of queries the traverse relationships in cycles, coming back to the same nodes multiple times. Hence, this query templates covers chokepoint CP 2.4. Additionally, by requesting attributes of the intermediate object (i.e., the graduate students), this query template covers chokepoint CP 2.3. Furthermore, the template also covers CP 2.1 (because of the traversal from a university to graduate students) and CP2.2 (because of the traversal from department to university, from graduate student to the department).  
  
 **Choke points covered by this template:**
-* ( [CP 2.1: Traversal of different 1: N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1: N, not multiple different ones)<br/>
-* ( [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
-* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
-* [CP 2.4: Traversal of relationships that form cycles](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-24-traversal-of-relationships-that-form-cycles)<br/>
+* ( [CP 2.1: Traversal of different 1: N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1: N, not multiple different ones)<br/>
+* ( [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
+* [CP 2.3: Relationship traversal with and without retrieval of intermediate object data](Choke-Points#cp-23-relationship-traversal-with-and-without-retrieval-of-intermediate-object-data)<br/>
+* [CP 2.4: Traversal of relationships that form cycles](Choke-Points#cp-24-traversal-of-relationships-that-form-cycles)<br/>
 
 **Placeholder:** *$departmentID*<br/>
 **Placeholder type:** ID<br/>
@@ -178,8 +178,8 @@ Queries of this template retrieve all graduate students that graduates from a gi
 This template presents a typical example of queries that do not traverse in cycles and yet visit nodes multiple times. Hence, the chokepoint covered primarily by this template is CP 2.5. Additionally, the template covers CP 2.2 because of the sequence of N:1 relationships that the queries traverse (I.e., from a graduate student to the supervisor, from the supervisor to the department). 
 
 **Choke points covered by this template:**
-* [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br/>
-* [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br/>
+* [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types)<br/>
+* [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](Choke-Points#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br/>
 
 **Placeholder:** *$universityID*<br/>
 **Placeholder type:** ID<br/>
@@ -200,9 +200,9 @@ Queries of this template retrieve data about 10 graduate students where these st
 The chokepoint covered primarily by this template is CP 3.2. Additionally, the template covers chokepoints CP 2.2 (because the traversal from graduate student to advisor) and, to a lesser degree, CP 2.5 (because different graduate students may have the same advisor; however, chances are small that some of the selected 10 students are the same advisor). 
 
 **Choke points covered by this template:**
-* [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types)<br/>
-* ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the product label in the end; chances are little that we end up at the same product multiple times)<br/>
-* [CP 3.2: Paging with offset](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-32-paging-with-offset)<br/>
+* [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types)<br/>
+* ( [CP 2.5: Acyclic relationship traversal that visits data objects repeatedly](Choke-Points#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly) )  (only to obtain the product label in the end; chances are little that we end up at the same product multiple times)<br/>
+* [CP 3.2: Paging with offset](Choke-Points#cp-32-paging-with-offset)<br/>
 
 **Placeholders:** *$universityID, $offset* <br/>
 **Placeholder types:** ID, Int <br/>
@@ -222,8 +222,8 @@ Queries of this template retrieve data about a given number of graduate students
 The main purpose of this query template is to cover chokepoints CP 3.1 and CP 3.3.  
 
 **Choke points covered by this template:** 
-* [CP 3.1: Paging without offset](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-31-paging-without-offset)<br/>
-* [CP 3.3: Ordering](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-33-ordering)<br/>
+* [CP 3.1: Paging without offset](Choke-Points#cp-31-paging-without-offset)<br/>
+* [CP 3.3: Ordering](Choke-Points#cp-33-ordering)<br/>
 
 **Placeholders:** *$cnt, $attrOffer1, $attrOffer2* <br/>
 **Placeholder types:** Int, graduateStudentField, graduateStudentField <br/>
@@ -243,10 +243,10 @@ Queries of this template retrieve data about the publications for the advisor in
 This query template covers chokepoint CP 3.1 (because of adding paging without offset on graduate students) and chokepoint CP 3.3 (because of adding ordering on the leaf nodes of the result (i.e., the publications)). In addition, this query covers CP 2.1(because of traversal from a university to its graduate students, and from advisor to their publication) and CP2.2 (because of traversal from the graduate students to their advisor). 
 
 **Choke points covered by this template:**
-* ( [CP2.1: Traversal of different 1: N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1:N, not multiple different ones)<br/>
-* ( [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
-* [CP 3.1: Paging without offset](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-31-paging-without-offset)<br/>
-* [CP 3.3: Ordering](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-33-ordering)<br/>
+* ( [CP2.1: Traversal of different 1: N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types) )  (only one 1:N, not multiple different ones)<br/>
+* ( [CP 2.2: Traversal of different 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
+* [CP 3.1: Paging without offset](Choke-Points#cp-31-paging-without-offset)<br/>
+* [CP 3.3: Ordering](Choke-Points#cp-33-ordering)<br/>
 
 **Placeholders:** *$universityID* <br/>
 **Placeholder types:** ID <br/>
@@ -266,8 +266,8 @@ Queries of this template retrieve all publications that the title contains the g
 Primarily, this query template covers chokepoint CP 4.1. Additionally, by requesting several attributes of the leaf nodes of the resulting reviews, this query template also covers chokepoint CP 1.1. 
  
 **Choke points covered by this template:**
-* [CP 1.1 Multi-attribute retrieval](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-11-multi-attribute-retrieval)<br/>
-* [CP 4.1 String matching](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-41-string-matching)<br/>
+* [CP 1.1 Multi-attribute retrieval](Choke-Points#cp-11-multi-attribute-retrieval)<br/>
+* [CP 4.1 String matching](Choke-Points#cp-41-string-matching)<br/>
 
 **Placeholder:** *$keyword*<br/>
 **Placeholder type:** String <br/>
@@ -287,8 +287,8 @@ Queries of this template search for all graduate students of that graduates from
 This template is another example of queries that do not traverse in cycles and yet visit nodes multiple times. Hence, the template covers chokepoint CP 2.5. Besides this property, the primary focus of this query is chokepoint CP 4.4 (Subquery-based search).  
 
 **Choke points covered by this template:**
-* [CP 2.5 Acyclic relationship traversal that visits data objects repeatedly](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br/>
-* [CP 4.4 Subquery-based search](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-44-subquery-based-search)<br/>
+* [CP 2.5 Acyclic relationship traversal that visits data objects repeatedly](Choke-Points#cp-25-acyclic-relationship-traversal-that-visits-data-objects-repeatedly)<br/>
+* [CP 4.4 Subquery-based search](Choke-Points#cp-44-subquery-based-search)<br/>
 
 **Placeholder:** *$universityID*<br/>
 **Placeholder type:** ID <br/>
@@ -308,8 +308,8 @@ Queries of this template retrieve faculties that get doctoral degree from a give
 Primarily, this query template covers chokepoint CP 4.3 (because it uses a subquery to filter the retrieved graduate students). Moreover, by traversing along two 1: N relationships, this query template covers CP 2.1. 
 
 **Choke points covered by this template:**
-* [CP 2.1 Traversal of different 1:N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br/>
-* [CP 4.3 Subquery-based filtering](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-43-subquery-based-filtering)<br/>
+* [CP 2.1 Traversal of different 1:N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types)<br/>
+* [CP 4.3 Subquery-based filtering](Choke-Points#cp-43-subquery-based-filtering)<br/>
 
 **Placeholders:** *$universityID, $departmentID*<br/>
 **Placeholder types:** ID, ID <br/>
@@ -329,9 +329,9 @@ Queries of this template retrieve data about graduate courses for graduate stude
 Primarily, this query template covers chokepoints CP 4.3 (because it uses a subquery to filter the retrieved graduate students) and CP 4.1 (because the filter condition considers string matching). Additionally, for the same reasons as for the previous template, this template also covers chokepoints CP 2.1. 
 
 **Choke points covered by this template:**
-* [CP 2.1 Traversal of different 1:N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br/>
-* [CP 4.2 Date matching](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-42-date-matching)<br/>
-* [CP 4.3 Subquery-based filtering](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-43-subquery-based-filtering)<br/>
+* [CP 2.1 Traversal of different 1:N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types)<br/>
+* [CP 4.2 Date matching](Choke-Points#cp-42-date-matching)<br/>
+* [CP 4.3 Subquery-based filtering](Choke-Points#cp-43-subquery-based-filtering)<br/>
 
 **Placeholders:** *$universityID, $interestWord*<br/>
 **Placeholder types:** ID, String<br/>
@@ -351,10 +351,10 @@ Queries of this template retrieve graduate students that graduated from a given 
 This query template covers CP 2.1 because of traversing along two 1: N relationships. Additionally, the template also covers CP 4.1, CP 4.3 and CP 4.5 (because of using a conjunction of multiple conditions as a subquery to filter the retrieved result and containing string matching in the conditions). 
  
 **Choke points covered by this template:**
-* [CP 2.1 Traversal of different 1: N relationship types](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-21-traversal-of-different-1n-relationship-types)<br/>
-* [CP 4.1 String matching](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-41-string-matching)<br/>
-* [CP 4.3 Subquery-based filtering](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-43-subquery-based-filtering)<br/>
-* [CP 4.5 Multiple filter conditions](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-45-multiple-filter-conditions)<br/>
+* [CP 2.1 Traversal of different 1: N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types)<br/>
+* [CP 4.1 String matching](Choke-Points#cp-41-string-matching)<br/>
+* [CP 4.3 Subquery-based filtering](Choke-Points#cp-43-subquery-based-filtering)<br/>
+* [CP 4.5 Multiple filter conditions](Choke-Points#cp-45-multiple-filter-conditions)<br/>
 
 **Placeholders:** *$universityID; $age; $interestKeyword*<br/>
 **Placeholder types:** ID; Int; String<br/>
@@ -375,7 +375,7 @@ Queries of this template return the number of graduate students that got bachelo
 This query template covers CP 5.2 (because of retrieve count of graudate students). 
 
 **Choke points covered by this template:**
-* [CP 5.2 Counting](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-52-counting)<br/>
+* [CP 5.2 Counting](Choke-Points#cp-52-counting)<br/>
 
 **Placeholder:** *$universityID* <br/>
 **Placeholder type:** ID<br/>
@@ -396,7 +396,7 @@ Queries of this template retrieve some aggregation values of age of undergraduat
 This query template covers CP 5.1 (because of retrieve count, sum, avg, max and min of publication numbers). 
  
 **Choke points covered by this template:**
-* [CP 5.1 Calculation-based aggregation](Choke-Points-for-a-GraphQL-Performance-Benchmark#cp-51-calculation-based-aggregation)<br/>
+* [CP 5.1 Calculation-based aggregation](Choke-Points#cp-51-calculation-based-aggregation)<br/>
 
 **Placeholder:** *$universityID*<br/>
 **Placeholder type:** ID<br/>
