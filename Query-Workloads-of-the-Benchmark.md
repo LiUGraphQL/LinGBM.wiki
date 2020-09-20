@@ -1,4 +1,4 @@
-The basis of the LinGBM query workloads are [16 templates of GraphQL queries](Query-Templates-of-the-Benchmark). This mix of query templates has been hand-crafted to cover all the [choke points](Choke-Points-for-a-GraphQL-Performance-Benchmark) that have been identified in the initial [design phase of the benchmark](Introduction-to-the-LinGBM-Project#methodology).
+The basis of the LinGBM query workloads are [16 templates of GraphQL queries](Query-Templates-of-the-Benchmark). This mix of query templates has been hand-crafted to cover all the [choke points](Choke-Points) that have been identified in the initial [design phase of the benchmark](Introduction-to-the-LinGBM-Project#methodology).
 
 The query templates contain one or more placeholders for values that exist in the generated [benchmark datasets](Datasets). Hence, to instantiate any of the templates into an actual query, every placeholder has to be substituted by one of the possible values. The query workloads consist of such queries obtained by instantiating the templates.
 
