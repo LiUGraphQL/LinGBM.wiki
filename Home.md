@@ -9,4 +9,4 @@ Welcome to the wiki of the Linköping GraphQL Benchmark (LinGBM). This wiki cont
 	* [Performance metrics](Performance-Metrics)
 	* [Execution rules](Benchmark-Execution-Rules)
 * **Design artifacts:**
-	* [Choke points captured by the benchmark](Choke-Points-for-a-GraphQL-Performance-Benchmark)
+	* [Choke points captured by the benchmark](Choke-Points)
