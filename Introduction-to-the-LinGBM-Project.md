@@ -26,4 +26,4 @@ We are creating the benchmark based on the [design methodology for benchmark dev
 * [performance metrics](Performance-Metrics), and
 * [benchmark execution rules](Benchmark-Execution-Rules).
 
-A crucial aspect of the methodology is to identify key technical challenges, so-called "choke points",  for the types of systems for which the benchmark is designed. These choke points then inform the creation of the aforementioned artifacts. Hence, we have created such [choke points for our benchmark](Choke-Points-for-a-GraphQL-Performance-Benchmark).
+A crucial aspect of the methodology is to identify key technical challenges, so-called "choke points",  for the types of systems for which the benchmark is designed. These choke points then inform the creation of the aforementioned artifacts. Hence, we have created such [choke points for our benchmark](Choke-Points).
