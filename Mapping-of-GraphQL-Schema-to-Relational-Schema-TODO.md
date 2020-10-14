@@ -83,67 +83,79 @@ interface Faculty
 } 
 ```
 #### Relevant parts of the relational schema:
-<TODO>
-
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)
-
-**Vendor** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)<br>
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
+**Faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br/>
+**University** (<u>nr</u>)<br/>
+**Department** (<u>nr</u>, subOrganizationOf)<br/>
+**UndergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br/>
+**GraduateCourse** (<u>nr</u>, teacher)<br/>
+**Publication** (<u>nr</u>, title, abstract, mainAuthor)<br/>
 
 #### Mapping:
 
-The object type *Offer* in the GraphQL schema corresponds to the table *Offer* in the relational model. That is, for every row in the *Offer* table, there exists an object of type *Offer*. For this object, the values of its fields are determined as follows:
+The interface *Faculty* in the GraphQL schema corresponds to the table *Faculty* in the relational model. That is, for every row in the *Faculty* table, there exists an object of type *Faculty*. For this object, the values of its fields are determined as follows:
 
-* The value of the field ***nr*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;<br>
-* The value of the field ***price*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;<br>
-* The value of the field ***validFrom*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;<br>
-* The value of the field ***validTo*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;<br>
-* The value of the field ***deliveryDays*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;<br>
-* The value of the field ***offerWebpage*** is the value of the attribute *nr* that the corresponding row has in the table *Offer*;
+* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *Faculty*;<br>
+* The value of the field ***telephone*** is the value of the attribute *telephone* that the corresponding row has in the table *Faculty*;<br>
+* The value of the field ***emailAddress*** is the value of the attribute *emailAddress* that the corresponding row has in the table *Faculty*;<br>
 
 
-* The value of the field ***product*** is the value of the *Product* object ([created as described for the Product type](#mapping-of-product-objects)) whose corresponding row in the *Product* table has the *nr* attribute, whose value is the same as the 'product' attribute value of this *Offer*.<br>
-* The value of the field ***vendor*** is the value of the *Vendor* object ([created as described for the Vendor type](#mapping-of-vendor-objects)) whose corresponding row in the *Vendor* table has the *nr* attribute, whose value is the same as the 'vendor' attribute value of this *Offer*. 
+* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *Department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
 
-### Mapping of _Product_ Objects
+* The value of the ***teacherOfGraduateCourses*** field is an array containing each *GraduateCourse* object ([created as described for the ***GraduateCourse*** type](#mapping-of-graduateCourse-objects)) whose corresponding row in the ***GraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
+* The value of the ***teacherOfUndergraduateCourses*** field is an array containing each *UndergraduateCourse* object ([created as described for the ***UndergraduateCourse*** type](#mapping-of-undergraduateCourse-objects)) whose corresponding row in the ***UndergraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
+* The value of the ***publications*** field is an array containing each *Publication* object ([created as described for the ***Publication*** type](#mapping-of-publication-objects)) whose corresponding row in the ***Publication*** table has the *nr* attribute of this University as its 'mainAuthor' attribute value.<br/>
+
+### Mapping of _Department_ Objects
 #### Relevant part of the GraphQL schema:
 ```graphql
-type Product {
-  nr: ID!
-  label: String
-  comment: String
-  offers: [Offer]
-  producer: Producer
-  type: ProductType
-  productFeature: [ProductFeature] 
-  reviews: [Review]
+type Department  
+{ 
+  id: ID! 
+  subOrganizationOf: University 
+  head: Professor 
+  researchGroups: [ResearchGroup] 
+  faculties: [Faculty] 
+  professors: [Professor]
+  lecturers: [Lecturer]
+  graduateStudents: [GraduateStudent] 
+  undergraduateStudents: [UndergraduateStudent] 
 }
 ```
 #### Relevant parts of the relational schema:
-**Product** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, <span style="border-bottom:1px dashed black;">producer</span>, propertyNum1, propertyNum2, propertyNum3, propertyNum4, propertyNum5, propertyNum6, propertyTex1, propertyTex2, propertyTex3, propertyTex4, propertyTex5, propertyTex6, publisher, publishDate)
-
-**Offer** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">vendor</span>, price, validFrom, validTo, deliveryDays, offerWebpage, publisher, publishDate)<br>
-**Producer** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, homepage, country, publisher, publishDate)<br>
-**ProductFeature** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, publisher, publishDate)<br>
-**ProductFeatureProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productFeature</span>)<br>
-**ProductType** (<span style="border-bottom:1px solid black;">nr</span>, label, comment, parent, publisher, publishDate)<br>
-**ProductTypeProduct** (<span style="border-bottom:1px solid black;">product</span>, <span style="border-bottom:1px solid black;">productType</span>)<br>
-**Review** (<span style="border-bottom:1px solid black;">nr</span>, <span style="border-bottom:1px dashed black;">product</span>, producer, <span style="border-bottom:1px dashed black;">person</span>, reviewDate, title, text, language, rating1, rating2, rating3, rating4, publisher, publishDate, ratingSite)
+**University** (<u>nr</u>)<br/>
+**Department** (<u>nr</u>, subOrganizationOf)<br/>
+**ResearchGroup** (<u>nr</u>, subOrganizationOf)<br/>
+**Faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br/>
+**Professor** (<u>nr</u>, professorType, researchInterest, headOf)<br/>
+**Lecturer** (<u>nr</u>)<br/>
+**GraduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br/>
+**UndergraduateStudent** (<u>nr</u>, telephone, emailAddress, age, advisor, memberOf)<br/>
 
 #### Mapping:
 
-The object type *Product* in the GraphQL schema corresponds to the table *Product* in the relational model. That is, for every row in the *Product* table, there exists an object of type *Product*. For this object, the values of its fields are determined as follows:
+TODO...
 
-* The value of the field ***nr*** is the value of the attribute *nr* that the corresponding row has in the table *Product*;<br>
-* The value of the field ***label*** is the value of the attribute *label* that the corresponding row has in the table *Product*;<br>
-* The value of the field ***comment*** is the value of the attribute *comment* that the corresponding row has in the table *Product*;<br>
+<!--- continue here --->
+<!---
+The interface *Department* in the GraphQL schema corresponds to the table *Department* in the relational model. That is, for every row in the *Department* table, there exists an object of type *Department*. For this object, the values of its fields are determined as follows:
 
-* The value of the ***offers*** field is an array containing each Offer object ([created as described for the Offer type](#mapping-of-offer-objects)) whose corresponding row in the *Offer* table has the *nr* attribute of this product as its 'product' attribute value.<br>
-* The value of the field ***producer*** is the value of the *Producer* object ([created as described for the Producer type](#mapping-of-producer-objects)) whose corresponding row in the *Producer* table has *nr* attribute, whose value is the same as the 'producer' attribute value of this product.<br>
-* The value of the field ***type*** is the value of the *ProductType* object ([created as described for the ProductType type](#mapping-of-producttype-objects)) whose corresponding row in the *ProductType* table has the *nr* attribute, whose value is the value of the attribute 'productType' that the corresponding row has in the table *ProductTypeProduct*, 
-where the corresponding row in the *ProductTypeProduct* table has the *nr* attribute of this *Product* as its 'product' attribute value.<br>
-* The value of the field ***productFeature*** is an array containing each ProductFeature object ([created as described for the ProductFeature type](#mapping-of-productfeature-objects)) whose corresponding row in the *ProductFeature* table has the *nr* attribute, whose value is the value of the attribute 'productFeature' that the corresponding row has in the table *ProductFeatureProduct*, where the corresponding row in the *ProductFeatureProduct* table has the *nr* attribute of this product as its 'product' attribute value.<br>
-* The value of the ***reviews*** field is an array containing each *Review* object ([created as described for the Review type](#mapping-of-review-objects)) whose corresponding row in the *Review* table has the *nr* attribute of this *product* as its 'product' attribute value.
+* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *Department*;<br>
+* The value of the field ***telephone*** is the value of the attribute *telephone* that the corresponding row has in the table *Faculty*;<br>
+* The value of the field ***emailAddress*** is the value of the attribute *emailAddress* that the corresponding row has in the table *Faculty*;<br>
+
+
+* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *Department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
+
+* The value of the ***teacherOfGraduateCourses*** field is an array containing each *GraduateCourse* object ([created as described for the ***GraduateCourse*** type](#mapping-of-graduateCourse-objects)) whose corresponding row in the ***GraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
+* The value of the ***teacherOfUndergraduateCourses*** field is an array containing each *UndergraduateCourse* object ([created as described for the ***UndergraduateCourse*** type](#mapping-of-undergraduateCourse-objects)) whose corresponding row in the ***UndergraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
+* The value of the ***publications*** field is an array containing each *Publication* object ([created as described for the ***Publication*** type](#mapping-of-publication-objects)) whose corresponding row in the ***Publication*** table has the *nr* attribute of this University as its 'mainAuthor' attribute value.<br/>
+
 
 
 ### Mapping of _ProductType_ Objects
@@ -291,3 +303,5 @@ The object type *Person* in the GraphQL schema corresponds to the table *Person*
 * The value of the field ***country*** is the value of the attribute *country* that the corresponding row has in the table *Person*;<br>
 
 * The value of the ***reviews*** field is an array containing each Review object ([created as described for the Review type](#mapping-of-review-objects)) whose corresponding row in the *Review* table has the *nr* attribute of this person as its 'person' attribute value.<br>
+
+--->
