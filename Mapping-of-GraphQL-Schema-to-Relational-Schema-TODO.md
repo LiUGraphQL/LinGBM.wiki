@@ -8,18 +8,17 @@ In the following we first outline the general approach adopted to create the ini
 #### Table of Contents
 1. [**General Idea**](#general-idea)
 2. [**The Mapping in Detail**](#the-mapping-in-detail)
-  * [University](#mapping-of-vendor-objects)
-  * [Department](#mapping-of-offer-objects)
-  * [ResearchGroup](#mapping-of-product-objects)
-  * [Faculty](#mapping-of-producttype-objects)
-  * [Professor](#mapping-of-productfeature-objects)
-  * [Lecturer](#mapping-of-producer-objects)
-  * [Review](#mapping-of-review-objects)
-  * [GraduateStudent](#mapping-of-person-objects)
-  * [UndergraduateCourse](#mapping-of-person-objects)
-  * [Publication](#mapping-of-person-objects)
-  * [GraduateCourse](#mapping-of-person-objects)
-  * [UndergraduateStudent](#mapping-of-person-objects)
+  * [University](#mapping-of-university-objects)
+  * [Department](#mapping-of-department-objects)
+  * [ResearchGroup](#mapping-of-researchGroup-objects)
+  * [Faculty](#mapping-of-faculty-objects)
+  * [Professor](#mapping-of-professor-objects)
+  * [Lecturer](#mapping-of-lecturer-objects)
+  * [GraduateStudent](#mapping-of-graduateStudent-objects)
+  * [UndergraduateCourse](#mapping-of-undergraduateCourse-objects)
+  * [Publication](#mapping-of-publication-objects)
+  * [GraduateCourse](#mapping-of-graduateCourse-objects)
+  * [UndergraduateStudent](#mapping-of-undergraduateStudent-objects)
 ***
 
 ## General Idea
@@ -38,31 +37,31 @@ The general approach adopted to create the initial sketch of the LinGBM GraphQL 
 type University  
 { 
   id: ID! 
-  undergraduateDegreeObtainedByFaculty: [Faculty] 
+  undergraduateDegreeFromObtainedByFaculty: [Faculty] 
   mastergraduateDegreeObtainers: [Faculty]
   doctoralDegreeObtainers: [Faculty]
-  undergraduateDegreeObtainedBystudent: [GraduateStudent]
+  undergraduateDegreeFromObtainedBystudent: [GraduateStudent]
   departments: [Department] 
 } 
 
 ```
 #### Relevant parts of the relational schema:
-**University** (<u>nr</u>)<br/>
-**Faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br/>
-**GraduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br/>
-**Department** (<u>nr</u>, subOrganizationOf)<br/>
+**university** (<u>nr</u>)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
 
 #### Mapping:
 
-The object type *University* in the GraphQL schema corresponds to the table *University* in the relational model. That is, for every row in the *University* table, there exists an object of type *University*. For this object, the values of its fields are determined as follows:
+The object type *University* in the GraphQL schema corresponds to the table *university* in the relational model. That is, for every row in the *university* table, there exists an object of type *University*. For this object, the values of its fields are determined as follows:
 
-* The value of the field ***nr*** is the value of the attribute *nr* that the corresponding row has in the table *Vendor*;<br/>
+* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *university*;<br>
 
-* The value of the ***undergraduateDegreeObtainedByFaculty*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***Faculty*** table has the *nr* attribute of this University as its 'undergraduateDegreeFrom' attribute value.<br/>
-* The value of the ***mastergraduateDegreeObtainers*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***Faculty*** table has the *nr* attribute of this University as its 'masterDegreeFrom' attribute value.<br/>
-* The value of the ***doctoralDegreeObtainers*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***Faculty*** table has the *nr* attribute of this University as its 'doctoralDegreeFrom' attribute value.<br/>
-* The value of the ***undergraduateDegreeObtainedBystudent*** field is an array containing each *GraduateStudent* object ([created as described for the ***GraduateStudent*** type](#mapping-of-graduateStudent-objects)) whose corresponding row in the ***GraduateStudent*** table has the *nr* attribute of this University as its 'undergraduateDegreeFrom' attribute value.<br/>
-* The value of the ***departments*** field is an array containing each *Department* object ([created as described for the ***Department*** type](#mapping-of-department-objects)) whose corresponding row in the ***Department*** table has the *nr* attribute of this University as its 'subOrganizationOf' attribute value.<br/>
+* The value of the ***undergraduateDegreeFromObtainedByFaculty*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***faculty*** table has the *nr* attribute of this University as its 'undergraduateDegreeFrom' attribute value.<br>
+* The value of the ***mastergraduateDegreeObtainers*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***faculty*** table has the *nr* attribute of this University as its 'masterDegreeFrom' attribute value.<br>
+* The value of the ***doctoralDegreeObtainers*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the ***faculty*** table has the *nr* attribute of this University as its 'doctoralDegreeFrom' attribute value.<br>
+* The value of the ***undergraduateDegreeFromObtainedBystudent*** field is an array containing each *GraduateStudent* object ([created as described for the ***GraduateStudent*** type](#mapping-of-graduateStudent-objects)) whose corresponding row in the ***graduateStudent*** table has the *nr* attribute of this University as its 'undergraduateDegreeFrom' attribute value.<br>
+* The value of the ***departments*** field is an array containing each *Department* object ([created as described for the ***Department*** type](#mapping-of-department-objects)) whose corresponding row in the ***department*** table has the *nr* attribute of this University as its 'subOrganizationOf' attribute value.<br>
 
 
 ### Mapping of _Faculty_ Objects
@@ -83,30 +82,30 @@ interface Faculty
 } 
 ```
 #### Relevant parts of the relational schema:
-**Faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br/>
-**University** (<u>nr</u>)<br/>
-**Department** (<u>nr</u>, subOrganizationOf)<br/>
-**UndergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br/>
-**GraduateCourse** (<u>nr</u>, teacher)<br/>
-**Publication** (<u>nr</u>, title, abstract, mainAuthor)<br/>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**university** (<u>nr</u>)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+**undergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br>
+**graduateCourse** (<u>nr</u>, teacher)<br>
+**publication** (<u>nr</u>, title, abstract, mainAuthor)<br>
 
 #### Mapping:
 
 The interface *Faculty* in the GraphQL schema corresponds to the table *Faculty* in the relational model. That is, for every row in the *Faculty* table, there exists an object of type *Faculty*. For this object, the values of its fields are determined as follows:
 
-* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *Faculty*;<br>
-* The value of the field ***telephone*** is the value of the attribute *telephone* that the corresponding row has in the table *Faculty*;<br>
-* The value of the field ***emailAddress*** is the value of the attribute *emailAddress* that the corresponding row has in the table *Faculty*;<br>
+* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *faculty*;<br>
+* The value of the field ***telephone*** is the value of the attribute *telephone* that the corresponding row has in the table *faculty*;<br>
+* The value of the field ***emailAddress*** is the value of the attribute *emailAddress* that the corresponding row has in the table *faculty*;<br>
 
 
-* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *Department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
+* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
 
-* The value of the ***teacherOfGraduateCourses*** field is an array containing each *GraduateCourse* object ([created as described for the ***GraduateCourse*** type](#mapping-of-graduateCourse-objects)) whose corresponding row in the ***GraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
-* The value of the ***teacherOfUndergraduateCourses*** field is an array containing each *UndergraduateCourse* object ([created as described for the ***UndergraduateCourse*** type](#mapping-of-undergraduateCourse-objects)) whose corresponding row in the ***UndergraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
-* The value of the ***publications*** field is an array containing each *Publication* object ([created as described for the ***Publication*** type](#mapping-of-publication-objects)) whose corresponding row in the ***Publication*** table has the *nr* attribute of this University as its 'mainAuthor' attribute value.<br/>
+* The value of the ***teacherOfGraduateCourses*** field is an array containing each *GraduateCourse* object ([created as described for the ***GraduateCourse*** type](#mapping-of-graduateCourse-objects)) whose corresponding row in the ***graduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br>
+* The value of the ***teacherOfUndergraduateCourses*** field is an array containing each *UndergraduateCourse* object ([created as described for the ***UndergraduateCourse*** type](#mapping-of-undergraduateCourse-objects)) whose corresponding row in the ***undergraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br>
+* The value of the ***publications*** field is an array containing each *Publication* object ([created as described for the ***Publication*** type](#mapping-of-publication-objects)) whose corresponding row in the ***publication*** table has the *nr* attribute of this University as its 'mainAuthor' attribute value.<br>
 
 ### Mapping of _Department_ Objects
 #### Relevant part of the GraphQL schema:
@@ -125,39 +124,54 @@ type Department
 }
 ```
 #### Relevant parts of the relational schema:
-**University** (<u>nr</u>)<br/>
-**Department** (<u>nr</u>, subOrganizationOf)<br/>
-**ResearchGroup** (<u>nr</u>, subOrganizationOf)<br/>
-**Faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br/>
-**Professor** (<u>nr</u>, professorType, researchInterest, headOf)<br/>
-**Lecturer** (<u>nr</u>)<br/>
-**GraduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br/>
-**UndergraduateStudent** (<u>nr</u>, telephone, emailAddress, age, advisor, memberOf)<br/>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+**university** (<u>nr</u>)<br>
+**researchGroup** (<u>nr</u>, subOrganizationOf)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**professor** (<u>nr</u>, professorType, researchInterest, headOf)<br>
+**lecturer** (<u>nr</u>)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+**undergraduateStudent** (<u>nr</u>, telephone, emailAddress, age, advisor, memberOf)<br>
 
 #### Mapping:
 
-TODO...
+The interface *Department* in the GraphQL schema corresponds to the table *department* in the relational model. That is, for every row in the *department* table, there exists an object of type *Department*. For this object, the values of its fields are determined as follows:
+
+* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *department*;<br>
+
+* The value of the field ***subOrganizationOf*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *Department*.<br>
+* The value of the field ***head*** is the value of the *Professor* object ([created as described for the University type](#mapping-of-professor-objects)) whose corresponding row in the *professor* table has the *headOf* attribute, whose values is the same as the 'nr' attribute value of this *Department*.<br>
+
+* The value of the ***researchGroups*** field is an array containing each *ResearchGroup* object ([created as described for the ***ResearchGroup*** type](#mapping-of-researchGroup-objects)) whose corresponding row in the *researchGroup* table has the *nr* attribute of this Department as its 'subOrganizationOf' attribute values.<br>
+* The value of the ***faculties*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the *faculty* table has the *nr* attribute of this Department as its 'worksFor' attribute values.<br>
+* The value of the ***professors*** field is an array containing each *Professor* object ([created as described for the ***Professor*** type](#mapping-of-professor-objects)) whose corresponding row in the *professor* table has the same *nr* attribute value as corresponding *faculty* table, where the corresponding *faculty* has the *nr* attribute of this Department as its 'worksFor' attribute values.<br>
+* The value of the ***lecturers*** field is an array containing each *Lecturer* object ([created as described for the ***Lecturer*** type](#mapping-of-lecturer-objects)) whose corresponding row in the *lecturer* table has the same *nr* attribute value as corresponding *faculty* table, where the corresponding *faculty* has the *nr* attribute of this Department as its 'worksFor' attribute values.<br>
+* The value of the ***graduateStudents*** field is an array containing each *GraduateStudent* object ([created as described for the ***GraduateStudent*** type](#mapping-of-graduateStudent-objects)) whose corresponding row in the *graduateStudent* table has the *nr* attribute of this Department as its 'memberOf' attribute values.<br>
+* The value of the ***undergraduateStudents*** field is an array containing each *UndergraduateStudent* object ([created as described for the ***UndergraduateStudent*** type](#mapping-of-undergraduateStudent-objects)) whose corresponding row in the *undergraduateStudent* table has the *nr* attribute of this Department as its 'memberOf' attribute values.<br>
+
+### Mapping of _ResearchGroup_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type ResearchGroup  
+{ 
+  id: ID! 
+  subOrgnizationOf: Department 
+} 
+```
+#### Relevant parts of the relational schema:
+**researchGroup** (<u>nr</u>, subOrganizationOf)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+
+#### Mapping:
+
+The interface *ResearchGroup* in the GraphQL schema corresponds to the table *researchGroup* in the relational model. That is, for every row in the *researchGroup* table, there exists an object of type *ResearchGroup*. For this object, the values of its fields are determined as follows:
+
+* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *researchGroup*;<br>
+
+* The value of the field ***subOrganizationOf*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *ResearchGroup*.<br>
 
 <!--- continue here --->
 <!---
-The interface *Department* in the GraphQL schema corresponds to the table *Department* in the relational model. That is, for every row in the *Department* table, there exists an object of type *Department*. For this object, the values of its fields are determined as follows:
-
-* The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *Department*;<br>
-* The value of the field ***telephone*** is the value of the attribute *telephone* that the corresponding row has in the table *Faculty*;<br>
-* The value of the field ***emailAddress*** is the value of the attribute *emailAddress* that the corresponding row has in the table *Faculty*;<br>
-
-
-* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *University* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *Department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
-
-* The value of the ***teacherOfGraduateCourses*** field is an array containing each *GraduateCourse* object ([created as described for the ***GraduateCourse*** type](#mapping-of-graduateCourse-objects)) whose corresponding row in the ***GraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
-* The value of the ***teacherOfUndergraduateCourses*** field is an array containing each *UndergraduateCourse* object ([created as described for the ***UndergraduateCourse*** type](#mapping-of-undergraduateCourse-objects)) whose corresponding row in the ***UndergraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br/>
-* The value of the ***publications*** field is an array containing each *Publication* object ([created as described for the ***Publication*** type](#mapping-of-publication-objects)) whose corresponding row in the ***Publication*** table has the *nr* attribute of this University as its 'mainAuthor' attribute value.<br/>
-
-
-
 ### Mapping of _ProductType_ Objects
 #### Relevant part of the GraphQL schema:
 ```graphql
