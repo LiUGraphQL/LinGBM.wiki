@@ -98,10 +98,10 @@ The interface *Faculty* in the GraphQL schema corresponds to the table *Faculty*
 * The value of the field ***emailAddress*** is the value of the attribute *emailAddress* that the corresponding row has in the table *faculty*;<br>
 
 
-* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
-* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
+* The value of the field ***undergraduteDegreeFrom*** is the value of the *University* object ([created as described for the ***University*** type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'undergraduteDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***masterDegreeFrom*** is the value of the *University* object ([created as described for the ***University*** type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'masterDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***doctoralDegreeFrom*** is the value of the *University* object ([created as described for the ***University*** type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose value is the same as the 'doctoralDegreeFrom' attribute value of this *Faculty*.<br>
+* The value of the field ***worksFor*** is the value of the *Department* object ([created as described for the ***Department*** type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose value is the same as the 'worksFor' attribute value of this *Faculty*.<br>
 
 * The value of the ***teacherOfGraduateCourses*** field is an array containing each *GraduateCourse* object ([created as described for the ***GraduateCourse*** type](#mapping-of-graduateCourse-objects)) whose corresponding row in the ***graduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br>
 * The value of the ***teacherOfUndergraduateCourses*** field is an array containing each *UndergraduateCourse* object ([created as described for the ***UndergraduateCourse*** type](#mapping-of-undergraduateCourse-objects)) whose corresponding row in the ***undergraduateCourse*** table has the *nr* attribute of this University as its 'teacher' attribute value.<br>
@@ -139,8 +139,8 @@ The interface *Department* in the GraphQL schema corresponds to the table *depar
 
 * The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *department*;<br>
 
-* The value of the field ***subOrganizationOf*** is the value of the *University* object ([created as described for the University type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *Department*.<br>
-* The value of the field ***head*** is the value of the *Professor* object ([created as described for the University type](#mapping-of-professor-objects)) whose corresponding row in the *professor* table has the *headOf* attribute, whose values is the same as the 'nr' attribute value of this *Department*.<br>
+* The value of the field ***subOrganizationOf*** is the value of the *University* object ([created as described for the ***University*** type](#mapping-of-university-objects)) whose corresponding row in the *university* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *Department*.<br>
+* The value of the field ***head*** is the value of the *Professor* object ([created as described for the ***University*** type](#mapping-of-professor-objects)) whose corresponding row in the *professor* table has the *headOf* attribute, whose values is the same as the 'nr' attribute value of this *Department*.<br>
 
 * The value of the ***researchGroups*** field is an array containing each *ResearchGroup* object ([created as described for the ***ResearchGroup*** type](#mapping-of-researchGroup-objects)) whose corresponding row in the *researchGroup* table has the *nr* attribute of this Department as its 'subOrganizationOf' attribute values.<br>
 * The value of the ***faculties*** field is an array containing each *Faculty* object ([created as described for the ***Faculty*** type](#mapping-of-faculty-objects)) whose corresponding row in the *faculty* table has the *nr* attribute of this Department as its 'worksFor' attribute values.<br>
@@ -168,7 +168,7 @@ The interface *ResearchGroup* in the GraphQL schema corresponds to the table *re
 
 * The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *researchGroup*;<br>
 
-* The value of the field ***subOrganizationOf*** is the value of the *Department* object ([created as described for the Department type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *ResearchGroup*.<br>
+* The value of the field ***subOrganizationOf*** is the value of the *Department* object ([created as described for the ***Department*** type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *ResearchGroup*.<br>
 
 <!--- continue here --->
 <!---
