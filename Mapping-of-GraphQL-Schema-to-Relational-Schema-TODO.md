@@ -91,7 +91,7 @@ interface Faculty
 
 #### Mapping:
 
-The interface *Faculty* in the GraphQL schema corresponds to the table *Faculty* in the relational model. That is, for every row in the *Faculty* table, there exists an object of type *Faculty*. For this object, the values of its fields are determined as follows:
+The interface *Faculty* in the GraphQL schema corresponds to the table *Faculty* in the relational model. That is, for every row in the *Faculty* table, there exists a *Faculty*. For this object, the values of its fields are determined as follows:
 
 * The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *faculty*;<br>
 * The value of the field ***telephone*** is the value of the attribute *telephone* that the corresponding row has in the table *faculty*;<br>
@@ -135,7 +135,7 @@ type Department
 
 #### Mapping:
 
-The interface *Department* in the GraphQL schema corresponds to the table *department* in the relational model. That is, for every row in the *department* table, there exists an object of type *Department*. For this object, the values of its fields are determined as follows:
+The object type *Department* in the GraphQL schema corresponds to the table *department* in the relational model. That is, for every row in the *department* table, there exists an object of type *Department*. For this object, the values of its fields are determined as follows:
 
 * The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *department*;<br>
 
@@ -164,13 +164,204 @@ type ResearchGroup
 
 #### Mapping:
 
-The interface *ResearchGroup* in the GraphQL schema corresponds to the table *researchGroup* in the relational model. That is, for every row in the *researchGroup* table, there exists an object of type *ResearchGroup*. For this object, the values of its fields are determined as follows:
+The object type *ResearchGroup* in the GraphQL schema corresponds to the table *researchGroup* in the relational model. That is, for every row in the *researchGroup* table, there exists an object of type *ResearchGroup*. For this object, the values of its fields are determined as follows:
 
 * The value of the field ***id*** is the value of the attribute *nr* that the corresponding row has in the table *researchGroup*;<br>
 
 * The value of the field ***subOrganizationOf*** is the value of the *Department* object ([created as described for the ***Department*** type](#mapping-of-department-objects)) whose corresponding row in the *department* table has the *nr* attribute, whose values is the same as the 'subOrganizationOf' attribute value of this *ResearchGroup*.<br>
 
+### Mapping of _Author_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+interface Author  
+{ 
+  id: ID! 
+  telephone: String 
+  emailAddress: String
+} 
+```
+#### Relevant parts of the relational schema:
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+**publication** (<u>nr</u>, title, abstract, mainAuthor)<br>
+
+#### Mapping:
+<!--- TODO --->
+
+-----------
+### Mapping of _Professor_ Objects
+#### Relevant part of the GraphQL schema: 
+```graphql
+type Professor implements Faculty & Author
+{ 
+  id: ID! 
+  telephone: String 
+  emailAddress: String 
+  researchInterest: String 
+  profType: String
+  undergraduateDegreeFrom: University 
+  masterDegreeFrom: University 
+  doctoralDegreeFrom: University 
+  worksFor: Department 
+  teacherOfGraduateCourses: [GraduateCourse] 
+  teacherOfUndergraduateCourses: [UndergraduateCourse]
+  publications(order: PublicationSortCriterion): [Publication]
+  supervisedUndergraduateStudents: [UndergraduateStudent] 
+  supervisedGraduateStudents: [GraduateStudent]
+} 
+```
+#### Relevant parts of the relational schema:
+**professor** (<u>nr</u>, professorType, researchInterest, headOf)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**university** (<u>nr</u>)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+**undergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br>
+**graduateCourse** (<u>nr</u>, teacher)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+**undergraduateStudent** (<u>nr</u>, telephone, emailAddress, age, advisor, memberOf)<br>
+**publication** (<u>nr</u>, title, abstract, mainAuthor)<br>
+
+#### Mapping:
+
+--------------
+### Mapping of _Lecturer_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type Lecturer implements Faculty & Author 
+{ 
+  id: ID! 
+  telephone: String 
+  emailAddress: String 
+  position: String
+  undergraduateDegreeFrom: University 
+  masterDegreeFrom: University 
+  doctoralDegreeFrom: University 
+  worksFor: Department 
+  teacherOfGraduateCourses: [GraduateCourse] 
+  teacherOfUndergraduateCourses: [UndergraduateCourse] 
+  publications: [Publication] 
+}
+```
+#### Relevant parts of the relational schema:
+**lecturer** (<u>nr</u>)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**university** (<u>nr</u>)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+**undergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br>
+**graduateCourse** (<u>nr</u>, teacher)<br>
+**publication** (<u>nr</u>, title, abstract, mainAuthor)<br>
+
+#### Mapping:
+
+--------------
+### Mapping of _Publication_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type Publication  
+{ 
+  id: ID! 
+  title: String 
+  abstract: String 
+  authors: [Author] 
+} 
+```
+#### Relevant parts of the relational schema:
+**publication** (<u>nr</u>, title, abstract, mainAuthor)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+
+#### Mapping:
+
+--------------
+### Mapping of _GraduateStudent_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type GraduateStudent implements Author 
+{ 
+  id: ID! 
+  telephone: String 
+  emailAddress: String 
+  age: Int
+  memberOf: Department 
+  undergraduateDegreeFrom: University 
+  advisor: Professor 
+  takeGraduateCourses: [GraduateCourse] 
+  assistCourses: [UndergraduateCourse] 
+}  
+```
+#### Relevant parts of the relational schema:
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+**university** (<u>nr</u>)<br>
+**professor** (<u>nr</u>, professorType, researchInterest, headOf)<br>
+**undergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br>
+**graduateCourse** (<u>nr</u>, teacher)<br>
+
+#### Mapping:
+
+-------------------
+### Mapping of _UndergraduateStudent_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type UndergraduateStudent  
+{ 
+  id: ID! 
+  telephone: String 
+  emailAddress: String 
+  age: Int
+  memberOf: Department 
+  advisor: Professor 
+  takeCourses: [UndergraduateCourse] 
+}  
+```
+#### Relevant parts of the relational schema:
+**undergraduateStudent** (<u>nr</u>, telephone, emailAddress, age, advisor, memberOf)<br>
+**department** (<u>nr</u>, subOrganizationOf)<br>
+**professor** (<u>nr</u>, professorType, researchInterest, headOf)<br>
+**undergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br>
+
+#### Mapping:
+
+
+------------------
+### Mapping of _GraduateCourse_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type GraduateCourse  
+{ 
+  id: ID! 
+  teachedby: Faculty 
+  graduateStudents: [GraduateStudent] 
+} 
+```
+#### Relevant parts of the relational schema:
+**graduateCourse** (<u>nr</u>, teacher)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+
+#### Mapping:
+
+-------------------
+### Mapping of _UndergraduateCourse_ Objects
+#### Relevant part of the GraphQL schema:
+```graphql
+type UndergraduateCourse  
+{ 
+  id: ID! 
+  teachedby: Faculty 
+  undergraduateStudents: [UndergraduateStudent] 
+  teachingAssistants: GraduateStudent 
+} 
+```
+#### Relevant parts of the relational schema:
+**undergraduateCourse** (<u>nr</u>, teacher, teachingAssistant)<br>
+**faculty** (<u>nr</u>, telephone, emailAddress, undergraduateDegreeFrom, masterDegreeFrom, doctoralDegreeFrom, worksFor)<br>
+**undergraduateStudent** (<u>nr</u>, telephone, emailAddress, age, advisor, memberOf)<br>
+**graduateStudent** (<u>nr</u>, telephone, emailAddress, age, undergraduateDegreeFrom, advisor, memberOf)<br>
+
+#### Mapping:
 <!--- continue here --->
+
 <!---
 ### Mapping of _ProductType_ Objects
 #### Relevant part of the GraphQL schema:
