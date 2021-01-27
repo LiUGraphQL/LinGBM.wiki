@@ -3,7 +3,7 @@
 	* **[Data Schema](Data-Schema-of-the-Benchmark)**
 	<br/>- [Datasets](Datasets)
 	<br/>- [GraphQL Schema](LinGBM-GraphQL-Schema)
-	<br/>- [Schema Mapping](Mapping-of-GraphQL-Schema-to-Relational-Schema-TODO)
+	<br/>- [Schema Mapping](Mapping-of-GraphQL-Schema-to-Relational-Schema)
 	* **[Query Workloads](Query-Workloads-of-the-Benchmark)**
 	<br/>- [Query Templates](Query-Templates-of-the-Benchmark)
 	* **[Metrics](Performance-Metrics)**
