@@ -21,22 +21,22 @@
 ## Overview of Choke Point Coverage by the Query Templates
 |           |[1.1][1]|[2.1][2]|[2.2][3]|[2.3][4]|[2.4][5]|[2.5][6]|[3.1][7]|[3.2][8]|[3.3][9]|[4.1][10]|[4.2][11]|[4.3][12]|[4.4][13]|[4.5][14]|[5.1][15]|[5.2][16]|
 |------     |:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|
-|[QT1](#qt1)| X      | x      | x      |        |        |        |        |        |        |         |         |         |         |         |         |         |
+|[QT1](#qt1)| X      | X      | X      |        |        |        |        |        |        |         |         |         |         |         |         |         |
 |[QT2](#qt2)|       | X      |       |        |        |        |        |        |        |         |         |         |         |         |         |         |
-|[QT3](#qt3)| X     |       |  X     | X       |        |        |        |        |        |         |         |         |         |         |         |         |
-|[QT4](#qt4)|       |       |  X     | X      |        | x       |        |        |        |         |         |         |         |         |         |         |
-|[QT5](#qt5)|       | x      | x      |  X      |  X      |        |        |        |        |         |         |         |         |         |         |         |
-|[QT6](#qt6)|       | x      | X     |        |        |  X      |        |        |        |         |         |         |         |         |         |         |
-|[QT7](#qt7)| X      |       |       | X     |        | x       |        | X       |        |         |         |         |         |         |         |         |
+|[QT3](#qt3)|     |       |  X     | X       |        |        |        |        |        |         |         |         |         |         |         |         |
+|[QT4](#qt4)|       |    X  |  X     | X      |        | X       |        |        |        |         |         |         |         |         |         |         |
+|[QT5](#qt5)|       | X      | X      |  X      |  X      |        |        |        |        |         |         |         |         |         |         |         |
+|[QT6](#qt6)|       | X      | X     |        |        |  X      |        |        |        |         |         |         |         |         |         |         |
+|[QT7](#qt7)|       | X      |  X     |      |        | X       |        | X       |        |         |         |         |         |         |         |         |
 |[QT8](#qt8)| X      |       |       |        |        |        | X       |        | X       |         |         |         |         |         |         |         |
-|[QT9](#qt9)| X      | x     | x      |        |        | X       | X       |        | X       |         |         |         |         |         |         |         |
+|[QT9](#qt9)|       | X     | X      |        |        | X       | X       |        | X       |         |         |         |         |         |         |         |
 |[QT10](#qt10)|X       |       |       |        |        |        |        |        |        | X        |         |         |         |         |         |         |
-|[QT11](#qt11)| X      |       |       |        |        | X       |        |        |        |         |         |         | X        |         |         |         |
-|[QT12](#qt12)|X       |X       |       |        |        |        |        |        |        |         |         |X         |         |         |         |         |
-|[QT13](#qt13)|X       |X       |       |        |        |        |        |        |        |         |X        | X        |         |         |         |         |
-|[QT14](#qt14)|X       |X       |       |        |        |        |        |        |        |X         |X         |X         |         |X         |         |         |
+|[QT11](#qt11)|       |       |  X     |  X      |        | X       |        |        |        |         |         |         | X        |         |         |         |
+|[QT12](#qt12)|       |X       |       |X        |        |        |        |        |        |         |         |X         |         |         |         |         |
+|[QT13](#qt13)|       |X       |       | X       |        |  X     |        |        |        |         |X        | X        |         |         |         |         |
+|[QT14](#qt14)|       |X       |       | X      |        |  X      |        |        |        |X         |X         |X         |         |X         |         |         |
 |[QT15](#qt15)|       |       |       |        |        |        |        |        |        |         |         |         |         |         |         |X         |
-|[QT16](#qt16)|       |       |       |        |        |        |        |        |        |         |         |         |         |         |X         |         |
+|[QT16](#qt16)|  X     |       |       |        |        |        |        |        |        |         |         |         |         |         |X         |         |
 
 [1]: Choke-Points#cp-1-1
 
@@ -76,12 +76,12 @@ By requesting several attributes of the leaf nodes of the result (i.e., the grad
 * ( [CP 2.2: Efficient traversal of 1:1 relationship types](Choke-Points#cp-22-efficient-traversal-of-11-relationship-types) )  (only one N:1, not multiple different ones)<br/>
 
 **Placeholder:** *$facultyID*<br/>
-**Placeholder type:**: ID<br/>
+**Placeholder type:** ID<br/>
 **Placeholder meaning:**: *$facultyID* is the *nr* attribute of some faculties<br/>
 **Possible values of the placeholder:** All the possible faculty IDs can be used for this query template. <br/>
-**Number of possible instances:** For a scale factor of *N*, we can generate *(450\~1050)\*N* instances of this query template, because per university, there are 15~25 departments generated, and for each department, there are 30~42 faculties.<br/>
+**Number of possible instances:** For a scale factor of *N*, we can generate *(450 \~1050) \* N* instances of this query template, because per university, there are 15 \~ 25 departments generated, and for each department, there are 30 \~ 42 faculties.<br/>
 **Number of leaf nodes:**<br/>
-Every faculty gets doctoral degree from a single university, and each university grant bachelor’s degree to *(0\~7)\*N * graduate students. Hence, the result tree of each query of this template has (0\~7)*N leaf node that are all different from one another.
+Every faculty gets doctoral degree from a single university, and each university grants bachelor’s degree to *(0 \~ 7) \* N* graduate students. Hence, the result tree of each query of this template has *(0 \~ 7) \* N * leaf node that are all different from one another.
 
 ## QT2. 
 
@@ -100,7 +100,7 @@ Due to the traversal along a sequence of 1: N relationships, this template cover
 **Placeholder meaning:** *$universityID* is the *nr* attribute of some universities<br/>
 **Possible values for the placeholder:** All the possible university IDs can be used for this query template.<br/>
 **Number of possible instances:** We can generate about 1000 instances of this query template<br/>
-**Number of leaf nodes:** These queries traverse along a sequence of two 1:N relationships. The first one (from the given university to the faculty that get doctoral degree from the university) has an out-degree range of *(0\~4)\* N*, and the second one (from the faculty to their publications) has an out-degree range of 0\~20. Consequently, the result tree of such a query has about *(0\~80)\*N* leaf nodes. 
+**Number of leaf nodes:** These queries traverse along a sequence of two 1:N relationships. The first one (from the given university to the faculty that get doctoral degree from the university) has an out-degree range of *(0 \~ 4) \* N*, and the second one (from the faculty to their publications) has an out-degree range of 0\~20. Consequently, the result tree of such a query has about *(0 \~ 80) \* N* leaf nodes. 
 
 ## QT3
 
@@ -119,7 +119,7 @@ Due to the traversal along a sequence of N: 1: 1: 1, queries of this template co
 **Placeholder type:** ID<br/>
 **Placeholder meaning:** *$researchGroupID* is the *nr* attribute of some researchGroups<br/>
 **Possible values for the placeholder:** All the possible researchGroup IDs can be used for this query template.<br/>
-**Number of possible instances:** For a scale factor of N, we can generate *(150\~ 500)\*N* instances of this query template, because per university, there are 15\~25 departments generated, and for each Department, there are 1\~20 research groups.<br/>
+**Number of possible instances:** For a scale factor of N, we can generate *(150 \~ 500) \* N* instances of this query template, because per university, there are 15 \~ 25 departments generated, and for each Department, there are 1\~20 research groups.<br/>
 **Number of leaf nodes:**<br/>
 These queries traverse along a sequence of N: 1: 1: 1, because every research group is a suborganization of one department, and every department has one full professor as head, which, in turn, got doctor degree from one university. Hence, given a research group, the result tree of such a query has only a single leaf node. 
 
@@ -208,7 +208,7 @@ The chokepoint covered primarily by this template is CP 3.2. Additionally, the t
 **Placeholder types:** ID, Int <br/>
 **Placeholder meaning:** *$universityID* is the nr attribute of some universities, and *$offset* specifies the offset <br/>
 **Possible values for the placeholders:** All the possible university IDs can be used for this query template, the value of $offset is selected by random from the interval [1, 50].<br/>
-**Number of possible instances:** We can generate about 1000 instances of this query template <br/>
+**Number of possible instances:** We can generate about 1000 \* 50 instances of this query template <br/>
 **Number of leaf nodes:**<br/>
 From a university to its graduate students, we have a 1: N relationship with the out-degree of (0\~7)\*N. In addition, every graduate student had a professor as advisor, but different students may have the same advisor. Hence, the result tree of each query of this template has about 10 leaf nodes that may be duplicates of one another. 
 
@@ -225,11 +225,11 @@ The main purpose of this query template is to cover chokepoints CP 3.1 and CP 3.
 * [CP 3.1: Paging without offset](Choke-Points#cp-31-paging-without-offset)<br/>
 * [CP 3.3: Ordering](Choke-Points#cp-33-ordering)<br/>
 
-**Placeholders:** *$cnt, $attrOffer1, $attrOffer2* <br/>
+**Placeholders:** *$cnt, $attrGStudent1, $attrGStudent2* <br/>
 **Placeholder types:** Int, graduateStudentField, graduateStudentField <br/>
-**Placeholder meaning:** *$cnt* is the number of offers to be retrieved, *$attrOffer1* specifies the main sort order, and *$attrOffer2* specifies the secondary sort order <br/>
-**Possible values for the placeholders:** The value of *$cnt* is selected by random from the interval [500, 1000]; the value of *$attrOffer1* is selected by random from all fileds of graduateStudentField, and the same holds for *$attrOffer2*.<br/>
-**Number of possible instances:** The number of instances for this query template is 500*3*3 <br/>
+**Placeholder meaning:** *$cnt* is the number of graduate students to be retrieved, *$attrGStudent1* specifies the main sort order, and *$attrGStudent2* specifies the secondary sort order <br/>
+**Possible values for the placeholders:** The value of *$cnt* is selected by random from the interval [500, 1000]; the value of *$attrGStudent1* is selected by random from all fileds of graduateStudentField ("id", "telephone", "emailAddress", "memberOf", "undergraduateDegreeFrom", "advisor"), and the same holds for *$attrGStudent2*.<br/>
+**Number of possible instances:** The number of instances for this query template is $500 * 6 * 5$ <br/>
 **Number of leaf nodes:**<br/>
 The result tree of each query of this template has 500 to 100 different leaf nodes. 
 
@@ -248,13 +248,13 @@ This query template covers chokepoint CP 3.1 (because of adding paging without o
 * [CP 3.1: Paging without offset](Choke-Points#cp-31-paging-without-offset)<br/>
 * [CP 3.3: Ordering](Choke-Points#cp-33-ordering)<br/>
 
-**Placeholders:** *$universityID* <br/>
-**Placeholder types:** ID <br/>
-**Placeholder meaning:** *$universityID* is the nr attribute of some universities <br/>
-**Possible values for the placeholders:** All the possible university IDs can be used for this query template. <br/>
-**Number of possible instances:** We can generate about 1000 instances of this query template <br/>
+**Placeholders:** *$universityID*, *$attrPublicationField*<br/>
+**Placeholder types:** ID, PublicationField <br/>
+**Placeholder meaning:** *$universityID* is the nr attribute of some universities; *$attrPublicationField* specifies the field that publications are sorted by <br/>
+**Possible values for the placeholders:** All the possible university IDs can be used for this query template; The value of PublicationField can be "title" or "abstract" <br/>
+**Number of possible instances:** We can generate about (1000 \* 2) instances of this query template <br/>
 **Number of leaf nodes:**<br/>
-Queries of this template traverse along a sequence of a 1: N relationship (from a university to its graduate students), an N:1 relationship (the graduate students to their advisor). and another 1: N relationship (from advisor to their publications). That is, from a university to its graduate students we have a 1: N relationship, which has an out-degree of (0\~7) \*N. In addition, every graduate student has a professor as advisor, there would be (0\~7) \*N advisors (with same professor multiple times), and every professor has 5\~20 publications. Hence, the result tree of each query of this template has about (0\~140)\*N leaf nodes that some publications may repeat multiple times. 
+Queries of this template traverse along a sequence of a 1: N relationship (from a university to its graduate students), an N:1 relationship (the graduate students to their advisor). and another 1: N relationship (from advisor to their publications). That is, from a university to its graduate students we have a 1: N relationship, which has an out-degree of (0 \~ 7) \*N. In addition, every graduate student has a professor as advisor, there would be *(0 \~ 7) \* N* advisors (with same professor multiple times), and every professor has 5\~20 publications. Hence, the result tree of each query of this template has about (0 \~ 20 \* 50) leaf nodes that some publications may repeat multiple times. 
 
 ## QT10
 
@@ -272,10 +272,10 @@ Primarily, this query template covers chokepoint CP 4.1. Additionally, by reques
 **Placeholder:** *$keyword*<br/>
 **Placeholder type:** String <br/>
 **Placeholder meaning:** *$keyword* is a string which is contained in the title of publications<br/>
-**Possible values for the placeholder:** any word that appears in the titles <br/>
-**Number of possible instances:** We can generate about XXX(depend on the number of words that is contained in the title of publications) instances of this query template.<br/>
+**Possible values for the placeholder:** any word that appears in the title of publications <br/>
+**Number of possible instances:** We can generate about X ( X depend on the number of words that is contained in the title of publications) instances of this query template.<br/>
 **Number of leaf nodes:**<br/>
-Titles of different publications may contain common substrings. Hence, the result of each query of this template consists of number of different publications, where this number depends on the selected search string. In general, this number may range from zero (none of the publication contains the given search string) to the number of all publications in the benchmark dataset (which is (0\~6300) \*N). 
+Titles of different publications may contain common substrings. Hence, the result of each query of this template consists of number of different publications, where this number depends on the selected search string. In general, this number may range from zero (none of the publication contains the given search string) to the number of all publications in the benchmark dataset (which is (0 \~ 6300) \*N ). 
 
 ## QT11
 
@@ -315,8 +315,8 @@ Primarily, this query template covers chokepoint CP 4.3 (because it uses a subqu
 **Placeholder types:** ID, ID <br/>
 **Placeholder meaning:** *$universityID* is the nr attribute of some universities, and *$departmentID* is the nr attribute of some departments<br/>
 **Possible values for the placeholders:** All the possible university IDs can be used for this query template; All the possible departments IDs can be used for this query template.<br/>
-**Number of possible instances:**  For a scale factor of N, we can generate *1000\*(15\~25)\*N* instances of this query template, because per university, there are 15\~25 departments generated. 
-**Number of leaf nodes:**<br/>
+**Number of possible instances:**  For a scale factor of N, we can generate *1000\*(15\~25)\*N* instances of this query template, because per university, there are 15\~25 departments generated. <br/>
+**Number of leaf nodes:**
 These queries traverse along two 1: N relationships. The first one (from the given university to its faculty) has an out-degree of (0\~5)\*N, and the second one (from the faculty to the publications) has an out-degree of 0\~20. Consequently, there are about (0\~100)\*N leaf nodes totally for a given university. By filtering the retrieved graduate students based on the subquery with the department ID, the number of faculties could be less than 42, and each faculty have 0\~20 publications. Therefore, the number of leaf nodes of the result tree could be less than 840. 
 
 ## QT13
@@ -330,16 +330,16 @@ Primarily, this query template covers chokepoints CP 4.3 (because it uses a subq
 
 **Choke points covered by this template:**
 * [CP 2.1 Traversal of different 1:N relationship types](Choke-Points#cp-21-traversal-of-different-1n-relationship-types)<br/>
-* [CP 4.2 Date matching](Choke-Points#cp-42-date-matching)<br/>
+* [CP 4.1: String matching](Choke-Points#cp-41-string-matching)<br/>
 * [CP 4.3 Subquery-based filtering](Choke-Points#cp-43-subquery-based-filtering)<br/>
 
 **Placeholders:** *$universityID, $interestWord*<br/>
 **Placeholder types:** ID, String<br/>
-**Placeholder meaning:**  *$universityID* is the nr attributes of some universities, and *$interestWord * is the word which is contained in the research interest of professor<br/>
-**Possible values for the placeholders:** All the possible university IDs can be used for this query template<br/>
-**Number of possible instances:** For a scale factor of N, we can generate 1000* X (X depends on the number of words that is contained in the research interest of the professor) instances of this query template.<br/>
+**Placeholder meaning:**  *$universityID* is the nr attributes of some universities, and *$interestWord* is the word which is contained in the research interest of professors<br/>
+**Possible values for the placeholders:** All the possible university IDs can be used for this query template; any word that appears in the research interest of proceffers can be used for *$interestWord*<br/>
+**Number of possible instances:** For a scale factor of N, we can generate 1000\* X (X depends on the number of words that is contained in the research interest of professors) instances of this query template.<br/>
 **Number of leaf nodes:**<br/>
-The characteristics of query results for this template are the same as for the previous template. 
+These queries traverse along two 1: N relationships. The first one (from the given university to its graduate students with bachloar's degree) has an out-degree of (0\~7)\*N, and the second one (from the graduate students to the graduate courses) has an out-degree of (1\~3). Consequently, there are about (0\~21)\*N leaf nodes totally for a given university. By filtering the retrieved graduate students based on the subquery with the advisors who have a specific research interest. Each professor supervises (0\~11) graduate students. Hence, the number of graduate students could be less than 7\*N depending on how many professors interest the research topic. Therefore, the number of leaf nodes of the result tree could be less than 3\*7\*N.
 
 ## QT14
 
@@ -358,11 +358,11 @@ This query template covers CP 2.1 because of traversing along two 1: N relations
 
 **Placeholders:** *$universityID; $age; $interestKeyword*<br/>
 **Placeholder types:** ID; Int; String<br/>
-**Placeholder meaning:** *$universityID* is  the nr attribute of some universities; *$age* is the age of professors; *$interestKeyword* is the string which is contained in the research interest of professors <br/>
-**Possible values for the placeholders:** All the possible department IDs can be used for this query template; the value of $age can be selected from the interval [28, 65]; all word that is contained in the research interest of professors. <br/>
-**Number of possible instances:** We can generate are 1000* 37* X instances of this query template, where X depends on the number of words that is contained in the research interest of professors. <br/>
+**Placeholder meaning:** *$universityID* is  the nr attribute of some universities; *$age* is the age of graduate students; *$interestKeyword* is the string which is contained in the research interest of professors <br/>
+**Possible values for the placeholders:** All the possible university IDs can be used for this query template; the value of $age can be selected from the interval [20, 27]; all word that is contained in the research interest of professors. <br/>
+**Number of possible instances:** We can generate are 1000* 7 * X instances of this query template, where X depends on the number of words that is contained in the research interest of professors. <br/>
 **Number of leaf nodes:**<br/>
-These queries traverse along two 1: N relationships. The first one (from the given university to its graduate students) has an out-degree of (0\~7)\*N, and the second one (from the graduate student to the graduate courses) has an out-degree of 1\~3. Consequently, there are about (0\~21)\*N leaf nodes totally for a given department. Because the retrieved graduate students are filtered by a subquery with conjunctions of multiple conditions, the number of leaf nodes of the result tree is decreased very much, which may be the same from one another. 
+These queries traverse along two 1: N relationships. The first one (from the given university to its graduate students) has an out-degree of (0\~7)\*N, and the second one (from the graduate student to the graduate courses) has an out-degree of 1\~3. Consequently, there are about (0\~21)\*N leaf nodes totally for a given univeristy. Because the retrieved graduate students are filtered by a subquery with conjunctions of multiple conditions, the number of leaf nodes of the result tree is decreased very much, which may be the same from one another. 
 
 
 ## QT15
